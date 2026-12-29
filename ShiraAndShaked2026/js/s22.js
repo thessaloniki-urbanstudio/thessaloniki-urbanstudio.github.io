@@ -74,6 +74,7 @@
     ] },
     { id: 'c03', n: '03', he: 'אזור המיקוד', en: 'The focus area', beats: [
       BEAT('אזור המיקוד: החזית הישנה, מרציף 1 ועד המגדל הלבן, מאגנטיה ועד המים.', 'The focus area: the old waterfront, from Pier 1 to the White Tower, from Egnatia to the water.', 'focus', { shore: 1, focus: 'p' }, { doc: 'F-04' }),
+      BEAT('בתוך אזור המיקוד חמישה צירים יורדים מאגנטיה עד הים: איונוס דרגומי, וניזלו, אריסטוטלוס, אגיה סופיה ואתניקיס אמיניס.', 'Inside the focus area five axes run from Egnatia down to the sea: Ionos Dragoumi, Venizelou, Aristotelous, Agias Sofias and Ethnikis Amynis.', 'focus', { shore: 1, focus: 1, ax5: 'p' }, { ui: 'ax5', note: ['הצירים לפי תוכנית המצב הקיים 1:1,500 (שירה לוי ושקד ליאני), מעוגנים לתוכנית הבסיס.', 'Axes as drawn on the existing-state plan 1:1,500 (Shira Levy & Shaked Liani), registered to the base plan.'] }),
       BEAT('חמישה עוגנים לאורך החזית. לחצו על עוגן כדי לראות אותו.', 'Five anchors along the waterfront. Click an anchor to see it.', 'anchors', { shore: 1, focus: 1, anchors: [1, 2, 3, 4, 5] }, { doc: 'F-05A', ui: 'arc' }),
       BEAT('שישה מיפויים של העיר היום הצביעו על עוגן אחד: כיכר אלפתריאס, שטח פתוח על המים ששימש כחניון.', 'Six mappings of the city today pointed to one anchor: Eleftherias Square, open space on the water used as a car park.', 'sqTop', { shore: 1, ring: 'elef', ref: true, anchors: [3], hi: [3] }, { doc: 'F-02', ui: 'six' })
     ] },
@@ -155,6 +156,7 @@
       { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [off(g.b, 0.35), off(g.b, 1.45)] } }] };
   }
   const gapMid = () => { const g = gapGeom().features[0]; if (!g) return null; const [A, B] = g.geometry.coordinates; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; };
+  const AX5C = '#5D6C30';   // הירוק של הצירים בתוכנית המצב הקיים
   let ADDED = false;
   function ensureLayers() {
     if (ADDED && map.getSource('u4-shore')) return; ADDED = true;
@@ -201,12 +203,14 @@
     addLayer({ id: 'u5-rt', type: 'line', source: 'u5-rt', filter: ['==', ['get', 'key'], ''], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': NAVY, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 4, 18, 10], 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, NAVY, 1, NAVY] } });
     gj('u5-gap', gapGeom());
     addLayer({ id: 'u5-gap', type: 'line', source: 'u5-gap', layout: { visibility: 'none', 'line-cap': 'butt' }, paint: { 'line-color': '#A7452F', 'line-width': 2, 'line-opacity': 0 } });
+    gj('u5-ax5', (D.u5 && D.u5.ax5) || { type: 'FeatureCollection', features: [] });
+    addLayer({ id: 'u5-ax5', type: 'line', source: 'u5-ax5', layout: { visibility: 'none', 'line-cap': 'round' }, paint: { 'line-color': AX5C, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 3.5, 17, 9], 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, AX5C, 1, AX5C] } });
     gj('u4-sec', G.sec);
     addLayer({ id: 'u4-sec', type: 'line', source: 'u4-sec', layout: { visibility: 'none', 'line-cap': 'butt' }, paint: { 'line-color': NAVY, 'line-width': 2.5, 'line-dasharray': [4, 1.5] } });
     keepTop();
   }
   const MYL = () => (map.getStyle().layers || []).map((l) => l.id).filter((id) => /^u4-/.test(id));
-  function keepTop() { try { ['u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u4-sec', 'u4-cross', 'u5-gap'].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
+  function keepTop() { try { ['u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u5-ax5', 'u4-sec', 'u4-cross', 'u5-gap'].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
 
   // סמנים: עיגול חמאה, עוגנים, שמות, מוקדי בדיקה, תוויות חתך
   const MK = {};
@@ -279,6 +283,9 @@
     // קו החוף
     const sh = st.shore == null || (st.plan && st.plan.includes('full') && !st.base) ? 0 : p(st.shore); setVis('u4-shore', sh > 0); if (sh > 0) { grad('u4-shore', reduced() ? 1 : sh, NAVY); try { map.setPaintProperty('u4-shore', 'line-opacity', st.hist ? 0.45 : 1); } catch (e) { } }
     const dr = st.drag == null ? 0 : p(st.drag); ['u4-drag', 'u4-drag-case'].forEach((id) => setVis(id, dr > 0)); if (dr > 0) { const q = reduced() ? 1 : dr; grad('u4-drag', q, NAVY); grad('u4-drag-case', q, PAP); }
+    // UI5: חמשת הצירים מתוכנית המצב הקיים
+    const a5 = st.ax5 == null ? 0 : p(st.ax5); setVis('u5-ax5', a5 > 0); if (a5 > 0) grad('u5-ax5', reduced() ? 1 : a5, AX5C);
+    ((D.u5 && D.u5.ax5 && D.u5.ax5.features) || []).forEach((f) => { const n = f.properties.n; const m = marker('ax5-' + n, f.geometry.coordinates[0], `<span class="u5-ax5n"><b>${n}</b><span data-he="${esc(f.properties.he)}" data-en="${esc(f.properties.en)}"></span></span>`, 'u5-ax5mk'); showMk('ax5-' + n, a5 > 0.5 || (a5 > 0 && reduced())); });
     // UI5: מסלול ברחוב אחד
     const rk = st.rt || ''; ['u5-rt', 'u5-rt-case'].forEach((id) => { setVis(id, !!rk); if (rk) try { map.setFilter(id, ['==', ['get', 'key'], rk]); } catch (e) { } });
     if (rk) { const q = reduced() ? 1 : EASE(clamp(bp, 0, 1)); grad('u5-rt', q, NAVY); grad('u5-rt-case', q, PAP); }
@@ -534,6 +541,7 @@
     if (b.ui === 'arc') ui += `<div class="u5-arc" role="group" aria-label="${t('חמשת העוגנים', 'The five anchors')}"><div class="u5-arc-r">${ANCH.map(([n, , he, en, doc], i) => { const d = docById(doc); return `<button type="button" class="u5-arc-b" data-arc="${i}" style="--i:${i}" aria-pressed="${i === 2}" aria-label="${esc(n + ' · ' + t(he, en))}">${d ? `<img alt="" src="${d.thumb}" data-full="${doc}">` : ''}<b>${n}</b></button>`; }).join('')}</div><p class="u5-arc-c"><b></b><button type="button" class="u4-lnk" data-arcdoc>${t('פתיחת המסמך', 'Open the document')}</button></p></div>`;
     if (b.ui === 'six') { const SIX = ['L-02-DEN', 'L-02-BLT', 'L-02-BAR', 'L-02-PED', 'L-02-BUS', 'L-02-TMP'].map(docById).filter(Boolean);
       ui += `<div class="u5-six" role="group" aria-label="${t('שישה מיפויים', 'Six mappings')}"><button type="button" class="u5-six-l" data-sixdoc aria-label="${t('הגדלת המיפוי', 'Enlarge the mapping')}">${SIX.map((d, i) => `<img alt="" src="${d.thumb}" data-full="${d.id}" data-six="${i}"${i ? '' : ' class="on"'}>`).join('')}</button><div class="u5-six-r"><p class="u5-six-n"><b>1 / ${SIX.length}</b><span></span></p><div class="u5-six-d">${SIX.map((d, i) => `<button type="button" data-sixi="${i}" aria-pressed="${i === 0}" aria-label="${esc(t(d.he, d.en))}"></button>`).join('')}</div><p class="u5-six-h">${t('הגלילה מחליפה מיפוי', 'Scrolling changes the mapping')}</p></div></div>`; }
+    if (b.ui === 'ax5' && D.u5 && D.u5.ax5) ui += `<ol class="u5-ax5l">${D.u5.ax5.features.map((f) => `<li><b>${f.properties.n}</b>${esc(t(f.properties.he, f.properties.en))}<span>${f.properties.len} ${t('מ׳', 'm')}</span></li>`).join('')}</ol>`;
     if (b.ui === 'where') ui += `<p class="u5-where-q">${t('איפה זה בתכנית? בחרו עיקרון', 'Where is it in the plan? Choose a principle')}</p><div class="u4-chips col" role="group" aria-label="${t('איפה זה בתכנית?', 'Where is it in the plan?')}">${PR.map(([n, key, he, en, c]) => `<button type="button" class="u4-chip pr" data-where="${key}"><i style="background:${c}"></i><b>${n}</b> ${esc(t(he, en))}<span class="u5-go" aria-hidden="true">${t('לפרק 07', 'To 07')} ‹</span></button>`).join('')}</div>`;
     if (b.ui === 'ph') { const PH = [['1', 'פותחים', 'Open', '2027–2030'], ['2', 'נכנסים', 'Enter', '2030–2035'], ['3', 'מחברים', 'Connect', '2035–2042'], ['4', 'שוהים', 'Stay', '2042–2050']];
       ui += `<div class="u4-chips u5-phc" role="group" aria-label="${t('ארבעה שלבים', 'Four stages')}">${PH.map(([n, he, en, y], i) => `<button type="button" class="u4-chip" data-ph="${i}" aria-pressed="${i === 0}"><b>${n}</b> ${esc(t(he, en))} <small>${y}</small></button>`).join('')}</div><button type="button" class="u5-ph" data-doc="N-PH" aria-label="${t('פתיחת ציר הזמן המלא', 'Open the full timeline')}" style="--x:100%;--y:17%"></button><p class="u4-src">${t('חיתוך מתוך הלוח "ציר זמן · ארבעה שלבים". הצעת הסטודיו, לא מצב מאושר.', 'Crop from the sheet "Timeline · four stages". Studio proposal, not an approved state.')}</p>`; }
