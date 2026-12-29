@@ -10729,7 +10729,8 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
       BEAT('ב־1864 חומת ים עדיין עמדה בין העיר למים.', 'In 1864 a sea wall still stood between the city and the water.', 'wall3d', { wall: 1, remains: 1, year: '1864', lbl: ['wall'], lg: ['wall'] }, { note: ['קו החומה משוחזר מ־3 שרידים מאומתים (±15–25 מ׳). הגובה והעובי להמחשה. קווי החוף משוחזרים ממפות מעוגנות (±30–55 מ׳).', 'Wall line reconstructed from 3 verified remains (±15–25 m). Height and width are illustrative. Shorelines from georeferenced maps (±30–55 m).'] }),
       BEAT('בין 1866 ל־1874 החומה נהרסה. על המים נבנה רציף, וקו החוף זז החוצה.', 'In 1866–1874 the wall came down. A quay was built on the water and the shoreline moved out.', 'wall3d', { shy: 1882, quay: 1, wall: 0, wallGhost: 1, year: '1882', lbl: ['quay', 'ghost'], lg: ['quayM', 'ghost'] }, { note: ['הרציף משורטט ממפת 1882 המעוגנת (±30–55 מ׳). הגובה להמחשה בלבד.', 'The quay is traced from the georeferenced 1882 map (±30–55 m). Height is illustrative only.'] }),
       BEAT('אחרי השריפה של 1917, תוכנית אברר (1919) מסדרת את העיר מחדש, עם צירים אל הים.', 'After the 1917 fire, the Hébrard plan (1919) reorders the city, with axes to the sea.', 'fire', { shy: 1882, quay: 1, fire: 1, wallGhost: 1, year: '1919', lbl: ['fire', 'quay'], lg: ['fire', 'quayM', 'ghost'] }),
-      BEAT('היום, בציר הכיכר, קו החומה נמצא כ־110 מ׳ מהמים. החומה נעלמה, אבל הגבול נשאר: רציף, כביש וחניון.', 'Today, on the square axis, the wall line is about 110 m from the water. The wall is gone, the boundary stayed: a quay, a road, a car park.', 'wallTop', { shore: 1, shy: 2026, shyOld: [1882], wallGhost: 1, remains: 1, year: '2026', lbl: ['now', 'ghost'], lg: ['now', 'quayOld', 'ghost'] })
+      BEAT('היום, בציר הכיכר, קו החומה נמצא כ־110 מ׳ מהמים. החומה נעלמה, אבל הגבול נשאר: רציף, כביש וחניון.', 'Today, on the square axis, the wall line is about 110 m from the water. The wall is gone, the boundary stayed: a quay, a road, a car park.', 'wallTop', { shore: 1, shy: 2026, shyOld: [1882], wallGhost: 1, remains: 1, year: '2026', lbl: ['now', 'ghost'], lg: ['now', 'quayOld', 'ghost'] }),
+      BEAT('חמש תקופות, לוח על לוח: החומה, הרציף, הנמל, השריפה והיום. בכל לוח רואים איפה עבר קו המים. הזיזו את הסליידר כדי לפרק, ולחצו על תקופה כדי לבודד אותה.', 'Five periods, plate over plate: the wall, the quay, the port, the fire and today. Each plate shows where the waterline ran. Move the slider to take it apart, and click a period to isolate it.', 'wallTop', { shore: 1, explode: 'hist' }, { ui: 'hexp', note: ['קווי החוף לפי מפות 1864, 1882 ו־1912 המעוגנות (±15–30 מ׳). הרציף ממפת 1882; הגושים ממפת 1882; אזור השריפה ממפת 1917; היום לפי OpenStreetMap ותוכנית הבסיס. הגבהים להמחשה בלבד.', 'Shorelines from the georeferenced 1864, 1882 and 1912 maps (±15–30 m). Quay from the 1882 map; blocks from the 1882 map; fire area from the 1917 map; today from OpenStreetMap and the base plan. Heights are illustrative only.'] })
     ] },
     { id: 'c02', n: '02', he: 'האם הים נגיש?', en: 'Can you reach the sea?', beats: [
       BEAT('ברחובות של מרכז העיר, איפה רואים את הים? רק בארבעה מהם.', 'In the streets of the city centre, where can you see the sea? In four of them only.', 'front', { shore: 1, ax: ['vis'] }),
@@ -10927,7 +10928,7 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
     }
     REM.forEach((r, i) => showMk('rem-' + i, !!st.remains));
     const lb = st.lbl || []; Object.keys(HLBL).forEach((k) => showMk('hl-' + k, lb.includes(k)));
-    explode(st.explode == null ? -1 : expX);
+    explode(st.explode == null ? -1 : (st.explode === 'hist' ? hexX : expX), st.explode === 'hist' ? 'hist' : 'net');
     // גבול אזור המיקוד
     const fo = st.focus == null ? 0 : p(st.focus); setVis('u4-focus', fo > 0); if (fo > 0) try { map.setPaintProperty('u4-focus', 'line-opacity', 0.9 * (reduced() ? 1 : fo)); } catch (e) { }
     // חתכים
@@ -10957,29 +10958,41 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
   }
   // ---------------------------------------------------------------- אקסונומטריה מתפוצצת של חמש הרשתות (CSS תלת־ממדי)
   let EXP = null, expIso = null;
-  const SEPM = 200; let EXM = null, EXZ = null;
+  const SEPM = 200, SEPH = 430; let EXM = null, EXZ = null;
+  let XK = 'net', hexX = 0.85;
+  const XD = () => (XK === 'hist' && D.hexp ? D.hexp : D.exp);
+  const expV = () => (XK === 'hist' ? hexX : expX);
+  const expLg = (X) => X.planes.slice().reverse().map((p) => `<li data-k="${p.k}"><i style="background:${p.c}"></i><span data-he="${esc(p.he)}" data-en="${esc(p.en)}"></span></li>`).join('');
+  function expLayers(m) {
+    XD().planes.forEach((p, i) => {
+      m.addLayer({ id: 'xp' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['==', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': 0, 'fill-extrusion-height': 0.6, 'fill-extrusion-opacity': i === 0 ? 0.95 : 0.16, 'fill-extrusion-vertical-gradient': false } });
+      m.addLayer({ id: 'xl' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['!=', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': ['+', ['get', 'b'], 1], 'fill-extrusion-height': ['+', ['get', 'h'], 1], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': false } });
+    });
+  }
+  function expKind(k) {
+    if (k === 'hist' && !D.hexp) k = 'net';
+    if (k === XK) return; XK = k; expIso = null;
+    if (EXP) { const ol = EXP.querySelector('.u4-exp-lg'); if (ol) { ol.innerHTML = expLg(XD()); mkText(ol); } EXP.classList.toggle('hist', k === 'hist'); }
+    if (EXM && EXM.getSource('x')) { for (let i = 0; i < 8; i++) ['xp', 'xl'].forEach((p) => { if (EXM.getLayer(p + i)) EXM.removeLayer(p + i); }); EXM.getSource('x').setData(XD().fc); expLayers(EXM); expCam(EXM); }
+  }
   function buildExp() {
-    const X = D.exp; if (!X || EXP) return EXP;
+    const X = XD(); if (!X || EXP) return EXP;
     const el = document.createElement('div'); el.id = 'u4-exp'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="u4-exp-map"></div><ol class="u4-exp-lg">${X.planes.slice().reverse().map((p) => `<li data-k="${p.k}"><i style="background:${p.c}"></i><span data-he="${esc(p.he)}" data-en="${esc(p.en)}"></span></li>`).join('')}</ol><div class="u4-exp-z"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">−</button></div><p class="u4-exp-hint" data-he="גררו כדי לסובב את המודל · לחיצה כפולה מאפסת" data-en="Drag to rotate the model · double-click resets"></p>`;
+    el.innerHTML = `<div class="u4-exp-map"></div><ol class="u4-exp-lg">${expLg(X)}</ol><div class="u4-exp-z"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">−</button></div><p class="u4-exp-hint" data-he="גררו כדי לסובב את המודל · לחיצה כפולה מאפסת" data-en="Drag to rotate the model · double-click resets"></p>`;
     document.body.appendChild(el); mkText(el); EXP = el;
     return el;
   }
-  function expCam(m) { const b = D.exp.bounds; m.fitBounds([[b[0], b[1]], [b[2], b[3]]], { bearing: B_FRONT - 28, pitch: 66, padding: { top: Math.round(EXP.clientHeight * 0.12), bottom: 10, left: 20, right: 20 }, duration: 0 }); EXZ = m.getZoom(); expSep(expX); }
+  function expCam(m) { const b = XD().bounds; m.fitBounds([[b[0], b[1]], [b[2], b[3]]], { bearing: B_FRONT - 28, pitch: 66, padding: { top: Math.round(EXP.clientHeight * 0.12), bottom: 10, left: 20, right: 20 }, duration: 0 }); EXZ = m.getZoom(); expSep(expV()); }
   function expInit() {
     if (EXM || !window.maplibregl) return;
-    const X = D.exp, host = EXP.querySelector('.u4-exp-map');
+    const X = XD(), host = EXP.querySelector('.u4-exp-map');
     const m = EXM = window.__EXM = new maplibregl.Map({ container: host, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#F7F5F0' } }] }, center: X.center, zoom: 15, pitch: 58, bearing: B_FRONT - 28, interactive: true, attributionControl: false, maxPitch: 80, fadeDuration: 0 });
     ['dragPan', 'dragRotate', 'scrollZoom', 'boxZoom', 'doubleClickZoom', 'touchZoomRotate', 'touchPitch', 'keyboard'].forEach((h) => { try { m[h].disable(); } catch (e) { } });
     try { m.getCanvas().style.touchAction = 'pan-y'; } catch (e) { }
     m.on('load', () => {
       try { m.setLight({ anchor: 'map', position: [1.3, 200, 35], intensity: 0.42, color: '#ffffff' }); } catch (e) { }
-      m.addSource('x', { type: 'geojson', data: X.fc });
-      X.planes.forEach((p, i) => {
-        m.addLayer({ id: 'xp' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['==', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': 0, 'fill-extrusion-height': 0.6, 'fill-extrusion-opacity': i === 0 ? 0.95 : 0.16, 'fill-extrusion-vertical-gradient': false } });
-        m.addLayer({ id: 'xl' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['!=', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': ['+', ['get', 'b'], 1], 'fill-extrusion-height': ['+', ['get', 'h'], 1], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': false } });
-      });
-      expCam(m); expSep(expX); setExpIso(expIso);
+      m.addSource('x', { type: 'geojson', data: X.fc }); expLayers(m);
+      expCam(m); expSep(expV()); setExpIso(expIso);
     });
     let drag = null;
     host.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, b: m.getBearing(), p: m.getPitch() }; EXP.classList.add('drag'); try { host.setPointerCapture(e.pointerId); } catch (er) { } });
@@ -10989,13 +11002,14 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
     $$('.u4-exp-z button', EXP).forEach((b) => b.addEventListener('click', () => m.easeTo({ zoom: m.getZoom() + Number(b.dataset.z) * 0.5, duration: 300 })));
   }
   function expSep(v) {
-    if (!EXM || !EXM.getLayer('xl0')) return; const sep = clamp(v, 0, 1) * SEPM; if (EXZ != null) EXM.setZoom(EXZ - clamp(v, 0, 1) * 0.5);
-    D.exp.planes.forEach((p, i) => { const o = i * sep;
+    if (!EXM || !EXM.getLayer('xl0')) return; const H_ = XK === 'hist', sep = clamp(v, 0, 1) * (H_ ? SEPH : SEPM); if (EXZ != null) EXM.setZoom(EXZ - clamp(v, 0, 1) * (H_ ? 0.95 : 0.5));
+    XD().planes.forEach((p, i) => { const o = i * sep;
       EXM.setPaintProperty('xp' + i, 'fill-extrusion-base', o); EXM.setPaintProperty('xp' + i, 'fill-extrusion-height', o + 0.6);
       EXM.setPaintProperty('xl' + i, 'fill-extrusion-base', ['+', ['get', 'b'], o + 1]); EXM.setPaintProperty('xl' + i, 'fill-extrusion-height', ['+', ['get', 'h'], o + 1]); });
   }
   let expX = 0;
-  function explode(v) {
+  function explode(v, kind) {
+    if (v >= 0) expKind(kind || 'net');
     if (v < 0) { if (EXP) { EXP.classList.remove('on'); document.body.classList.remove('u4-expon'); } return; }
     const el = buildExp(); if (!el) return;
     el.classList.add('on'); document.body.classList.add('u4-expon');
@@ -11007,8 +11021,8 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
   }
   function setExpIso(k) {
     expIso = k || null; if (!EXP) return;
-    if (EXM && EXM.getLayer('xl0')) D.exp.planes.forEach((p, i) => { const dim = !!expIso && p.k !== expIso && p.k !== 'base';
-      EXM.setPaintProperty('xl' + i, 'fill-extrusion-opacity', dim ? 0.07 : 0.96); EXM.setPaintProperty('xp' + i, 'fill-extrusion-opacity', i === 0 ? (expIso ? 0.5 : 0.95) : (dim ? 0.03 : 0.16)); });
+    if (EXM && EXM.getLayer('xl0')) XD().planes.forEach((p, i) => { const dim = !!expIso && p.k !== expIso && p.k !== 'base';
+      EXM.setPaintProperty('xl' + i, 'fill-extrusion-opacity', dim ? (XK === 'hist' ? 0.12 : 0.07) : 0.96); EXM.setPaintProperty('xp' + i, 'fill-extrusion-opacity', i === 0 ? (expIso ? 0.5 : 0.95) : (dim ? 0.03 : 0.16)); });
     $$('.u4-exp-lg li', EXP).forEach((p) => p.classList.toggle('hi', p.dataset.k === expIso));
     $$('[data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.exp === expIso)));
   }
@@ -11093,7 +11107,8 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
     const ref = b.st.ref ? `<p class="u4-refnote">${t('מצב קיים לצורכי הפרויקט - טרם תחילת העבודות בכיכר אלפתריאס', 'Existing state for the project - before works began in Eleftherias Square')}</p>` : '';
     const ver = (s.plan || s.end) && bi === 0 ? `<p class="u4-ver">${t('"הים נכנס לעיר", 28.12.2026 · הצעת הסטודיו, לא מצב מאושר', '"The sea enters the city", 28.12.2026 · studio proposal, not an approved state')}</p>` : '';
     let ui = '';
-    if (s.years) ui += `<div class="u4-chips yrs" role="group" aria-label="${t('שנים', 'Years')}">${s.beats.map((x, i) => `<button type="button" class="u4-chip" data-go="${stepIndex(st.si, i)}" aria-pressed="${i === bi}">${x.st.year}</button>`).join('')}</div>`;
+    if (s.years) ui += `<div class="u4-chips yrs" role="group" aria-label="${t('שנים', 'Years')}">${s.beats.map((x, i) => `<button type="button" class="u4-chip" data-go="${stepIndex(st.si, i)}" aria-pressed="${i === bi}">${x.st.year || esc(t('כל התקופות', 'All periods'))}</button>`).join('')}</div>`;
+    if (b.ui === 'hexp' && D.hexp) ui += `<label class="u4-exp-sl"><span>${t('מאוחד', 'Merged')}</span><input type="range" data-kind="hist" min="0" max="100" value="${Math.round(hexX * 100)}" aria-label="${t('פירוק האקסונומטריה', 'Explode the axonometric')}"><span>${t('מפורק', 'Exploded')}</span></label><div class="u4-chips col" role="group" aria-label="${t('חמש התקופות', 'The five periods')}">${D.hexp.planes.slice().reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
     if (b.ui === 'exp' && D.exp) ui += `<label class="u4-exp-sl"><span>${t('מאוחד', 'Merged')}</span><input type="range" min="0" max="100" value="${Math.round(expX * 100)}" aria-label="${t('פירוק האקסונומטריה', 'Explode the axonometric')}"><span>${t('מפורק', 'Exploded')}</span></label>`;
     if (b.ui === 'exp' && D.exp) ui += `<div class="u4-chips col" role="group" aria-label="${t('חמש הרשתות', 'The five networks')}">${D.exp.planes.slice(1).reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
     if (b.st.lg) { const LG = { wall: ['#A7452F', 'solid', 'חומת הים (משוחזרת, ±15–25 מ׳)', 'Sea wall (reconstructed, ±15–25 m)'], ghost: ['#A7452F', 'dash', 'קו החומה שנהרסה', 'Line of the demolished wall'], quay: ['#263F59', 'solid', 'הרציף של 1882 (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay (georeferenced map, ±30–55 m)'], quayM: ['#D8C8AD', 'solid', 'הרציף של 1882, מודל (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay, modelled (georeferenced map, ±30–55 m)'], fire: ['#C0582F', 'solid', 'אזור השריפה הגדולה, 18–19.8.1917 (ממפה מעוגנת)', 'Area of the Great Fire, 18–19.8.1917 (georeferenced map)'], quayOld: ['#34383C', 'dash', 'הרציף של 1882', 'The 1882 quay'], now: ['#263F59', 'solid', 'קו החוף היום (OSM)', 'Shoreline today (OSM)'] };
@@ -11116,7 +11131,7 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
   }
   function wireSteps(col) {
     $$('[data-doc]', col).forEach((x) => x.addEventListener('click', () => openDoc(x.dataset.doc, x)));
-    $$('.u4-exp-sl input', col).forEach((x) => x.addEventListener('input', () => { expX = x.value / 100; explode(expX); }));
+    $$('.u4-exp-sl input', col).forEach((x) => x.addEventListener('input', () => { const h = x.dataset.kind === 'hist'; if (h) hexX = x.value / 100; else expX = x.value / 100; explode(h ? hexX : expX, h ? 'hist' : 'net'); }));
     $$('[data-exp]', col).forEach((x) => x.addEventListener('click', () => setExpIso(expIso === x.dataset.exp ? null : x.dataset.exp)));
     $$('[data-go]', col).forEach((x) => x.addEventListener('click', () => goStep(+x.dataset.go, true)));
     $$('[data-p]', col).forEach((x) => x.addEventListener('click', () => {
