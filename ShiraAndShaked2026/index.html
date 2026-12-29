@@ -10665,6 +10665,45 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script>/* UI4 · סיפור הפרויקט · שכבה מעל UI3
    נגן אחד עם שעון מרכזי. כל סצנה מוגדרת כמצב (מצלמה, שכבות, טקסט, מסמכים),
    ולכן אפשר לפתוח כל רגע ישירות, בלי שהקודמים רצו. */
@@ -11308,7 +11347,7 @@ body.u4-story #u4-secp{width:min(860px,calc(100vw - var(--card-w) - 110px))}
   const URLS = {};
   function docURL(d) {
     if (URLS[d.id]) return Promise.resolve(URLS[d.id]);
-    if (window.U4_DOCBASE) { const ext = { 'image/webp': 'webp', 'image/gif': 'gif', 'image/jpeg': 'jpg', 'image/png': 'png' }[d.mime] || 'bin'; return fetch(window.U4_DOCBASE + encodeURIComponent(d.id) + '.' + ext).then((r) => { if (!r.ok) throw new Error('missing'); return r.blob(); }).then((b) => (URLS[d.id] = URL.createObjectURL(b))); }
+    if (window.U4_DOCBASE) { const ext = { 'image/webp': 'webp', 'image/gif': 'gif', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/svg+xml': 'svg' }[d.mime] || 'bin'; return fetch(window.U4_DOCBASE + encodeURIComponent(d.id) + '.' + ext).then((r) => { if (!r.ok) throw new Error('missing'); return r.blob(); }).then((b) => (URLS[d.id] = URL.createObjectURL(b))); }
     const el = document.getElementById('u4d-' + d.id); if (!el) return Promise.reject(new Error('missing'));
     const data = 'data:' + d.mime + ';base64,' + el.textContent.trim();
     return fetch(data).then((r) => r.blob()).then((b) => (URLS[d.id] = URL.createObjectURL(b)));
