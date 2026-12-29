@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סלוניקי מן הים · Thessaloniki from the Sea</title>
+<meta name="description" content="סלוניקי מן הים · 2,300 שנה · שקד ליאני ושירה לוי">
+<style>
+@font-face{font-family:Heebo;src:url(heebo400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Heebo;src:url(heebo700.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#263F59;color:#F7F5F0;font-family:Heebo,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.wave{width:120px;height:14px;margin-bottom:22px}
+h1{font-weight:700;font-size:clamp(30px,8vw,52px);line-height:1.05;text-align:center}
+h1 span{display:block;font-size:.5em;font-weight:400;color:#E8D99A;margin-top:8px;direction:ltr}
+.names{margin-top:14px;font-size:15px;opacity:.85;text-align:center}
+.names span{display:block;direction:ltr;font-size:13px;opacity:.8;margin-top:2px}
+.pick{display:flex;gap:14px;margin-top:38px;width:100%;max-width:460px}
+.pick button{flex:1;font:700 22px Heebo,sans-serif;padding:20px 10px;border-radius:14px;border:2px solid #E8D99A;background:transparent;color:#F7F5F0;cursor:pointer}
+.pick button:hover,.pick button:focus-visible{background:#E8D99A;color:#263F59;outline:none}
+.pick button small{display:block;font-weight:400;font-size:13px;opacity:.75;margin-top:4px}
+#player{display:none;width:100%;max-width:1280px;flex-direction:column;align-items:center}
+video{width:100%;aspect-ratio:16/9;background:#1b2f44;border-radius:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;font-size:15px}
+.bar button{font:400 15px Heebo,sans-serif;background:none;border:1px solid rgba(247,245,240,.5);color:#F7F5F0;border-radius:20px;padding:6px 14px;cursor:pointer}
+.foot{margin-top:28px;font-size:12px;opacity:.6;text-align:center}
+body.watching .intro{display:none}body.watching #player{display:flex}
+</style>
+</head>
+<body>
+<div class="intro" style="display:flex;flex-direction:column;align-items:center">
+ <svg class="wave" viewBox="0 0 120 14"><path d="M0 7 Q15 0 30 7 T60 7 T90 7 T120 7" fill="none" stroke="#4D80B4" stroke-width="3"/></svg>
+ <h1>סלוניקי מן הים<span>Thessaloniki from the Sea</span></h1>
+ <p class="names">שקד ליאני ושירה לוי · סטודיו 5, תכנון עירוני<span>Shaked Liani &amp; Shira Levy · Studio 5, Urban Planning</span></p>
+ <div class="pick">
+  <button data-l="he" lang="he">עברית<small>צפייה בסרטון</small></button>
+  <button data-l="en" lang="en" dir="ltr">English<small>Watch the film</small></button>
+ </div>
+ <p class="foot">100 שניות · 100 seconds</p>
+</div>
+<div id="player">
+ <video id="v" controls playsinline preload="metadata"></video>
+ <div class="bar"><span id="ttl"></span><button id="sw"></button></div>
+</div>
+<script>
+const V=document.getElementById('v'),T={he:['סלוניקי מן הים · 2,300 שנה','English','rtl'],en:['Thessaloniki from the Sea · 2,300 years','עברית','ltr']};
+function go(l,play){V.src='film_'+l+'.mp4';V.poster='poster_'+l+'.jpg';document.body.classList.add('watching');
+ document.documentElement.lang=l;document.getElementById('player').dir=T[l][2];document.getElementById('ttl').textContent=T[l][0];
+ const s=document.getElementById('sw');s.textContent=T[l][1];s.onclick=()=>go(l==='he'?'en':'he',true);
+ history.replaceState(null,'','#'+l);if(play)V.play().catch(()=>{})}
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.l,true)));
+const h=location.hash.slice(1);if(h==='he'||h==='en')go(h,false);
+</script>
+</body>
+</html>
