@@ -10802,6 +10802,22 @@ html[dir=ltr] .u5-arc-b{transform:rotate(calc((var(--i) - var(--sel)) * 20deg))}
 @media (max-width:760px){.u4-line.u8-q{font-size:19px}.u8-gal-b{max-height:190px}.u8-cmp-b{max-height:210px;margin-inline:auto}.u8-lg{font-size:13px;column-gap:8px}.u8-jun p{min-height:32px}}
 @media (max-width:760px),(pointer:coarse){#u4-prog-dots{gap:0}#u4-prog-dots button{border:0;background:none!important;position:relative;border-radius:0}#u4-prog-dots button::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;border:1.5px solid #263F59;box-sizing:border-box}#u4-prog-dots button[aria-current=true]::before{background:#263F59}}
 @media (min-width:701px){html[dir=ltr] #u4-secbtn{left:auto;right:58px}}
+.u8-film{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:100%;border-radius:8px;overflow:hidden;background:#263F59;color:#F7F5F0}
+.u8-film img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.u8-film i{position:absolute;left:50%;top:calc(50% - 20px);width:68px;height:68px;margin:-34px;border-radius:50%;background:#E8D99A;border:3px solid #263F59;box-sizing:border-box;transition:transform .2s}
+.u8-film i::after{content:"";position:absolute;left:23px;top:17px;border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #263F59}
+.u8-film:hover i{transform:scale(1.08)}
+.u8-film span{display:block;padding:9px 12px;font-size:15px;line-height:1.4}
+.u8-film:focus-visible{outline:3px solid #4D80B4;outline-offset:3px}
+#u8-film{border:0;padding:0;margin:auto;width:min(1280px,94vw,calc((100dvh - 110px)*16/9));max-width:none;max-height:none;background:#263F59;color:#F7F5F0;border-radius:10px;overflow:hidden;font-family:Heebo,sans-serif}
+#u8-film::backdrop{background:rgba(24,38,54,.86)}
+#u8-film header{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-size:16px}
+#u8-film header button{all:unset;cursor:pointer;width:44px;height:44px;text-align:center;font-size:20px}
+#u8-film header button:focus-visible{outline:2px solid #E8D99A}
+#u8-film video{display:block;width:100%;aspect-ratio:16/9;background:#1b2f44}
+#u8-film p{margin:0;padding:10px 14px;font-size:15px}
+#u8-film a{color:#E8D99A}
+@media (prefers-reduced-motion:reduce){.u8-film i{transition:none}}
 </style>
 <script src="js/s21.js"></script>
 

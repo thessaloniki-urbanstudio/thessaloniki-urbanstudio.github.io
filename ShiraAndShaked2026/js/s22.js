@@ -68,6 +68,7 @@
     { id: 'c01', n: '1', he: 'העיר שנולדה מהים', en: 'The city born of the sea', years: true, beats: [
       BEAT('סלוניקי יושבת על המים. אפשר ללכת לאורך הים, מהנמל הישן ועד המגדל הלבן.', 'Thessaloniki sits on the water. You can walk along the sea, from the old port to the White Tower.', 'frontWide', { shore: 'p', names: ['port', 'tower'] }, { hint: true }),
       BEAT('העיר גדלה מהים והלאה, תקופה אחר תקופה. מכל חלקיה יורדים רחובות אל המים.', 'The city grew outward from the sea, period after period. Streets run down to the water from every part of it.', 'cityAx', { axCity: 'p' }, { doc: 'L-01-GRW' }),
+      BEAT('2,300 שנה של התפתחות, במבט מן הים.', '2,300 years of development, seen from the sea.', 'frontWide', { shore: 1 }, { film: 1 }),
       BEAT('ב־1864 חומת ים עדיין עמדה בין העיר למים.', 'In 1864 a sea wall still stood between the city and the water.', 'wall3d', { wall: 1, remains: 1, year: '1864', lbl: ['wall'], lg: ['wall'] }, { note: ['קו החומה משוחזר מ־3 שרידים מאומתים (±15–25 מ׳). הגובה והעובי להמחשה. קווי החוף משוחזרים ממפות מעוגנות (±30–55 מ׳).', 'Wall line reconstructed from 3 verified remains (±15–25 m). Height and width are illustrative. Shorelines from georeferenced maps (±30–55 m).'] }),
       BEAT('בין 1866 ל־1874 החומה נהרסה. על המים נבנה רציף, וקו החוף זז החוצה.', 'In 1866–1874 the wall came down. A quay was built on the water and the shoreline moved out.', 'wall3d', { shy: 1882, quay: 1, wall: 0, wallGhost: 1, year: '1882', lbl: ['quay', 'ghost'], lg: ['quayM', 'ghost'] }, { note: ['הרציף משורטט ממפת 1882 המעוגנת (±30–55 מ׳). הגובה להמחשה בלבד.', 'The quay is traced from the georeferenced 1882 map (±30–55 m). Height is illustrative only.'] }),
       BEAT('אחרי השריפה של 1917, תוכנית אברר (1919) מסדרת את העיר מחדש, עם צירים אל הים.', 'After the 1917 fire, the Hébrard plan (1919) reorders the city, with axes to the sea.', 'fire', { shy: 1882, quay: 1, fire: 1, wallGhost: 1, year: '1919', lbl: ['fire', 'quay'], lg: ['fire', 'quayM', 'ghost'] }),
@@ -617,7 +618,24 @@
     if (live && box.dataset.typ) { S.over = 'gal'; apply(Object.assign({}, st, { skTyp: i + 1 }), true, 1); }
     if (live && box.dataset.pool) { S.over = 'gal'; apply(Object.assign({}, st, { pools: i + 1 }), true, 1); }
   }
+  // הסרטון "סלוניקי מן הים": נטען רק בלחיצה, מהכתובת הקיימת של דף הסרטון
+  function openFilm(trig) {
+    let d = $('#u8-film');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'u8-film'; document.body.appendChild(d);
+      d.addEventListener('close', () => { const v = $('video', d); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } d.innerHTML = ''; if (d._t && d._t.isConnected) d._t.focus({ preventScroll: true }); });
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      ['keydown', 'wheel', 'touchmove'].forEach((n) => d.addEventListener(n, (e) => e.stopPropagation(), { passive: true }));
+    }
+    const l = t('he', 'en'), base = 'https://thessaloniki-urbanstudio.github.io/FromTheSea/'; d._t = trig;
+    d.setAttribute('aria-label', t('סלוניקי מן הים', 'Thessaloniki from the Sea'));
+    d.innerHTML = `<header><b>${t('סלוניקי מן הים · 2,300 שנה', 'Thessaloniki from the Sea · 2,300 years')}</b><button type="button" aria-label="${t('סגירה', 'Close')}">✕</button></header><video controls playsinline preload="auto" poster="${D.film[l]}" src="${base}film_${l}.mp4"></video><p hidden>${t('הסרטון לא נטען. צריך חיבור לאינטרנט. ', 'The film did not load. An internet connection is needed. ')}<a href="${base}#${l}" target="_blank" rel="noopener">${t('לדף הסרטון', 'Film page')}</a></p>`;
+    $('button', d).addEventListener('click', () => d.close());
+    const v = $('video', d); v.addEventListener('error', () => { if (v.getAttribute('src')) $('p', d).hidden = false; });
+    d.showModal(); v.focus({ preventScroll: true }); const p = v.play(); if (p) p.catch(() => {});
+  }
   function wire8(col) {
+    $$('[data-film]', col).forEach((x) => x.addEventListener('click', () => openFilm(x)));
     $$('.u8-cmp', col).forEach((f) => { const r = $('input', f); const set = () => f.style.setProperty('--v', r.value + '%'); r.addEventListener('input', set); set(); });
     $$('.u8-gal', col).forEach((g) => {
       $$('[data-gali]', g).forEach((y) => y.addEventListener('click', () => galSet(g, +y.dataset.gali)));
@@ -642,6 +660,7 @@
     if (b.ui === 'exp' && D.exp) ui += `<div class="u4-chips col" role="group" aria-label="${t('ארבע הרשתות', 'The four networks')}">${D.exp.planes.slice(1).reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
     if (b.st.lg) { const LG = { wall: ['#A7452F', 'solid', 'חומת הים (משוחזרת, ±15–25 מ׳)', 'Sea wall (reconstructed, ±15–25 m)'], ghost: ['#A7452F', 'dash', 'קו החומה שנהרסה', 'Line of the demolished wall'], quay: ['#263F59', 'solid', 'הרציף של 1882 (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay (georeferenced map, ±30–55 m)'], quayM: ['#D8C8AD', 'solid', 'הרציף של 1882, מודל (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay, modelled (georeferenced map, ±30–55 m)'], fire: ['#C0582F', 'solid', 'אזור השריפה הגדולה, 18–19.8.1917 (ממפה מעוגנת)', 'Area of the Great Fire, 18–19.8.1917 (georeferenced map)'], quayOld: ['#34383C', 'dash', 'הרציף של 1882', 'The 1882 quay'], now: ['#263F59', 'solid', 'קו החוף היום (OSM)', 'Shoreline today (OSM)'] };
       ui += `<ul class="u4-lg">${b.st.lg.map((k) => { const [c, ty, he, en] = LG[k]; return `<li><i class="${ty}" style="--c:${c}"></i>${esc(t(he, en))}</li>`; }).join('')}</ul>`; }
+    if (b.film) ui += `<button type="button" class="u8-film" data-film><img alt="" src="${D.film[t('he', 'en')]}"><i aria-hidden="true"></i><span><b>${t('צפייה בסרטון', 'Watch the film')}</b> · ${t('100 שניות, ללא קול', '100 seconds, no sound')}</span></button>`;
     if (b.lg8) ui += lg8Html(b.lg8);
     if (b.ui === 'concl') ui += conclHtml();
     if (b.ui === 'jun') ui += junHtml();
