@@ -30,6 +30,8 @@
     cross: { center: [22.9405, 40.6322], zoom: 16.35, bearing: B_FRONT, pitch: 24 },
     hist: { center: [22.9428, 40.6352], zoom: 14.55, bearing: 0, pitch: 0 },
     hist1936: { center: [22.9395, 40.6350], zoom: 14.75, bearing: 0, pitch: 0 },
+    water: { center: [22.9447, 40.6172], zoom: 13.5, bearing: B_FRONT, pitch: 0 },
+    grow: { center: [22.9450, 40.6262], zoom: 12.2, bearing: B_FRONT, pitch: 0 },
     sqTop: { center: [22.9382, 40.6342], zoom: 16.6, bearing: B_FRONT, pitch: 0 },
     focus: { center: [22.9415, 40.6330], zoom: 14.95, bearing: B_FRONT, pitch: 0 },
     anchors: { center: [22.9413, 40.6312], zoom: 15.0, bearing: B_FRONT, pitch: 0 },
@@ -64,43 +66,49 @@
   const WP = [[0, 0.6], [0.6, 0.86], [0.86, 0.96], [0.96, 1]];
   const WST = (i, o) => Object.assign({ shore: 1, rt: 'venizelou', rtP: WP[i] }, o || {});
   const CUT8 = { ts: { ll: [22.94008, 40.634427], he: 'חתך צימיסקי', en: 'Tsimiski section' }, nk1: { ll: [22.943445, 40.630107], he: 'חתך ניקיס', en: 'Nikis section' }, nk4: { ll: [22.937699, 40.633569], he: 'חתך מול הכיכר', en: 'Section at the square' }, ari: { ll: [22.94059, 40.631765], he: 'חתך אריסטוטלוס', en: 'Aristotelous section' }, ags: { ll: [22.9438, 40.6313], he: 'חתך אגיה סופיה', en: 'Agia Sofia section' }, eye: { ll: [22.9411, 40.6327], he: 'נקודת המבט', en: 'Viewpoint' } };
+  const NKCAM = { center: [22.9437, 40.6298], zoom: 15.55, bearing: B_FRONT, pitch: 0 };
   const SC = [
     { id: 'c01', n: '1', he: 'העיר שנולדה מהים', en: 'The city born of the sea', years: true, beats: [
-      BEAT('סלוניקי יושבת על המים. אפשר ללכת לאורך הים, מהנמל הישן ועד המגדל הלבן.', 'Thessaloniki sits on the water. You can walk along the sea, from the old port to the White Tower.', 'frontWide', { shore: 'p', names: ['port', 'tower'] }, { hint: true }),
-      BEAT('העיר גדלה מהים והלאה, תקופה אחר תקופה. מכל חלקיה יורדים רחובות אל המים.', 'The city grew outward from the sea, period after period. Streets run down to the water from every part of it.', 'cityAx', { axCity: 'p' }, { doc: 'L-01-GRW' }),
-      BEAT('2,300 שנה של התפתחות, במבט מן הים.', '2,300 years of development, seen from the sea.', 'frontWide', { shore: 1 }, { film: 1 }),
-      BEAT('ב־1864 חומת ים עדיין עמדה בין העיר למים.', 'In 1864 a sea wall still stood between the city and the water.', 'wall3d', { wall: 1, remains: 1, year: '1864', lbl: ['wall'], lg: ['wall'] }, { note: ['קו החומה משוחזר מ־3 שרידים מאומתים (±15–25 מ׳). הגובה והעובי להמחשה. קווי החוף משוחזרים ממפות מעוגנות (±30–55 מ׳).', 'Wall line reconstructed from 3 verified remains (±15–25 m). Height and width are illustrative. Shorelines from georeferenced maps (±30–55 m).'] }),
+      BEAT('סלוניקי התפתחה לאורך הים. חזית המים שלה נמשכת מהנמל הישן, דרך הטיילת הישנה והמגדל הלבן, ועד לגנים של הטיילת החדשה. לאורך החוף מתקיים רצף של תנועה, שהייה ומפגש.|אבל מה קורה כשמנסים להגיע אל הים מתוך העיר?', 'Thessaloniki developed along the sea. Its waterfront runs from the old port, past the old promenade and the White Tower, to the gardens of the new promenade. Along the coast there is a continuous sequence of movement, rest and encounter.|But what happens when you try to reach the sea from inside the city?', 'water', { wf: 'p', names: ['wport', 'wt', 'hall', 'wold', 'wnew'] }, { hint: true, lg9: [['solid', '#9A9B98', 'הנמל הישן, רציף 1', 'Old port, Pier 1'], ['solid', '#263F59', 'הטיילת הישנה, כ־1.2 ק״מ', 'Old promenade, about 1.2 km'], ['solid', '#4D80B4', 'הטיילת החדשה, כ־3.8 ק״מ', 'New promenade, about 3.8 km']] }),
+      BEAT('העיר נולדה על שפת המים. בכל תקופה היא גדלה, ורוב מה שנוסף התרחק מהים.', 'The city was born at the water’s edge. In every period it grew, and most of what was added moved further from the sea.', 'grow', { grow: 1 }, { ui: 'grow', kd: 'm', tall: 6.4, note: ['שכבות הצמיחה: האטלס החברתי של סלוניקי, מפה 9 (Μ. Οικονόμου, 2024), אחרי עיגון ושרטוט מחדש. הגבול הרומי סכמטי. קו החוף שלפני 1870 משוחזר, והמילויים לפי שנות הבנייה של הנמל ושל הטיילת. השטחים והמרחקים נמדדו מהשכבות, בקירוב.', 'Growth layers: Thessaloniki Social Atlas, map 9 (Μ. Οικονόμου, 2024), georeferenced and redrawn. The Roman edge is schematic. The shoreline before 1870 is reconstructed; reclaimed land follows the construction dates of the port and the promenade. Areas and distances are measured from the layers, approximately.'] }),
+      BEAT('2,300 שנה של התפתחות, במבט מן הים.', '2,300 years of development, seen from the sea.', 'water', { wf: 1 }, { film: 1 }),
+      BEAT('מתקרבים אל החזית הישנה, המקום שבו העיר והים נפגשו לאורך רוב ההיסטוריה. ב־1864 חומת ים עדיין עמדה ביניהם.', 'We move closer to the old waterfront, where city and sea met for most of its history. In 1864 a sea wall still stood between them.', 'wall3d', { wall: 1, remains: 1, year: '1864', lbl: ['wall'], lg: ['wall'] }, { note: ['קו החומה משוחזר מ־3 שרידים מאומתים (±15–25 מ׳). הגובה והעובי להמחשה. קווי החוף משוחזרים ממפות מעוגנות (±30–55 מ׳).', 'Wall line reconstructed from 3 verified remains (±15–25 m). Height and width are illustrative. Shorelines from georeferenced maps (±30–55 m).'] }),
       BEAT('בין 1866 ל־1874 החומה נהרסה. על המים נבנה רציף, וקו החוף זז החוצה.', 'In 1866–1874 the wall came down. A quay was built on the water and the shoreline moved out.', 'wall3d', { shy: 1882, quay: 1, wall: 0, wallGhost: 1, year: '1882', lbl: ['quay', 'ghost'], lg: ['quayM', 'ghost'] }, { note: ['הרציף משורטט ממפת 1882 המעוגנת (±30–55 מ׳). הגובה להמחשה בלבד.', 'The quay is traced from the georeferenced 1882 map (±30–55 m). Height is illustrative only.'] }),
       BEAT('אחרי השריפה של 1917, תוכנית אברר (1919) מסדרת את העיר מחדש, עם צירים אל הים.', 'After the 1917 fire, the Hébrard plan (1919) reorders the city, with axes to the sea.', 'fire', { shy: 1882, quay: 1, fire: 1, wallGhost: 1, year: '1919', lbl: ['fire', 'quay'], lg: ['fire', 'quayM', 'ghost'] }),
-      BEAT('חמש תקופות, לוח על לוח. בכל לוח רואים איפה עבר קו המים. הזיזו את הסליידר כדי לפרק, ולחצו על תקופה כדי לבודד אותה.', 'Five periods, plate over plate. Each plate shows where the waterline ran. Move the slider to take it apart, and click a period to isolate it.', 'wallTop', { shore: 1, explode: 'hist' }, { ui: 'hexp', note: ['קווי החוף לפי מפות 1864, 1882 ו־1912 המעוגנות (±15–30 מ׳). הרציף והגושים ממפת 1882; אזור השריפה ממפת 1917; היום לפי OpenStreetMap ותוכנית הבסיס. הגבהים להמחשה בלבד.', 'Shorelines from the georeferenced 1864, 1882 and 1912 maps (±15–30 m). Quay and blocks from the 1882 map; fire area from the 1917 map; today from OpenStreetMap and the base plan. Heights are illustrative only.'] }),
-      BEAT('כך נוצר הנתק. החומה נעלמה, אבל הגבול נשאר: רציף, כביש וחניון. בציר הכיכר, קו החומה נמצא היום כ־110 מ׳ מהמים.', 'This is how the break formed. The wall is gone, but the boundary stayed: a quay, a road, a car park. On the square axis, the wall line is now about 110 m from the water.', 'wallTop', { shore: 1, shy: 2026, shyOld: [1882], wallGhost: 1, remains: 1, year: '2026', lbl: ['now', 'ghost'], lg: ['now', 'quayOld', 'ghost'] })
+      BEAT('בציר הכיכר, קו החומה נמצא היום כ־110 מ׳ מהמים. בין השניים נמצאים היום רציף, כביש וכיכר ששימשה כחניון.', 'On the square axis, the wall line is now about 110 m from the water. Between the two there is now a quay, a road, and a square used as a car park.', 'wallTop', { shore: 1, shy: 2026, shyOld: [1882], wallGhost: 1, remains: 1, year: '2024', lbl: ['now', 'ghost'], lg: ['now', 'quayOld', 'ghost'] }, { kd: 'm' })
     ] },
     { id: 'c02', n: '2', he: 'הים שנשאר ברקע', en: 'The sea left in the background', beats: [
-      BEAT('כיצד התכנון והשימוש בחזית הים משפיעים על הקשר היומיומי עם הים, ואילו מהלכים יכולים לחדש אותו?', 'How do the planning and use of the waterfront shape the everyday connection to the sea, and which moves can renew it?', 'frontWide', { shore: 1 }, { q: 1 }),
-      BEAT('חמישה צירים יורדים מאגנטיה אל הים. באילו מהם מגיעים עד המים?', 'Five axes run from Egnatia down to the sea. Which of them reach the water?', 'front', { shore: 1, ax5: 'p' }, { ui: 'ax5', note: ['הצירים לפי תוכנית המצב הקיים 1:1,500, מעוגנים לתוכנית הבסיס.', 'Axes as drawn on the existing-state plan 1:1,500, registered to the base plan.'] }),
-      BEAT('באריסטוטלוס ובאגיה סופיה מגיעים ברצף עד המים. בוניזלו רואים את הים. איונוס דרגומי ואתניקיס אמיניס נקטעים לפני המים.', 'Aristotelous and Agias Sofias reach the water continuously. On Venizelou you see the sea. Ionos Dragoumi and Ethnikis Amynis are cut before the water.', 'front', { shore: 1, ax5s: 1 }, { lg5: 'ax' }),
-      BEAT('החסם התחבורתי: ניקיס. 11 מעברים לאורך 1,328 מ׳, ומרווח של עד 273 מ׳ ביניהם.', 'The traffic barrier: Nikis. 11 crossings along 1,328 m, with gaps of up to 273 m between them.', { center: [22.9437, 40.6298], zoom: 15.55, bearing: B_FRONT, pitch: 0 }, { shore: 1, ax5s: 1, cross: 'p', gap: 'p' }, { doc: 'B-BLK' }),
-      BEAT('החסם הפיזי: קיר הרציף. באף אחד מהצירים לא מופתה ירידה אל מפלס המים.', 'The physical barrier: the quay wall. On none of the axes is a way down to the water level mapped.', 'nikis', { shore: 1, cuts: ['nk1'] }, { doc: 'K-NK1-EX' }),
-      BEAT('החסם הסביבתי: הים עצמו. בגשם חזק נגר וביוב עלולים להתערבב ולגלוש למפרץ, ולפעמים פורחות בו אצות.', 'The environmental barrier: the sea itself. In heavy rain, runoff and sewage may mix and spill into the gulf, and at times algae bloom.', 'frontWide', { shore: 1 }, { gal: { items: [['W-RAIN', 'גשם', 'Rain'], ['L-06-SEC', 'מתחת למים', 'Under water'], ['L-06-A11', 'פריחת אצות', 'Algal bloom']] } }),
+      BEAT('כיצד התכנון והשימוש בחזית הים משפיעים על הקשר היומיומי עם הים, ואילו מהלכים יכולים לחדש אותו?', 'How do the planning and use of the waterfront shape the everyday connection to the sea, and which moves can renew it?', 'water', { wf: 1 }, { q: 1 }),
+      BEAT('הרחובות היורדים אל הים יוצרים קשרים שונים בין העיר לקו המים. בחלקם הים נוכח במבט, באחרים הרצף המרחבי נקטע או משתנה לאורך הדרך.|כדי להשוות ביניהם בודקים ארבע רציפויות:', 'The streets running down to the sea create different connections between the city and the water. In some the sea is present in the view; in others the spatial sequence breaks or changes along the way.|To compare them we check four kinds of continuity:', 'front', { shore: 1 }, { ui: 'cont4' }),
+      BEAT('שדרות ניקיס מקבילות לחוף, בין הבניינים לטיילת. כדי להגיע אל הטיילת הולכי הרגל חוצים אותן.', 'Nikis Avenue runs parallel to the coast, between the buildings and the promenade. To reach the promenade, pedestrians cross it.', NKCAM, { shore: 1, nk: 'p' }, { kd: 'f', doc: 'K-NK1-EX' }),
+      BEAT('חמישה רחובות יורדים מאגנטיה אל הים.', 'Five streets run from Egnatia down to the sea.', 'front', { shore: 1, nk: 1, ax5: 'p' }, { kd: 'f', ui: 'ax5', note: ['הצירים לפי תוכנית המצב הקיים 1:1,500, מעוגנים לתוכנית הבסיס.', 'Axes as drawn on the existing-state plan 1:1,500, registered to the base plan.'] }),
+      BEAT('כל החמישה מגיעים עד ניקיס. לאורכה 11 מעברי חצייה, ובין שניים מהם מרווח של 273 מ׳. מיקום המעברים, רוחב הכביש והמשכיות המדרכות קובעים אם ההגעה אל הטיילת ישירה.', 'All five reach Nikis. There are 11 crossings along it, with a gap of 273 m between two of them. The position of the crossings, the width of the road and the continuity of the pavements decide whether the way to the promenade is direct.', NKCAM, { shore: 1, nk: 1, ax5: 1, cross: 'p', gap: 'p' }, { kd: 'm', lg9: [['dot', '#263F59', 'מעבר מרומזר', 'Signalised crossing'], ['ring', '#263F59', 'מעבר בלי רמזור', 'Crossing without signals']], more: ['B-BLK'] }),
+      BEAT('הנתק שונה מרחוב לרחוב. לחצו על רחוב כדי לראות היכן הוא נוצר ולמה.', 'The break differs from street to street. Click a street to see where it forms and why.', 'front', { shore: 1, nk: 1, ax5: 1, cross: 1, sight: 1, brk: 1 }, { kd: 'm', ui: 'mat', note: ['מצב 2024: OpenStreetMap, ‏1.1.2025, ומיפויי המבט של המחקר. עצים וכלי רכב לא נכללו בבדיקת המבט. נגישות המעברים לא נסקרה בשטח.', 'State of 2024: OpenStreetMap, 1.1.2025, and the research view mappings. Trees and vehicles are not included in the view test. Accessibility of the crossings was not surveyed on site.'] }),
+      BEAT('כך הולכים בפועל. בארבעה רחובות חוצים בקצה הרחוב או סמוך לו. בוניזלו רואים את הים ישר מולנו, אבל עוקפים 85 מ׳ מערבה או 93 מ׳ מזרחה עד למעבר.', 'This is how people actually walk. On four streets you cross at the end of the street or close to it. On Venizelou the sea is straight ahead, but the way to a crossing is a detour of 85 m west or 93 m east.', { center: [22.9399, 40.6321], zoom: 16.15, bearing: B_FRONT, pitch: 0 }, { shore: 1, nk: 1, nkDim: 1, ax5: 1, cross: 1, sight: 1, go: 'p', det: 1 }, { kd: 'm', lg9: [['solid', '#5D6C30', 'חצייה סמוך לציר', 'Crossing close to the axis'], ['dash', '#A7452F', 'עקיפה עד למעבר', 'Detour to a crossing'], ['dash', '#4D80B4', 'רואים את הים', 'The sea is visible']] }),
+      BEAT('לראות את הים, להגיע אליו ולשהות לידו הם שלושה דברים שונים. טיילת רציפה לאורך החוף לא מבטיחה קשר טוב בין העיר לים.', 'Seeing the sea, reaching it and staying beside it are three different things. A continuous promenade along the coast does not guarantee a good connection between city and sea.', 'front', { shore: 1, wf: 1, ax5: 1, go: 1, cross: 1 }, { kd: 'i', ui: 'lv3' }),
+      BEAT('גם הים עצמו הוא חסם. בגשם חזק נגר וביוב עלולים להתערבב ולגלוש למפרץ, ולפעמים פורחות בו אצות.', 'The sea itself is a barrier too. In heavy rain, runoff and sewage may mix and spill into the gulf, and at times algae bloom.', 'frontWide', { shore: 1 }, { gal: { items: [['W-RAIN', 'גשם', 'Rain'], ['L-06-SEC', 'מתחת למים', 'Under water'], ['L-06-A11', 'פריחת אצות', 'Algal bloom']] } }),
       BEAT('עכשיו הולכים. יוצאים מאגנטיה ויורדים ברחוב וניזלו אל הים, 522 מ׳.', 'Now we walk. From Egnatia down Venizelou Street to the sea, 522 m.', WCAM[0], WST(0), { walk: 0, doc: 'E-A1' }),
-      BEAT('הדרך נפתחת אל כיכר אלפתריאס, ונעצרת במכוניות.', 'The way opens onto Eleftherias Square, and stops at parked cars.', WCAM[1], WST(1, { ring: 'elef', ref: true }), { walk: 1, doc: 'S-EYE-EX' }),
-      BEAT('בין הכיכר לטיילת: 8.6 מ׳ של כביש.', 'Between the square and the promenade: 8.6 m of road.', WCAM[2], WST(2, { cross: 1, cuts: ['nk4'] }), { walk: 2, doc: 'K-NK4-EX' }),
+      BEAT('הדרך נפתחת אל כיכר אלפתריאס, שב־2024 שימשה כחניון.', 'The way opens onto Eleftherias Square, used as a car park in 2024.', WCAM[1], WST(1, { ring: 'elef', ref: true }), { walk: 1, doc: 'S-EYE-EX' }),
+      BEAT('בין הכיכר לטיילת: 8.6 מ׳ של כביש. בהמשך הישר אין מעבר חצייה.', 'Between the square and the promenade: 8.6 m of road. There is no crossing straight ahead.', WCAM[2], WST(2, { cross: 1, cuts: ['nk4'] }), { walk: 2, doc: 'K-NK4-EX' }),
       BEAT('מגיעים לשפת הרציף. את הים רואים, אבל לא נוגעים בו.', 'We reach the edge of the quay. You see the sea, but you cannot touch it.', WCAM[3], WST(3, { rtEnd: 'vis' }), { walk: 3, doc: 'W-TL0', note: ['החתך מצויר בציר אריסטוטלוס. גוון המים להמחשה, לא מדידה.', 'The section is drawn on the Aristotelous axis. Water colour is illustrative, not measured.'] })
     ] },
     { id: 'c03', n: '3', he: 'קריאת העיר', en: 'Reading the city', beats: [
-      BEAT('השלד העירוני של החזית הישנה: צירים, נקודות וחיבורים.', 'The urban skeleton of the old waterfront: axes, points and connections.', 'focus', { shore: 1, focus: 'p' }, { doc: 'B-AXO' }),
-      BEAT('הצירים. השלד מקביל לים, לא ניצב לו: אגנטיה, צימיסקי וניקיס חזקים, והרחובות שיורדים אל המים קצרים.', 'The axes. The skeleton runs parallel to the sea, not towards it: Egnatia, Tsimiski and Nikis are strong, and the streets down to the water are short.', 'focus', { shore: 1, focus: 1, sk: 'p' }, { lg8: 'ax', more: ['B-AX'] }),
-      BEAT('הנקודות. 66 מוקדים שמושכים אנשים, רובם בשתי רצועות: בין אגנטיה לצימיסקי, ולאורך קו המים.', 'The points. 66 anchors that draw people, most of them in two strips: between Egnatia and Tsimiski, and along the waterline.', 'focus', { shore: 1, focus: 1, sk: 1, skDim: 1, pts: 'p' }, { lg8: 'pt', more: ['B-PT'] }),
-      BEAT('חמישה מהם הם העוגנים של החזית. לחצו על עוגן כדי לראות אותו.', 'Five of them anchor the waterfront. Click an anchor to see it.', 'anchors', { shore: 1, focus: 1, anchors: [1, 2, 3, 4, 5] }, { ui: 'arc' }),
-      BEAT('החיבורים. 62 מפגשים בין רחובות, 6 מהם ראשיים. רק מפגש ראשי אחד נוגע בים: כיכר אלפתריאס.', 'The connections. 62 street junctions, 6 of them main ones. Only one main junction touches the sea: Eleftherias Square.', 'focus', { shore: 1, sk: 1, skDim: 1, jn: 'p', cross: 1 }, { lg8: 'jn', more: ['B-CN'] }),
-      BEAT('על השלד יושבות ארבע רשתות: ירוקה, כלכלית, הליכה, וציר מורשת וזיכרון. הזיזו את הסליידר כדי לפרק, ולחצו על רשת כדי לבודד אותה.', 'Four networks sit on the skeleton: green, economic, walking, and a heritage and memory axis. Move the slider to take them apart, and click a network to isolate it.', 'focus', { shore: 1, focus: 1, explode: 'p' }, { ui: 'exp', more: ['V-NET-G', 'V-NET-E', 'V-NET-W', 'V-NET-H'], note: ['מצב קיים. מקורות: תוכנית הבסיס 1:1,500, OpenStreetMap, מיפויי המחקר. ברשת הכלכלית: מבני מסחר ומלונות. לבניינים בלי נתון גובה (כמחצית) הונחו 6 קומות, החציון באזור.', 'Existing state. Sources: 1:1,500 base plan, OpenStreetMap, the research mappings. Economic network: commercial and hotel buildings. Buildings without height data (about half) are shown at 6 storeys, the local median.'] }),
-      BEAT('שישה מיפויים של העיר היום הצביעו על עוגן אחד: כיכר אלפתריאס, שטח פתוח על המים ששימש כחניון.', 'Six mappings of the city today pointed to one anchor: Eleftherias Square, open space on the water used as a car park.', 'sqTop', { shore: 1, ring: 'elef', ref: true, anchors: [3], hi: [3] }, { doc: 'F-02', ui: 'six' }),
-      BEAT('מה לוקחים מהמחקר אל התכנון?', 'What do we take from the research into the plan?', 'front', { shore: 1, ax5s: 1, cross: 1 }, { ui: 'concl', more: ['B-SUM'] })
+      BEAT('השלד העירוני של החזית הישנה: צירים, נקודות וחיבורים.', 'The urban skeleton of the old waterfront: axes, points and connections.', 'focus', { shore: 1, sk: 'p', skDim: 1 }, { doc: 'B-AXO' }),
+      BEAT('הצירים. השלד מקביל לים, לא ניצב לו: אגנטיה, צימיסקי וניקיס חזקים, והרחובות שיורדים אל המים קצרים.', 'The axes. The skeleton runs parallel to the sea, not towards it: Egnatia, Tsimiski and Nikis are strong, and the streets down to the water are short.', 'focus', { shore: 1, sk: 'p' }, { kd: 'm', lg8: 'ax', more: ['B-AX'] }),
+      BEAT('הנקודות. 66 מוקדים שמושכים אנשים, רובם בשתי רצועות: בין אגנטיה לצימיסקי, ולאורך קו המים.', 'The points. 66 anchors that draw people, most of them in two strips: between Egnatia and Tsimiski, and along the waterline.', 'focus', { shore: 1, sk: 1, skDim: 1, pts: 'p' }, { kd: 'm', lg8: 'pt', more: ['B-PT'] }),
+      BEAT('בחרנו מתוכם חמישה עוגנים לאורך החזית. לחצו על עוגן כדי לראות אותו.', 'We picked five of them as the anchors of the waterfront. Click an anchor to see it.', 'anchors', { shore: 1, anchors: [1, 2, 3, 4, 5] }, { kd: 'i', ui: 'arc' }),
+      BEAT('החיבורים. 62 מפגשים בין רחובות, 6 מהם ראשיים. רק מפגש ראשי אחד נוגע בים: כיכר אלפתריאס.', 'The connections. 62 street junctions, 6 of them main ones. Only one main junction touches the sea: Eleftherias Square.', 'focus', { shore: 1, sk: 1, skDim: 1, jn: 'p', cross: 1 }, { kd: 'm', lg8: 'jn', more: ['B-CN'] }),
+      BEAT('על השלד יושבות ארבע רשתות: ירוקה, כלכלית, הליכה, וציר מורשת וזיכרון. הגלילה מפרידה ביניהן. לחצו על רשת כדי לבודד אותה.', 'Four networks sit on the skeleton: green, economic, walking, and a heritage and memory axis. Scrolling separates them. Click a network to isolate it.', 'focus', { shore: 1, explode: 1 }, { ui: 'exp', tall: 2.4, more: ['V-NET-G', 'V-NET-E', 'V-NET-W', 'V-NET-H'], note: ['מצב קיים. מקורות: תוכנית הבסיס 1:1,500, OpenStreetMap, מיפויי המחקר. ברשת הכלכלית: מבני מסחר ומלונות. לבניינים בלי נתון גובה (כמחצית) הונחו 6 קומות, החציון באזור.', 'Existing state. Sources: 1:1,500 base plan, OpenStreetMap, the research mappings. Economic network: commercial and hotel buildings. Buildings without height data (about half) are shown at 6 storeys, the local median.'] }),
+      BEAT('קריאה משולבת של המיפויים העירוניים חשפה את מערכות היחסים בין הרחובות, מוקדי הפעילות, התנועה, המורשת והמרחבים הציבוריים לאורך חזית הים.', 'Reading the urban mappings together revealed the relations between streets, centres of activity, movement, heritage and public space along the waterfront.', 'water', { wf: 1, wfDim: 0.55 }, { doc: 'F-02', ui: 'six', tall: 2.6 }),
+      BEAT('כשמניחים את המערכות זו על זו, רק בשניים מתוך 62 המפגשים נמצאים ארבעה סוגי מוקדים בטווח של 120 מ׳. אחד מהם, היחיד שהוא מפגש ראשי, נמצא בפינת כיכר אלפתריאס. הדליקו וכבו מערכות כדי להשוות.', 'When the systems are laid over one another, only 2 of the 62 junctions have four kinds of anchors within 120 m. One of them, the only main junction, is at the corner of Eleftherias Square. Switch systems on and off to compare.', 'focus', { shore: 1, sk: 1, skDim: 1, pts: 1, meet: 'p', cross: 1 }, { kd: 'm', ui: 'sys', lg9: [['ring', '#263F59', 'מפגש של ארבעה סוגי מוקדים', 'Four kinds of anchors meet']], note: ['נספרו שישה סוגי מוקדים מתוך 66 הנקודות שבמפה, בקו אווירי מכל מפגש.', 'Counted over six kinds of anchors among the 66 mapped points, as a straight-line distance from each junction.'] }),
+      BEAT('מתוך הקריאה הזו בחרנו להתמקד ברצועה שבין הנמל הישן למגדל הלבן, 1,120 דונם. שני ממצאים הובילו לשם: כיכר היסטורית ששימשה כחניון, וקשר קטוע בין העיר הצפופה לים לאורך ניקיס.', 'From this reading we chose to focus on the strip between the old port and the White Tower, 1,120 dunams. Two findings led there: a historic square used as a car park, and a broken link between the dense city and the sea along Nikis.', 'frontWide', { shore: 1, focus: 'p', nk: 1, names: ['port', 'tower'] }, { kd: 'd', doc: 'L-04-FOC' }),
+      BEAT('בתוך הרצועה בולטת כיכר אלפתריאס כמקום שבו נפגשים זיכרון היסטורי, תנועה, שימושי קרקע ופוטנציאל למרחב ציבורי משמעותי.', 'Within the strip, Eleftherias Square stands out as the place where historical memory, movement, land use and the potential for a meaningful public space meet.', 'sqTop', { shore: 1, ring: 'elef', ref: true, sk: 1, skDim: 1, pts: 1, cross: 1, meet: 1 }, { kd: 'i', doc: 'L-04-USE' }),
+      BEAT('מה לוקחים מהמחקר אל התכנון?', 'What do we take from the research into the plan?', 'front', { shore: 1, nk: 1, ax5: 1, cross: 1, brk: 1 }, { ui: 'concl', more: ['B-SUM'] })
     ] },
     { id: 'c04', n: '4', he: 'אסטרטגיה עירונית', en: 'Urban strategy', beats: [
-      BEAT('מהמסקנות נגזרו חמישה עקרונות תכנון.', 'Five planning principles came from the conclusions.', 'focus', { shore: 1, focus: 1, ax5s: 1, cross: 1, ring: 'elef' }, { doc: 'N-PR', ui: 'where' }),
+      BEAT('מהמסקנות נגזרו חמישה עקרונות תכנון.', 'Five planning principles came from the conclusions.', 'focus', { shore: 1, focus: 1, ax5: 1, cross: 1, ring: 'elef' }, { kd: 'd', doc: 'N-PR', ui: 'where' }),
       BEAT('נבחנו שתי חלופות. החליפו ביניהן באותו מסגור.', 'Two alternatives were examined. Switch between them in the same frame.', 'front', { shore: 1, focus: 1 }, { doc: 'ALT-A', ui: 'ab', note: ['החשמלית שמופיעה בחלופה ב׳ לא נכנסה לתוכנית.', 'The tram shown in alternative B did not enter the plan.'] }),
-      BEAT('בחרנו לשלב. מא׳ נלקח הים כעמוד שדרה, מב׳ הצירים שיורדים אליו. ניקיס הופכת לפארק חוף.', 'We chose to combine. From A, the sea as a spine; from B, the axes running down to it. Nikis becomes a coastal park.', 'plan', { shore: 1, plan: ['walk', 'green', 'water'], base: true }, { doc: 'N-NIK', ver: 1 }),
+      BEAT('בחרנו לשלב. מא׳ נלקח הים כעמוד שדרה, מב׳ הצירים שיורדים אליו. ניקיס הופכת לפארק חוף.', 'We chose to combine. From A, the sea as a spine; from B, the axes running down to it. Nikis becomes a coastal park.', 'plan', { shore: 1, plan: ['walk', 'green', 'water'], base: true }, { kd: 'd', doc: 'N-NIK', ver: 1 }),
       BEAT('התוכנית המשולבת: "הים נכנס לעיר".', 'The combined plan: "The sea enters the city".', 'plan', { plan: ['full'] }, { doc: 'N-PLAN', ver: 1, planK: 1 }),
       BEAT('חמישה עקרונות, תוכנית אחת. לחצו על עיקרון כדי לבודד אותו במפה.', 'Five principles, one plan. Click a principle to isolate it on the map.', 'plan', { plan: ['walk', 'green', 'water', 'her', 'floor'], base: true }, { doc: 'N-5P', ui: 'princ' }),
       BEAT('ארבעה שלבים: פותחים, נכנסים, מחברים, שוהים. לחצו על שלב.', 'Four stages: open, enter, connect, stay. Click a stage.', 'plan', { plan: ['full'] }, { ui: 'ph' }),
@@ -115,8 +123,8 @@
       BEAT('ארבע הרשתות נפגשות באותו רחוב: צל, מסחר, הליכה ומורשת.', 'The four networks meet in the same street: shade, commerce, walking and heritage.', 'plan', { plan: ['walk', 'green', 'her', 'floor'], base: true }, { doc: 'K-NET', ver: 1 })
     ] },
     { id: 'c06', n: '6', he: 'הכיכר', en: 'The square', beats: [
-      BEAT('כיכר אלפתריאס. שטח פתוח גדול על המים, בסוף וניזלו, ששימש כחניון.', 'Eleftherias Square. A large open space on the water, at the end of Venizelou, used as a car park.', 'square', { shore: 1, ring: 'elef', ref: true }, { doc: 'L-05-ELE' }),
-      BEAT('ב־1942 הייתה כאן זירת השבת השחורה. מקום טעון בזיכרון, ששימש לחניה.', 'In 1942 it was the site of the Black Sabbath. A place charged with memory, used for parking.', 'square', { shore: 1, ring: 'elef' }, { doc: 'R-ELTL' }),
+      BEAT('כיכר אלפתריאס. שטח פתוח גדול על המים, בסוף וניזלו, ששימש ב־2024 כחניון.', 'Eleftherias Square. A large open space on the water, at the end of Venizelou, used as a car park in 2024.', 'square', { shore: 1, ring: 'elef', ref: true }, { kd: 'f', doc: 'ANC-A3', more: ['L-05-ELE', 'L-04-USE'] }),
+      BEAT('ב־11.7.1942, השבת השחורה, כונסו כאן בכפייה גברים יהודים מהעיר. היום ניצבת בכיכר אנדרטה לזכר הקהילה.', 'On 11 July 1942, the Black Sabbath, Jewish men of the city were rounded up here. Today a memorial to the community stands in the square.', 'square', { shore: 1, ring: 'elef' }, { kd: 'f', doc: 'ANC-M3', more: ['R-ELTL'] }),
       BEAT('המרחב הציבורי מתחלק לשלושה: גן שקט, רחבת התכנסות, ומעבר יומיומי אל המים.', 'The public space has three parts: a quiet garden, a gathering plaza, and an everyday passage to the water.', 'sqMid', { shore: 1, ring: 'elef', plan: ['full'] }, { gal: { items: [['S-PLAN', 'תוכנית', 'Plan'], ['S-RAIN', 'חתך', 'Section']] }, more: ['S-SQ'], ver: 1 }),
       BEAT('בכיכר נפגשות ארבע הרשתות: ירוקה, כלכלית, הליכה, וציר המורשת.', 'The four networks meet in the square: green, economic, walking and the heritage axis.', 'sqTop', { ring: 'elef', plan: ['walk', 'green', 'her', 'floor'], base: true }, { doc: 'V-SQ4', ver: 1 }),
       BEAT('והכיכר מתחברת לחזית: במקום כביש וחניון, כיכר, גן גשם, טיילת ומדרגות אל המים.', 'And the square joins the waterfront: instead of a road and a car park, a square, a rain garden, a promenade and steps to the water.', { center: [22.93775, 40.6336], zoom: 17.3, bearing: B_FRONT, pitch: 40 }, { shore: 1, cuts: ['nk4'] }, { cmp: ['K-NK4-EX', 'K-NK4-PR'], ver: 1 })
@@ -124,9 +132,9 @@
     { id: 'c07', n: '7', he: 'המפגש עם הים', en: 'Meeting the sea', beats: [
       BEAT('החזית היום: בניינים, כביש, טיילת, קיר. והים מתחתיו.', 'The front today: buildings, a road, a promenade, a wall. And the sea below it.', 'nikis', { shore: 1, sec: ['nikis'] }, { doc: 'L-06-SEC' }),
       BEAT('החזית בהצעה, באותו רוחב: 18.6 מ׳. הרכב יוצא, במקומו גן גשם, והטיילת יורדת אל המים.', 'The proposed front, same width: 18.6 m. Cars leave, a rain garden takes their place, and the promenade steps down to the water.', { center: [22.943445, 40.630107], zoom: 16.9, bearing: B_FRONT, pitch: 40 }, { shore: 1, cuts: ['nk1'] }, { cmp: ['K-NK1-EX', 'K-NK1-PR'], more: ['K-NK-EX', 'K-NK-PR'], ver: 1 }),
-      BEAT('בינתיים שוחים בבריכה. דוברה אחת, שלושה מקומות: עירוני, נמלי ופארק.', 'Until then, we swim in a pool. One barge, three places: civic, port and park.', 'front', { shore: 1, pools: 1 }, { gal: { pool: 1, items: [['W-P1', 'אריסטוטלוס', 'Aristotelous'], ['W-P2', 'מזח 1', 'Pier 1'], ['W-P3', 'גונארי', 'Gounari']] }, more: ['W-POOL', 'W-S1'], ver: 1 }),
+      BEAT('עד שהים נקי, מציעים לשחות בבריכה צפה. דוברה אחת, שלושה מקומות: עירוני, נמלי ופארק.', 'Until the sea is clean, we propose swimming in a floating pool. One barge, three places: civic, port and park.', 'front', { shore: 1, pools: 1 }, { gal: { pool: 1, items: [['W-P1', 'אריסטוטלוס', 'Aristotelous'], ['W-P2', 'מזח 1', 'Pier 1'], ['W-P3', 'גונארי', 'Gounari']] }, more: ['W-POOL', 'W-S1'], ver: 1 }),
       BEAT('בסוף התהליך נוגעים במים. מדרגות ומפרצון תחום מחליפים את הדוברה.', 'At the end of the process we touch the water. Steps and an enclosed cove replace the barge.', 'front', { shore: 1, pools: 1 }, { gal: { pool: 1, items: [['W-T1', 'אריסטוטלוס', 'Aristotelous'], ['W-T2', 'מזח 1', 'Pier 1'], ['W-T3', 'גונארי', 'Gounari']] }, more: ['W-S5'], ver: 1 }),
-      BEAT('בדרך לשם, הים מחלים. הזיזו את הסליידר לאורך השנים.', 'On the way there, the sea heals. Move the slider through the years.', { center: [22.94059, 40.6313], zoom: 16.2, bearing: B_FRONT, pitch: 40 }, { shore: 1, cuts: ['ari'] }, { gal: { range: 1, items: [['W-TL0', 'היום', 'Today'], ['W-TL1', 'שנים 0–3 · בריכות צפות', 'Years 0–3 · floating pools'], ['W-TL2', 'שנים 2–8 · הים מתחיל להתנקות', 'Years 2–8 · the sea starts to clear'], ['W-TL3', 'שנים 0–20 · העיר עוצרת את הגשם והביוב', 'Years 0–20 · the city holds rain and sewage'], ['W-TL4', 'שנים 2–6 · נקודות טיפול', 'Years 2–6 · treatment points'], ['W-TL5', 'שנים 10–20 · נכנסים למים', 'Years 10–20 · into the water'], ['W-TL6', 'שנים 20–50 · רחצה לאורך החזית', 'Years 20–50 · bathing along the front']] }, more: ['W-TL', 'W-RUN'], ver: 1, note: ['השנים הן הערכת הסטודיו, לא לוח זמנים מאושר. חלק מהשלבים חופפים. גוון המים מסמן שיפור, לא מדידה.', 'The years are the studio’s estimate, not an approved schedule. Some stages overlap. Water colour marks improvement, not a measurement.'] })
+      BEAT('בדרך לשם משקמים את הים, בהדרגה. הזיזו את הסליידר לאורך השנים.', 'On the way there the sea is restored, step by step. Move the slider through the years.', { center: [22.94059, 40.6313], zoom: 16.2, bearing: B_FRONT, pitch: 40 }, { shore: 1, cuts: ['ari'] }, { gal: { range: 1, items: [['W-TL0', 'היום', 'Today'], ['W-TL1', 'שנים 0–3 · בריכות צפות', 'Years 0–3 · floating pools'], ['W-TL2', 'שנים 2–8 · הים מתחיל להתנקות', 'Years 2–8 · the sea starts to clear'], ['W-TL3', 'שנים 0–20 · העיר עוצרת את הגשם והביוב', 'Years 0–20 · the city holds rain and sewage'], ['W-TL4', 'שנים 2–6 · נקודות טיפול', 'Years 2–6 · treatment points'], ['W-TL5', 'שנים 10–20 · נכנסים למים', 'Years 10–20 · into the water'], ['W-TL6', 'שנים 20–50 · רחצה לאורך החזית', 'Years 20–50 · bathing along the front']] }, more: ['W-TL', 'W-RUN'], ver: 1, note: ['השנים הן הערכת הסטודיו, לא לוח זמנים מאושר. חלק מהשלבים חופפים. גוון המים מסמן שיפור, לא מדידה.', 'The years are the studio’s estimate, not an approved schedule. Some stages overlap. Water colour marks improvement, not a measurement.'] })
     ] },
     { id: 'c08', n: '8', he: 'חוויה עירונית חדשה', en: 'A new urban experience', end: true, beats: [
       BEAT('אותו מסלול, אחרי ההתערבות. וניזלו הוא ציר הליכה, עם עצים וקומת קרקע פתוחה.', 'The same walk, after the intervention. Venizelou is a walking axis, with trees and an open ground floor.', WCAM[0], WST(0, { plan: ['full'] }), { walk: 0, ui: 'mcmp', ver: 1 }),
@@ -141,7 +149,7 @@
   const CH_PLAN = SC.findIndex((s) => s.id === 'c04');
   const STEPS = []; SC.forEach((s, si) => s.beats.forEach((b, bi) => STEPS.push({ si, bi, s, b })));
   const CHMAP = { c00: 'c01', c01: 'c01', c02: 'c03', c03: 'c02', c04: 'c03', c05: 'c03', c06: 'c05', c07: 'c03', c08: 'c04', c09: 'c04', c10: 'c04', c11: 'c04', c12: 'c08' };
-  const CHDOC = [[/^(R-ELTL|ANC-A3|L-05-ELE|E-S1)$/, 'c06'], [/^(L-05-NIK|E-T\d|N-NIK|L-06-SEC)$/, 'c07'], [/^(N-AS-|E-A\d)/, 'c05'], [/^F-SIDE$/, 'c02']];
+  const CHDOC = [[/^(R-ELTL|ANC-A3|ANC-M3|L-05-ELE|E-S1)$/, 'c06'], [/^(L-05-NIK|E-T\d|N-NIK|L-06-SEC)$/, 'c07'], [/^(N-AS-|E-A\d)/, 'c05'], [/^F-SIDE$/, 'c02']];
   const STEP_PLAN = STEPS.findIndex((x) => x.b.planK), PRINC_K = STEPS.findIndex((x) => x.b.ui === 'princ'), WHERE_K = STEPS.findIndex((x) => x.b.ui === 'where');
   const PR = [['1', 'walk', 'חיבור העיר לים', 'Linking city and sea', '#E9742A'], ['2', 'green', 'חזית ים ציבורית', 'Public waterfront', '#6D9A3A'], ['3', 'water', 'ים בריא וקצה פתוח', 'Healthy sea, open edge', '#3F8ECD'], ['4', 'her', 'שימור מורשת', 'Heritage', '#A7452F'], ['5', 'floor', 'ייעודי קרקע ועירוב שימושים', 'Land use and mixed use', '#EFCE4B']];
 
@@ -252,12 +260,13 @@
       gj('u8-pt', D.u5.sk_pt);
       addLayer({ id: 'u8-pt', type: 'circle', source: 'u8-pt', layout: { visibility: 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 5.5, 17, 11], 'circle-color': ['match', ['get', 's'], 'culture_heritage', '#A7452F', 'open_green', '#6F8450', 'economy_commerce', '#D2A63C', 'public_civic', CHA, 'transport', NAVY, AEG], 'circle-stroke-color': PAP, 'circle-stroke-width': 1.8, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } });
     }
+    layers9();
     gj('u4-sec', G.sec);
     addLayer({ id: 'u4-sec', type: 'line', source: 'u4-sec', layout: { visibility: 'none', 'line-cap': 'butt' }, paint: { 'line-color': NAVY, 'line-width': 2.5, 'line-dasharray': [4, 1.5] } });
     keepTop();
   }
   const MYL = () => (map.getStyle().layers || []).map((l) => l.id).filter((id) => /^u4-/.test(id));
-  function keepTop() { try { ['u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u8-ax', 'u8-axt', 'u5-ax5', 'u5-ax5-cont', 'u5-ax5-vis', 'u5-ax5-cut', 'u5-rt-case', 'u5-rt', 'u8-jn', 'u8-pt', 'u4-sec', 'u4-cross', 'u5-gap'].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
+  function keepTop() { try { [...ORD9, 'u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u9-meet', 'u9-wfc-port', 'u9-wfc-old', 'u9-wfc-new', 'u9-wf-port', 'u9-wf-old', 'u9-wf-new', 'u9-nk', 'u9-sight', 'u8-ax', 'u8-axt', 'u5-ax5', 'u9-goc', 'u9-go', 'u9-det', 'u5-ax5-cont', 'u5-ax5-vis', 'u5-ax5-cut', 'u5-rt-case', 'u5-rt', 'u8-jn', 'u8-pt', 'u4-sec', 'u4-cross', 'u5-gap'].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
 
   // סמנים: עיגול חמאה, עוגנים, שמות, מוקדי בדיקה, תוויות חתך
   const MK = {};
@@ -269,7 +278,7 @@
   function mkText(el) { $$('[data-he]', el).forEach((x) => { x.textContent = t(x.dataset.he, x.dataset.en); }); $$('.u4-anc', el).forEach((b) => b.setAttribute('aria-label', b.textContent.trim())); }
   function showMk(id, on) { const m = MK[id]; if (!m) return; if (on && !m._on) { m.addTo(map); m._on = true; requestAnimationFrame(() => m.getElement().classList.add('on')); } else if (!on && m._on) { m.getElement().classList.remove('on'); m.remove(); m._on = false; } }
   const ANCH = [
-    [1, [22.9351, 40.6328], 'רציף 1', 'Pier 1', 'ANC-A1'], [2, [22.9368, 40.6357], 'לדאדיקה', 'Ladadika', 'ANC-A2'], [3, [22.9383, 40.6344], 'כיכר אלפתריאס', 'Eleftherias Sq.', 'ANC-A3'],
+    [1, [22.9351, 40.6328], 'רציף 1', 'Pier 1', 'ANC-A1'], [2, [22.9368, 40.6357], 'לדאדיקה', 'Ladadika', 'ANC-A2'], [3, [22.9383, 40.6344], 'כיכר אלפתריאס', 'Eleftherias Sq.', 'ANC-M3', ['כיכר אלפתריאס | זיכרון ומורשת', 'Eleftherias Square | Memory and heritage', 'כיכר אלפתריאס היא מוקד של זיכרון היסטורי בחזית הים של סלוניקי. האנדרטה לזכר יהודי העיר מנכיחה את עברה של הקהילה היהודית ואת אירועי 1942 במרחב הציבורי העירוני.', 'Eleftherias Square is a focus of historical memory on the Thessaloniki waterfront. The memorial to the city’s Jews makes the past of the Jewish community and the events of 1942 present in the urban public space.', 'צילום: Arie Darzi, ‏2010, Wikimedia Commons, CC BY-SA 3.0. האנדרטה: "מנורה בלהבות", נאנדור גליד, 1997.', 'Photo: Arie Darzi, 2010, Wikimedia Commons, CC BY-SA 3.0. Memorial: “Menorah in Flames”, Nandor Glid, 1997.']],
     [4, [22.9409, 40.6328], 'כיכר אריסטוטלוס', 'Aristotelous Sq.', 'ANC-A4'], [5, [22.94838, 40.62646], 'המגדל הלבן', 'White Tower', 'ANC-A5']
   ];
   const HLBL = { wall: [22.9441, 40.6311, 'חומת הים, משוחזרת', 'Sea wall, reconstructed'], ghost: [22.9441, 40.6311, 'קו החומה שנהרסה', 'Line of the demolished wall'], quay: [22.9412, 40.6303, 'הרציף החדש, 1882', 'The new quay, 1882'], fire: [22.9420, 40.6395, 'האזור שנשרף ב־1917', 'Area burnt in 1917'], now: [22.9398, 40.6312, 'קו החוף היום', 'Shoreline today'] };
@@ -317,7 +326,7 @@
     m.setLngLat(ll); const el = m.getElement();
     el.classList.toggle('cut', kind !== 'cont');
     $('b', el).textContent = t('רחוב ' + f.properties.he, f.properties.en + ' St.');
-    $('span span', el).textContent = kind === 'vis' ? t('רואים את הים, לא מגיעים אליו', 'You see the sea but do not reach it') : kind === 'cut' ? t('הדרך נקטעת לפני המים', 'The way is cut before the water') : t('ממשיכים ברצף עד המים', 'Continues to the water');
+    $('span span', el).textContent = kind === 'vis' ? t('רואים את הים, לא מגיעים אליו', 'You see the sea but do not reach it') : kind === 'cut' ? t('מכאן חוצים את ניקיס', 'From here you cross Nikis') : t('בהצעה: ממשיכים ברצף עד המים', 'Proposed: continues to the water');
     showMk(id, true);
   }
   function gapMk(on) {
@@ -325,6 +334,7 @@
     const m = marker('gap', ll, '<span class="u5-gaplb"><b>273 מ׳</b><span data-he="המרווח הגדול ביותר בין מעברים" data-en="The largest gap between crossings"></span></span>', 'u5-gapmk');
     showMk('gap', !!on);
   }
+  let ordTok = -1;
   function apply(st, animate, bp) {
     ensureLayers();
     const p = (v) => (v === 'p' ? EASE(clamp(bp, 0, 1)) : (v ? 1 : 0));
@@ -370,7 +380,7 @@
     }
     REM.forEach((r, i) => showMk('rem-' + i, !!st.remains));
     const lb = st.lbl || []; Object.keys(HLBL).forEach((k) => showMk('hl-' + k, lb.includes(k)));
-    explode(st.explode == null ? -1 : (st.explode === 'hist' ? hexX : expX), st.explode === 'hist' ? 'hist' : 'net');
+    explode(st.explode != null);
     // גבול אזור המיקוד
     const fo = st.focus == null ? 0 : p(st.focus); setVis('u4-focus', fo > 0); if (fo > 0) try { map.setPaintProperty('u4-focus', 'line-opacity', 0.9 * (reduced() ? 1 : fo)); } catch (e) { }
     // חתכים
@@ -395,78 +405,234 @@
     const nm = st.names || []; showMk('n-port', nm.includes('port')); showMk('n-tower', nm.includes('tower'));
     ['f1', 'f2', 'f3', 'f4'].forEach((k) => showMk('foc-' + k, !!st.foci));
     const an = st.anchors || []; ANCH.forEach(([n]) => { showMk('anc-' + n, an.includes(n)); const m = MK['anc-' + n]; if (m) m.getElement().classList.toggle('hi', !!(st.hi && st.hi.includes(n))); });
+    apply9(st, p);
     document.body.classList.toggle('u4-quiet', !!st.quiet);
-    keepTop();
+    if (ordTok !== S.token) { ordTok = S.token; keepTop(); }
   }
-  // ---------------------------------------------------------------- אקסונומטריה מתפוצצת של חמש הרשתות (CSS תלת־ממדי)
   let EXP = null, expIso = null;
-  const SEPM = 200, SEPH = 430; let EXM = null, EXZ = null;
-  let XK = 'net', hexX = 0.85;
-  const XD = () => (XK === 'hist' && D.hexp ? D.hexp : D.exp);
-  const expV = () => (XK === 'hist' ? hexX : expX);
-  const expLg = (X) => X.planes.slice().reverse().map((p) => `<li data-k="${p.k}"><i style="background:${p.c}"></i><span data-he="${esc(p.he)}" data-en="${esc(p.en)}"></span></li>`).join('');
-  function expLayers(m) {
-    XD().planes.forEach((p, i) => {
-      m.addLayer({ id: 'xp' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['==', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': 0, 'fill-extrusion-height': 0.6, 'fill-extrusion-opacity': i === 0 ? 0.95 : 0.16, 'fill-extrusion-vertical-gradient': false } });
-      m.addLayer({ id: 'xl' + i, type: 'fill-extrusion', source: 'x', filter: ['all', ['==', ['get', 'L'], i], ['!=', ['get', 'k'], 'plate']], paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': ['+', ['get', 'b'], 1], 'fill-extrusion-height': ['+', ['get', 'h'], 1], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': false } });
+  // ================================================================ סבב 31.12: חזית מלאה, צמיחה, ארבע רציפויות, חפיפת מערכות, אקסונומטריה
+  const U9 = D.u9, SEA9 = '#AFC6DB', OLD9 = '#C9BA9B', NEW9 = '#263F59';
+  const GRW = [
+    ['~300', 'העיר הרומית', 'The Roman city', 'עיר מוקפת חומה, ודרך אגנטיה חוצה אותה. הגבול המדויק מול המים אינו ידוע.', 'A walled city, crossed by the Via Egnatia. Its exact edge along the water is not known.'],
+    ['330–1430', 'העיר הביזנטית', 'The Byzantine city', 'החומות סוגרות את העיר, גם מול הים.', 'Walls enclose the city, on the sea side too.'],
+    ['1882', 'סוף המאה ה־19', 'Late 19th century', 'חומת הים יורדת, ובמקום המים נבנה רציף. העיר יוצאת מהחומות.', 'The sea wall comes down and a quay is built out into the water. The city grows beyond its walls.'],
+    ['1909', 'ראשית המאה ה־20', 'Early 20th century', 'נמל חדש נבנה במים (1900–1905). העיר נמתחת לאורך החוף ומתחילה להתרחק ממנו.', 'A new port is built out in the water (1900–1905). The city stretches along the coast and starts to move away from it.'],
+    ['1928–1945', 'אחרי השריפה', 'After the fire', 'המרכז שנשרף ב־1917 נבנה מחדש לפי תוכנית אברר. התוספות החדשות כבר רחוקות מהמים.', 'The centre burnt in 1917 is rebuilt to the Hébrard plan. The new additions are already far from the water.'],
+    ['1960–1969', 'אחרי המלחמה', 'After the war', 'הנמל מתרחב מערבה אל תוך המים: רציפים 3, 4 ו־5 (1946–1965).', 'The port expands westward into the water: piers 3, 4 and 5 (1946–1965).'],
+    ['1978–1981', 'מילוי ים במזרח', 'Land reclaimed in the east', 'קו החוף זז החוצה מדרום למגדל הלבן (עד 1973). על הקרקע הזו נמצאת היום הטיילת החדשה.', 'The shoreline moves out south of the White Tower (until 1973). The new promenade stands on this land today.'],
+    ['2003', 'הפרברים', 'The suburbs', 'התוספת הגדולה ביותר, ורובה רחוק מהים. רציף 6 הושלם ב־1989.', 'The largest addition, most of it far from the sea. Pier 6 was completed in 1989.'],
+    ['2021', 'השכבה האחרונה', 'The latest layer', 'העיר ממשיכה לגדול הרחק מהמים. הטיילת החדשה מוסדרת (2006–2014). מצב הייחוס של הפרויקט הוא 2024.', 'The city keeps growing away from the water. The new promenade is laid out (2006–2014). The project’s reference state is 2024.']
+  ];
+  const CONT4 = [
+    ['eye', 'רציפות חזותית', 'Visual', 'האם ניתן לראות את הים מתוך הרחוב?', 'Can you see the sea from inside the street?'],
+    ['str', 'רציפות פיזית', 'Physical', 'האם הרחוב ממשיך מרחבית עד לחזית הים?', 'Does the street continue as a space up to the waterfront?'],
+    ['wlk', 'רציפות הליכתית', 'Walking', 'האם הולך הרגל יכול להגיע לטיילת במסלול ישיר, נגיש ובטוח?', 'Can a pedestrian reach the promenade by a direct, accessible and safe route?'],
+    ['pub', 'רציפות המרחב הציבורי', 'Public space', 'האם המרחב הציבורי של הרחוב ממשיך באופן טבעי אל הטיילת?', 'Does the street’s public space continue naturally into the promenade?']
+  ];
+  const IC4 = { eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', str: '<path d="M6 21L9 3M18 21L15 3M12 5v3M12 11v3M12 17v3"/>', wlk: '<circle cx="13" cy="4" r="1.8"/><path d="M13 8l-2 6 4 3 1 5M11 14l-3 7M9 10l4-2 3 3 3 1"/>', pub: '<circle cx="8" cy="8" r="4.5"/><path d="M8 12.5V21M13 16h8M15 16v5M19 16v5"/>' };
+  const ic4 = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC4[k]}</svg>`;
+  // 2 = מתקיים · 1 = חלקי · 0 = לא מתקיים. מצב 2024: OpenStreetMap ‏1.1.2025 ומיפויי המחקר
+  const ST5 = {
+    dragoumi: { v: [0, 1, 2, 0], he: ['קו המבט נחסם במחסני רציף 1, כ־115 מ׳ אחרי ניקיס', 'מגיע לניקיס. בהמשך הציר נמצא הנמל, והמים רחוקים 221 מ׳', 'יש מעבר מרומזר בקצה הרחוב', 'מדרכות לצד שני נתיבי נסיעה, בלי המשך מעבר לכביש'], en: ['The sight line is blocked by the Pier 1 warehouses, about 115 m past Nikis', 'Reaches Nikis. Beyond it on the axis is the port, and the water is 221 m away', 'A signalised crossing at the end of the street', 'Pavements beside two traffic lanes, with nothing continuing past the road'], w: ['מבט חסום', 'Blocked view'] },
+    venizelou: { v: [2, 1, 0, 0], he: ['הים נראה בהמשך הישר, בקטע שמצימיסקי ומטה', 'מגיע לניקיס, והכביש מפריד בינו לבין הטיילת', 'אין מעבר חצייה בהמשך הרחוב. עוקפים 85 מ׳ מערבה או 93 מ׳ מזרחה', 'נפתח אל כיכר אלפתריאס, ששימשה ב־2024 כחניון'], en: ['The sea is visible straight ahead, from Tsimiski down', 'Reaches Nikis, and the road separates it from the promenade', 'No crossing in line with the street. The detour is 85 m west or 93 m east', 'Opens onto Eleftherias Square, a car park in 2024'], w: ['אין מעבר בציר', 'No crossing on axis'] },
+    aristotelous: { v: [2, 1, 2, 1], he: ['הים נראה בהמשך הישר, בקטע שמצימיסקי ומטה', 'הכיכר נפתחת עד ניקיס, והכביש חוצה בינה לבין הטיילת', 'יש מעבר מרומזר, כ־6 מ׳ מהציר', 'מרחב הליכה רחב עד ניקיס. הרצף נפסק בכביש ומתחדש בטיילת'], en: ['The sea is visible straight ahead, from Tsimiski down', 'The square opens up to Nikis, and the road cuts between it and the promenade', 'A signalised crossing, about 6 m off the axis', 'A wide walking space up to Nikis. It stops at the road and resumes on the promenade'], w: ['הכביש חוצה', 'Road cuts across'] },
+    agiassofias: { v: [2, 1, 2, 1], he: ['הים נראה בהמשך הישר, בקטע שמצימיסקי ומטה', 'מגיע לניקיס, והכביש מפריד בינו לבין הטיילת', 'יש מעבר מרומזר סמוך לציר', 'מדרחוב בחלק העליון. בקטע הקרוב לים הרחוב פתוח לכלי רכב'], en: ['The sea is visible straight ahead, from Tsimiski down', 'Reaches Nikis, and the road separates it from the promenade', 'A signalised crossing close to the axis', 'Pedestrianised in its upper part. Near the sea it is open to vehicles'], w: ['הכביש חוצה', 'Road cuts across'] },
+    ethnikisamynis: { v: [0, 1, 1, 1], he: ['המבט מסתיים בגן המגדל הלבן, לא במים', 'מסתיים בצומת רחב ליד המגדל הלבן, כ־150 מ׳ מהמים', 'אין מעבר בהמשך הישר. שני מעברים מרומזרים, כ־20–35 מ׳ מהציר', 'אחרי הצומת מתחיל גן המגדל הלבן, ורק אחריו הטיילת'], en: ['The view ends in the White Tower garden, not at the water', 'Ends at a wide junction by the White Tower, about 150 m from the water', 'No crossing straight ahead. Two signalised crossings, about 20–35 m off the axis', 'Past the junction the White Tower garden begins, and only then the promenade'], w: ['צומת רחב', 'Wide junction'] }
+  };
+  const V4 = [['לא מתקיים', 'No'], ['חלקי', 'Partly'], ['מתקיים', 'Yes']];
+  const SYS9 = [['ax', 'רחובות', 'Streets', '#4D80B4'], ['transport', 'תחבורה', 'Transport', '#263F59'], ['economy_commerce', 'מסחר', 'Commerce', '#D2A63C'], ['culture_heritage', 'תרבות ומורשת', 'Culture and heritage', '#A7452F'], ['open_green', 'שטחים פתוחים', 'Open spaces', '#6F8450'], ['public_civic', 'מבני ציבור', 'Public buildings', '#34383C'], ['waterfront', 'חזית המים', 'Waterfront', '#4D80B4']];
+  const num9 = (n) => Math.round(n / 100) * 100;
+  const L10 = (n) => n.toLocaleString('en-US');
+
+  function layers9() {
+    if (!U9) return; const w = (a, b) => ['interpolate', ['linear'], ['zoom'], 12.5, a, 17, b];
+    gj('u9-fill', U9.fill); gj('u9-gr', U9.gr); gj('u9-coast', U9.coast); gj('u9-wf', U9.wf); gj('u9-nk', U9.nikis); gj('u9-go', U9.go); gj('u9-sight', U9.sight); gj('u9-meet', U9.meet);
+    const off = { visibility: 'none' }, rnd = { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' };
+    [2, 3, 5, 6, 7].forEach((i) => addLayer({ id: 'u9-w' + i, type: 'fill', source: 'u9-fill', filter: ['==', ['get', 'i'], i], layout: off, paint: { 'fill-color': SEA9, 'fill-opacity': 1, 'fill-antialias': false, 'fill-opacity-transition': { duration: 0 } } }));
+    addLayer({ id: 'u9-veil', type: 'fill', source: 'u4-veil', layout: off, paint: { 'fill-color': PAP, 'fill-opacity': 0.5 } });
+    GRW.forEach((g, i) => addLayer({ id: 'u9-g' + i, type: 'fill', source: 'u9-gr', filter: ['==', ['get', 'i'], i], layout: off, paint: { 'fill-color': NEW9, 'fill-opacity': 0, 'fill-opacity-transition': { duration: 0 }, 'fill-color-transition': { duration: 0 } } }));
+    [2, 3, 5, 6, 7].forEach((i) => addLayer({ id: 'u9-n' + i, type: 'fill', source: 'u9-fill', filter: ['==', ['get', 'i'], i], layout: off, paint: { 'fill-color': BUT, 'fill-opacity': 0, 'fill-opacity-transition': { duration: 0 } } }));
+    addLayer({ id: 'u9-coast', type: 'line', source: 'u9-coast', filter: ['==', ['get', 'i'], 0], layout: rnd, paint: { 'line-color': AEG, 'line-width': w(1.8, 4) } });
+    [['port', CON], ['old', NAVY], ['new', AEG]].forEach(([k, c]) => {
+      addLayer({ id: 'u9-wfc-' + k, type: 'line', source: 'u9-wf', filter: ['==', ['get', 'k'], k], layout: rnd, paint: { 'line-color': PAP, 'line-width': w(11, 20), 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, PAP, 1, PAP] } });
+      addLayer({ id: 'u9-wf-' + k, type: 'line', source: 'u9-wf', filter: ['==', ['get', 'k'], k], layout: rnd, paint: { 'line-color': c, 'line-width': w(6.5, 13), 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, c, 1, c] } });
     });
+    addLayer({ id: 'u9-nk', type: 'line', source: 'u9-nk', layout: rnd, paint: { 'line-color': CHA, 'line-width': w(7, 26), 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, CHA, 1, CHA] } });
+    addLayer({ id: 'u9-sight', type: 'line', source: 'u9-sight', filter: ['!', ['in', ['get', 'key'], ['literal', ['dragoumi', 'ethnikisamynis']]]], layout: { visibility: 'none', 'line-cap': 'butt' }, paint: { 'line-color': AEG, 'line-width': w(3, 7), 'line-dasharray': [0.6, 0.6] } });
+    addLayer({ id: 'u9-goc', type: 'line', source: 'u9-go', layout: rnd, paint: { 'line-color': PAP, 'line-width': w(7, 15) } });
+    addLayer({ id: 'u9-go', type: 'line', source: 'u9-go', filter: ['!=', ['get', 'key'], 'venizelou'], layout: rnd, paint: { 'line-color': '#5D6C30', 'line-width': w(4, 8) } });
+    addLayer({ id: 'u9-det', type: 'line', source: 'u9-go', filter: ['==', ['get', 'key'], 'venizelou'], layout: { visibility: 'none', 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': '#A7452F', 'line-width': w(4, 8), 'line-dasharray': [1.4, 0.8] } });
+    addLayer({ id: 'u9-meet', type: 'circle', source: 'u9-meet', layout: off, paint: { 'circle-radius': w(16, 46), 'circle-color': BUT, 'circle-opacity': 0.55, 'circle-stroke-color': NAVY, 'circle-stroke-width': 2.5 } });
   }
-  function expKind(k) {
-    if (k === 'hist' && !D.hexp) k = 'net';
-    if (k === XK) return; XK = k; expIso = null;
-    if (EXP) { const ol = EXP.querySelector('.u4-exp-lg'); if (ol) { ol.innerHTML = expLg(XD()); mkText(ol); } EXP.classList.toggle('hist', k === 'hist'); }
-    if (EXM && EXM.getSource('x')) { for (let i = 0; i < 8; i++) ['xp', 'xl'].forEach((p) => { if (EXM.getLayer(p + i)) EXM.removeLayer(p + i); }); EXM.getSource('x').setData(XD().fc); expLayers(EXM); expCam(EXM); }
+  const ORD9 = [2, 3, 5, 6, 7].map((i) => 'u9-w' + i).concat('u9-veil', GRW.map((g, i) => 'u9-g' + i), [2, 3, 5, 6, 7].map((i) => 'u9-n' + i), 'u9-coast');
+  const ORD9b = ['u9-wfc-port', 'u9-wfc-old', 'u9-wfc-new', 'u9-wf-port', 'u9-wf-old', 'u9-wf-new', 'u9-nk', 'u9-sight', 'u9-goc', 'u9-go', 'u9-det', 'u9-meet'];
+  const sp = (id, k, v) => { try { map.setPaintProperty(id, k, v); } catch (e) { } };
+  const mix9 = (a, b, q) => { const h = (s, i) => parseInt(s.slice(1 + i * 2, 3 + i * 2), 16); return 'rgb(' + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * q)).join(',') + ')'; };
+
+  // צמיחת העיר: הגלילה היא השעון. pos = 0..9, קדימה ואחורה באותה דרך, בלי טיימרים
+  let grI = -1, grOn = false, seaC = null;
+  function growShow(on) {
+    if (on === grOn || !U9) return; grOn = on; grI = -1;
+    ORD9.forEach((id) => setVis(id, on));
+    if (map.getLayer('basemap-water')) { if (on) { seaC = seaC || map.getPaintProperty('basemap-water', 'fill-color'); sp('basemap-water', 'fill-color', SEA9); } else if (seaC) sp('basemap-water', 'fill-color', seaC); }
+    document.body.classList.toggle('u9-grow', on);
   }
+  function growTo(pos) {
+    if (!grOn) return; const N = GRW.length; pos = clamp(pos, 0, N - 0.001);
+    const i = Math.floor(pos), q = reduced() ? 1 : EASE(clamp((pos - i) / 0.55, 0, 1));
+    for (let j = 0; j < N; j++) { sp('u9-g' + j, 'fill-opacity', j > i ? 0 : j === i ? +(0.94 * q).toFixed(3) : 0.94); sp('u9-g' + j, 'fill-color', j < i - 1 ? OLD9 : j === i - 1 ? mix9(NEW9, OLD9, q) : NEW9); }
+    [2, 3, 5, 6, 7].forEach((j) => { sp('u9-w' + j, 'fill-opacity', j < i ? 0 : j === i ? +(1 - q).toFixed(3) : 1); sp('u9-n' + j, 'fill-opacity', j === i ? +q.toFixed(3) : j === i - 1 ? +(1 - q).toFixed(3) : 0); });
+    if (i === grI) return; grI = i;
+    const c = [7, 6, 5, 3, 2, 0].find((x) => x <= i); try { map.setFilter('u9-coast', ['==', ['get', 'i'], c]); } catch (e) { }
+    growCard();
+  }
+  function growCard() {
+    const i = Math.max(0, grI), g = GRW[i], s = U9.grs[i], mx = U9.grs[U9.grs.length - 1][1];
+    const box = $('.u9-gr'); if (!box) return;
+    $('.y bdi', box).textContent = g[0]; $('.n', box).textContent = t(g[1], g[2]); $('.x', box).textContent = t(g[3], g[4]);
+    $('.a b', box).textContent = L10(num9(s[1])) + ' ' + t('דונם', 'dunams'); $('.a i', box).style.transform = `scaleX(${(s[1] / mx).toFixed(3)})`;
+    $('.d b', box).textContent = t('כ־', '~') + (Math.round(s[2] / 100) / 10).toFixed(1) + ' ' + t('ק״מ', 'km'); $('.d i', box).style.transform = `scaleX(${(s[2] / 4300).toFixed(3)})`;
+    $$('[data-gr]', box).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.gr === i)));
+    let h = $('#u9-hud'); if (!h) { h = document.createElement('div'); h.id = 'u9-hud'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); } h.innerHTML = `<b dir="ltr">${esc(g[0])}</b><span>${esc(t(g[1], g[2]))}</span>`;
+  }
+  const growHtml = () => `<div class="u9-gr"><p class="y"><bdi dir="ltr"></bdi></p><p class="n"></p><p class="x" aria-live="polite"></p><div class="u9-tl" role="group" aria-label="${t('בחירת תקופה', 'Choose a period')}">${GRW.map((g, i) => `<button type="button" data-gr="${i}" aria-pressed="false" aria-label="${esc(g[0] + ' · ' + t(g[1], g[2]))}" title="${esc(g[0])}"></button>`).join('')}</div><div class="u9-ms"><p class="a"><span>${t('שטח בנוי מצטבר', 'Built area so far')}</span><b></b><u><i></i></u></p><p class="d"><span>${t('מרחק השטח שנוסף מהים (חציון)', 'Distance of the added area from the sea (median)')}</span><b></b><u><i></i></u></p></div><ul class="u4-lg"><li><i class="solid" style="--c:${NEW9}"></i>${t('נוסף בתקופה', 'Added in the period')}</li><li><i class="solid" style="--c:${OLD9}"></i>${t('נבנה קודם', 'Built earlier')}</li><li><i class="solid" style="--c:${BUT}"></i>${t('קרקע שנוספה במים', 'Land reclaimed from the sea')}</li></ul></div>`;
+
+  // חזית המים כולה: הנמל, הטיילת הישנה, הטיילת החדשה, בזו אחר זו
+  function wfTo(v, dim) {
+    const LN = U9.wf.features.map((f) => f.properties.len), T = LN.reduce((a, b) => a + b, 0); let acc = 0;
+    ['port', 'old', 'new'].forEach((k, i) => { const q = clamp((v * T - acc) / LN[i], 0, 1); acc += LN[i]; ['u9-wfc-', 'u9-wf-'].forEach((p) => { setVis(p + k, q > 0); if (q > 0) { grad(p + k, q, p === 'u9-wfc-' ? PAP : { port: CON, old: NAVY, new: AEG }[k]); sp(p + k, 'line-opacity', dim || 1); } }); });
+  }
+  const MK9 = { wport: [22.9316, 40.6302, 'הנמל הישן', 'Old port'], wt: [22.9512, 40.6283, 'המגדל הלבן', 'White Tower'], hall: [22.9525, 40.5962, 'היכל הקונצרטים', 'Concert hall'], wold: [22.9408, 40.6277, 'הטיילת הישנה', 'Old promenade'], wnew: [22.9445, 40.6135, 'הטיילת החדשה', 'New promenade'] };
+  function apply9(st, p) {
+    if (!U9) return; const r = (v) => (v == null ? 0 : reduced() && v ? 1 : p(v));
+    growShow(!!st.grow);
+    wfTo(r(st.wf), st.wfDim);
+    const nm = st.names || []; Object.entries(MK9).forEach(([k, [x, y, he, en]]) => { const on = nm.includes(k); if (!on && !MK['n9-' + k]) return; marker('n9-' + k, [x, y], `<span class="u4-name ${k}" data-he="${he}" data-en="${en}"></span>`, 'u4-namemk'); showMk('n9-' + k, on && r(st.wf) > { wport: 0, wold: 0.15, wt: 0.3, wnew: 0.6, hall: 0.95 }[k]); });
+    const nk = r(st.nk); setVis('u9-nk', nk > 0); if (nk > 0) { grad('u9-nk', nk, CHA); sp('u9-nk', 'line-opacity', st.nkDim ? 0.28 : 0.92); }
+    if (nk > 0 || MK['n9-nk']) { marker('n9-nk', [22.9437, 40.6291], `<span class="u4-name nk" data-he="שדרות ניקיס" data-en="Nikis Avenue"></span>`, 'u4-namemk'); showMk('n9-nk', nk > 0.5 && !st.nkDim); }
+    const go = r(st.go), sel = st.sel || ''; ['u9-goc', 'u9-go', 'u9-det'].forEach((id) => { setVis(id, go > 0); if (go > 0) sp(id, 'line-opacity', sel ? ['case', ['==', ['get', 'key'], sel], go, 0.15] : go); });
+    setVis('u9-sight', !!st.sight); if (st.sight) sp('u9-sight', 'line-opacity', sel ? ['case', ['==', ['get', 'key'], sel], 1, 0.15] : 1);
+    if (st.ax5) { sp('u5-ax5', 'line-opacity', sel ? ['case', ['==', ['get', 'key'], sel], 1, 0.25] : st.ax5dim ? 0.35 : 1); }
+    (U9.blk || []).forEach((b) => { const on = !!st.brk; if (!on && !MK['brk-' + b.key]) return; const s = ST5[b.key]; const m = marker('brk-' + b.key, b.ll, `<span class="u9-brk"><i>✕</i><span data-he="${s.w[0]}" data-en="${s.w[1]}"></span></span>`, 'u9-brkmk k-' + b.key); m.getElement().classList.toggle('dim', !!sel && sel !== b.key); showMk('brk-' + b.key, on); });
+    [['dw', [22.93779, 40.63312], '85 מ׳', '85 m'], ['de', [22.9395, 40.6322], '93 מ׳', '93 m']].forEach(([k, ll, he, en]) => { if (!st.det && !MK[k]) return; marker(k, ll, `<span class="u9-det" data-he="${he}" data-en="${en}"></span>`, 'u9-detmk'); showMk(k, !!st.det); });
+    const mt = r(st.meet); setVis('u9-meet', mt > 0); if (mt > 0) { sp('u9-meet', 'circle-opacity', 0.55 * mt); sp('u9-meet', 'circle-stroke-opacity', mt); }
+    if (map.getLayer('u8-pt')) { const s = st.sys || null; try { map.setFilter('u8-pt', s ? ['in', ['get', 's'], ['literal', s]] : null); } catch (e) { } if (s) setVis('u8-ax', s.includes('ax')); }
+  }
+  // ---- רכיבי כרטיס
+  const contHtml = () => `<ul class="u9-c4">${CONT4.map((c) => `<li>${ic4(c[0])}<b>${esc(t(c[1], c[2]))}</b><span>${esc(t(c[3], c[4]))}</span></li>`).join('')}</ul>`;
+  const dot9 = (v) => `<i class="d${v}" role="img" aria-label="${esc(t(V4[v][0], V4[v][1]))}"></i>`;
+  const matHtml = () => `<div class="u9-mt"><p class="h"><span></span>${CONT4.map((c) => `<span title="${esc(t(c[1], c[2]))}">${ic4(c[0])}<small>${esc(t(c[1].replace('רציפות ', '').replace('המרחב הציבורי', 'ציבורית'), c[2]))}</small></span>`).join('')}</p>${D.u5.ax5.features.map((f) => `<button type="button" data-st5="${f.properties.key}" aria-pressed="false"><b><em>${f.properties.n}</em>${esc(t(f.properties.he, f.properties.en))}</b>${ST5[f.properties.key].v.map((v) => `<span>${dot9(v)}</span>`).join('')}</button>`).join('')}<p class="k">${[2, 1, 0].map((v) => `<span>${dot9(v)}${esc(t(V4[v][0], V4[v][1]))}</span>`).join('')}</p><div class="u9-why" aria-live="polite"><p>${t('לחצו על רחוב כדי לראות את הסיבה.', 'Click a street to see the reason.')}</p></div></div>`;
+  const lv3Html = () => `<ol class="u9-lv">${[['לראות', 'See', 'ב־3 מ־5 הרחובות רואים את הים בקטע שמצימיסקי ומטה', 'On 3 of 5 streets the sea is visible, from Tsimiski down', 3], ['להגיע', 'Reach', 'ב־3 מ־5 יש מעבר מרומזר בהמשך הרחוב', '3 of 5 have a signalised crossing in line with the street', 3], ['לשהות', 'Stay', 'באף אחד לא מופתה ירידה אל מפלס המים', 'On none is a way down to the water level mapped', 0]].map((x) => `<li><b>${esc(t(x[0], x[1]))}</b><span class="n">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < x[4] ? 'd2' : 'd0'}"></i>`).join('')}</span><span>${esc(t(x[2], x[3]))}</span></li>`).join('')}</ol>`;
+  const sysHtml = () => `<div class="u4-chips u9-sys" role="group" aria-label="${t('מערכות במפה', 'Systems on the map')}">${SYS9.map(([k, he, en, c]) => `<button type="button" class="u4-chip" data-sys="${k}" aria-pressed="true"><i style="background:${c}"></i>${esc(t(he, en))}</button>`).join('')}</div>`;
+  const KD = { f: ['עובדה', 'Fact'], m: ['ממצא מהמחקר', 'Research finding'], i: ['פרשנות', 'Interpretation'], d: ['החלטה תכנונית', 'Planning decision'] };
+  const kdHtml = (k) => (k ? `<span class="u9-kd k-${k}">${esc(t(KD[k][0], KD[k][1]))}</span>` : '');
+  function ui9(b) {
+    let h = ''; if (b.ui === 'grow') h += growHtml(); if (b.ui === 'cont4') h += contHtml(); if (b.ui === 'mat') h += matHtml(); if (b.ui === 'lv3') h += lv3Html(); if (b.ui === 'sys') h += sysHtml();
+    if (b.lg9) h += `<ul class="u4-lg">${b.lg9.map(([ty, c, he, en]) => `<li><i class="${ty}" style="--c:${c}"></i>${esc(t(he, en))}</li>`).join('')}</ul>`; return h;
+  }
+  function wire9(col) {
+    $$('[data-gr]', col).forEach((x) => x.addEventListener('click', () => goFrac(+x.closest('.u4-step').dataset.k, (+x.dataset.gr + 0.62) / GRW.length, true)));
+    if (grOn) growCard();
+    $$('[data-st5]', col).forEach((x) => x.addEventListener('click', () => {
+      const k = x.dataset.st5, on = x.getAttribute('aria-pressed') !== 'true', box = x.closest('.u9-mt'), st = STEPS[+x.closest('.u4-step').dataset.k].b;
+      $$('[data-st5]', box).forEach((y) => y.setAttribute('aria-pressed', String(on && y === x)));
+      const s = ST5[k], ri = t(s.he, s.en); $('.u9-why', box).innerHTML = on ? `<ul>${s.v.map((v, i) => `<li>${dot9(v)}<span><b>${esc(t(CONT4[i][1], CONT4[i][2]))}.</b> ${esc(ri[i])}</span></li>`).join('')}</ul>` : `<p>${t('לחצו על רחוב כדי לראות את הסיבה.', 'Click a street to see the reason.')}</p>`;
+      S.over = on ? 'st5' : null; S.camOver = true; apply(Object.assign({}, st.st, on ? { sel: k } : {}), true, 1);
+      const c = camFor(st); if (on) { const f = U9.blk.find((y) => y.key === k); c.center = f.ll; c.zoom = isPhone() ? 15.6 : 16.6; } map.stop(); reduced() ? map.jumpTo(c) : map.easeTo(Object.assign(c, { duration: 700 }));
+    }));
+    $$('[data-sys]', col).forEach((x) => x.addEventListener('click', () => {
+      x.setAttribute('aria-pressed', String(x.getAttribute('aria-pressed') !== 'true')); const st = STEPS[+x.closest('.u4-step').dataset.k].b.st;
+      S.over = 'sys'; apply(Object.assign({}, st, { sys: $$('[data-sys][aria-pressed=true]', x.parentNode).map((y) => y.dataset.sys) }), true, 1);
+    }));
+    $$('[data-axs]', col).forEach((x) => x.addEventListener('input', () => goFrac(+x.closest('.u4-step').dataset.k, invEx(x.value / 100), false)));
+  }
+  // צעד גבוה: ההתקדמות בו היא 0–1, מהרגע שהכרטיס הגיע למקומו ועד שהוא משתחרר
+  function tallSpan(k) { const col = $('#u4-col'), el = $$('.u4-step', col)[k], c = $('.u4-stepc', el), H = col.clientHeight, h = el.offsetHeight; const a = (LINE - ARR) * H, b = h - Math.max(0, c.offsetHeight + ARR * H - LINE * H) - 12; return { el, H, h, a, b: Math.max(a + 40, b) }; }
+  function tallQ(k, px) { const s = tallSpan(k); return clamp((px - s.a) / (s.b - s.a), 0, 1); }
+  function goFrac(k, q, smooth) { const s = tallSpan(k), col = $('#u4-col'); col.scrollTo({ top: s.el.offsetTop - s.H * LINE + s.a + q * (s.b - s.a), behavior: smooth && !reduced() ? 'smooth' : 'auto' }); }
+
+  // ---- אקסונומטריה: מנוע אחד, מיקום אחד. הגלילה קובעת יעד, וציור אחד לכל פריים מתקרב אליו. הגאומטריה עולה למעבד הגרפי פעם אחת
+  const SEP9 = 150, PIT9 = 57 * Math.PI / 180, exV = (q) => { const x = clamp(q / 0.72, 0, 1); return x * x * (3 - 2 * x); };
+  const invEx = (v) => { let a = 0, b = 1; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; exV(m) < v ? a = m : b = m; } return a; };
+  const AX = { on: false, v: 0, to: 0, yaw: 0, yawTo: 0, z: 1, zTo: 1, iso: null, al: [], raf: 0, dirty: true, last: 0, n: 0, ms: [] };
+  const YAW0 = B_FRONT - 28;
+  function axBytes(s) { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+  function axMesh() {
+    const X = U9.axo, P = new Int16Array(axBytes(X.v)), I = new Uint16Array(axBytes(X.i)), F = new Int32Array(axBytes(X.f)), nf = F.length / 7;
+    const col = X.col.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))), lx = -0.55, ly = 0.83;
+    let nv = 0, ni = 0; for (let k = 0; k < nf; k++) { const h = F[k * 7 + 4] - F[k * 7 + 3], n = F[k * 7 + 5]; nv += n; ni += F[k * 7 + 6]; if (h > 15) { nv += 4 * n; ni += 6 * n; } }
+    const buf = new ArrayBuffer(nv * 12), i16 = new Int16Array(buf), u8 = new Uint8Array(buf), ix = new Uint32Array(ni); let v = 0, q = 0, pv = 0, pi = 0; const R = [];
+    const put = (x, y, z, c, s) => { i16[v * 6] = x; i16[v * 6 + 1] = y; i16[v * 6 + 2] = z; for (let a = 0; a < 3; a++) u8[v * 12 + 8 + a] = Math.min(255, c[a] * s); u8[v * 12 + 11] = 255; return v++; };
+    for (let k = 0; k < nf; k++) {
+      const [L_, plate, ci, b, h, n, nt] = F.subarray(k * 7, k * 7 + 7), c = col[ci], q0 = q, v0 = v;
+      for (let i = 0; i < n; i++) put(P[(pv + i) * 2], P[(pv + i) * 2 + 1], h, c, 1);
+      for (let i = 0; i < nt; i++) ix[q++] = v0 + I[pi + i];
+      if (h - b > 15) { const ends = X.h[k] || [n]; let s = 0; ends.forEach((e) => { for (let i = s; i < e; i++) { const j = i + 1 < e ? i + 1 : s, ax = P[(pv + i) * 2], ay = P[(pv + i) * 2 + 1], bx = P[(pv + j) * 2], by = P[(pv + j) * 2 + 1], d = Math.hypot(bx - ax, by - ay) || 1, sh = 0.76 + 0.14 * Math.abs(((by - ay) * lx - (bx - ax) * ly) / d); const o = put(ax, ay, b, c, sh); put(bx, by, b, c, sh); put(bx, by, h, c, sh); put(ax, ay, h, c, sh); ix[q++] = o; ix[q++] = o + 1; ix[q++] = o + 2; ix[q++] = o; ix[q++] = o + 2; ix[q++] = o + 3; } s = e; }); }
+      const r = R[R.length - 1]; if (r && r.L === L_ && r.p === plate) r.n = q - r.o; else R.push({ L: L_, p: plate, o: q0, n: q - q0 });
+      if (L_ === 0 && plate) AX.hull = Array.from({ length: n }, (_, i) => [P[(pv + i) * 2] / 10, P[(pv + i) * 2 + 1] / 10]);
+      pv += n; pi += nt;
+    }
+    return { buf, ix, R };
+  }
+  function axInit(host) {
+    if (AX.gl || AX.fail) return; const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
+    const o = { antialias: true, alpha: false, powerPreference: 'low-power' }; let gl = cv.getContext('webgl2', o); if (!gl) { gl = cv.getContext('webgl', o); if (!gl || !gl.getExtension('OES_element_index_uint')) { AX.fail = true; return; } }
+    AX.cv = cv; AX.gl = gl;
+    const up = () => {
+      const m = AX.m || (AX.m = axMesh()); const sh = (ty, s) => { const x = gl.createShader(ty); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec4 c;uniform vec4 r;uniform vec4 s;uniform float d;varying vec3 k;void main(){vec3 q=p*.1;float X=q.x*r.x-q.y*r.y,Y=q.x*r.y+q.y*r.x,Z=q.z+d;gl_Position=vec4(X*s.x+s.z,(Y*r.z+Z*r.w)*s.y+s.w,(Y*r.w-Z*r.z)*.0002,1.);k=c.rgb;}'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 k;uniform float a;void main(){gl_FragColor=vec4(k*a,a);}')); gl.linkProgram(pr); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, m.buf, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.ix, gl.STATIC_DRAW);
+      const p = gl.getAttribLocation(pr, 'p'), c = gl.getAttribLocation(pr, 'c'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 3, gl.SHORT, false, 12, 0); gl.enableVertexAttribArray(c); gl.vertexAttribPointer(c, 4, gl.UNSIGNED_BYTE, true, 12, 8);
+      AX.u = {}; ['r', 's', 'd', 'a'].forEach((n) => { AX.u[n] = gl.getUniformLocation(pr, n); }); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(247 / 255, 245 / 255, 240 / 255, 1); AX.dirty = true;
+    };
+    up(); cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); AX.lost = true; }); cv.addEventListener('webglcontextrestored', () => { AX.lost = false; up(); axKick(); });
+    new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); AX.w = w; AX.h = h; AX.dirty = true; axKick(); }).observe(host);
+    let g = null; host.addEventListener('pointerdown', (e) => { g = { x: e.clientX, y: AX.yawTo }; EXP.classList.add('drag'); try { host.setPointerCapture(e.pointerId); } catch (er) { } });
+    host.addEventListener('pointermove', (e) => { if (g) { AX.yawTo = g.y - (e.clientX - g.x) * 0.35; axKick(); } }); const end = () => { g = null; EXP.classList.remove('drag'); }; host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+    host.addEventListener('dblclick', () => { AX.yaw = ((AX.yaw + 180) % 360 + 360) % 360 - 180; AX.yawTo = 0; AX.zTo = 1; axKick(); });
+  }
+  function axFit(yaw) {   // קנה מידה והיסט שמכילים את כל הלוחות במצב המפורק. הבסיס לא זז
+    const a = (YAW0 + yaw) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    AX.hull.forEach(([x, y]) => { const X = x * c - y * s, Y = (x * s + y * c) * Math.cos(PIT9); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); });
+    y1 += (4 * SEP9 + 45) * Math.sin(PIT9); const ph = isPhone(), mx = ph ? 12 : 26, my = ph ? 14 : 40, k = Math.min((AX.w - 2 * mx) / (x1 - x0), (AX.h - 2 * my) / (y1 - y0)); return { c, s, k, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  }
+  function axDraw() {
+    const gl = AX.gl; if (!gl || AX.lost || !AX.w) return; const t0 = performance.now(), f = axFit(AX.yaw), k = f.k * AX.z; gl.viewport(0, 0, AX.cv.width, AX.cv.height); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(AX.u.r, f.c, f.s, Math.cos(PIT9), Math.sin(PIT9)); gl.uniform4f(AX.u.s, 2 * k / AX.w, 2 * k / AX.h, -f.cx * 2 * k / AX.w, -f.cy * 2 * k / AX.h);
+    AX.m.R.forEach((r) => {
+      const a = AX.al[r.L], al = r.p ? (r.L ? 0.34 * a : 1) : a; if (r.p) gl.clear(gl.DEPTH_BUFFER_BIT); if (al < 0.01) return;
+      gl.uniform1f(AX.u.d, r.L * SEP9 * AX.v); gl.uniform1f(AX.u.a, al);
+      if (al < 0.99 && !r.p) { gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, r.n, gl.UNSIGNED_INT, r.o * 4); gl.colorMask(true, true, true, true); }
+      gl.drawElements(gl.TRIANGLES, r.n, gl.UNSIGNED_INT, r.o * 4);
+    }); AX.n++; AX.ms.push(performance.now() - t0); if (AX.ms.length > 400) AX.ms.shift();
+  }
+  function axTick(now) {
+    AX.raf = 0; if (!AX.on) return; const dt = Math.min(50, now - (AX.last || now - 16)); AX.last = now; const e = reduced() ? 1 : 1 - Math.exp(-dt / 85); let mv = false;
+    const go = (o, k, to, eps) => { const d = to - o[k]; if (Math.abs(d) < eps) { if (d) { o[k] = to; mv = true; } } else { o[k] += d * e; mv = true; } };
+    go(AX, 'v', AX.to, 0.0005); go(AX, 'yaw', AX.yawTo, 0.02); go(AX, 'z', AX.zTo, 0.002);
+    D.u9.axo.planes.forEach((p, i) => { if (AX.al[i] == null) AX.al[i] = 1; go(AX.al, i, AX.iso && p.k !== AX.iso ? (i ? 0.05 : 0.5) : 1, 0.004); });
+    if (mv || AX.dirty) { AX.dirty = false; axDraw(); } if (mv) axKick(); else AX.last = 0;
+  }
+  const axKick = () => { if (AX.on && !AX.raf) AX.raf = requestAnimationFrame(axTick); };
+  function axTo(v) { v = clamp(v, 0, 1); if (v !== AX.to) { AX.to = v; axKick(); } const r = $('[data-axs]'); if (r && document.activeElement !== r) r.value = Math.round(v * 100); }
   function buildExp() {
-    const X = XD(); if (!X || EXP) return EXP;
-    const el = document.createElement('div'); el.id = 'u4-exp'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="u4-exp-map"></div><ol class="u4-exp-lg">${expLg(X)}</ol><div class="u4-exp-z"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">−</button></div><p class="u4-exp-hint" data-he="גררו כדי לסובב את המודל · לחיצה כפולה מאפסת" data-en="Drag to rotate the model · double-click resets"></p>`;
-    document.body.appendChild(el); mkText(el); EXP = el;
-    return el;
+    if (EXP || !U9) return EXP; const el = document.createElement('div'); el.id = 'u4-exp';
+    el.innerHTML = `<div class="u4-exp-map"></div><ol class="u4-exp-lg">${U9.axo.planes.slice().reverse().map((p) => `<li data-k="${p.k}"><i style="background:${p.c}"></i><span data-he="${esc(p.he)}" data-en="${esc(p.en)}"></span></li>`).join('')}</ol><div class="u4-exp-z"><button type="button" data-z="1" aria-label="+">+</button><button type="button" data-z="-1" aria-label="-">−</button></div><p class="u4-exp-hint" data-he="גררו לצדדים כדי לסובב · לחיצה כפולה מאפסת" data-en="Drag sideways to rotate · double-click resets"></p>`;
+    document.body.appendChild(el); mkText(el); EXP = el; axInit($('.u4-exp-map', el));
+    $$('.u4-exp-z button', el).forEach((b) => b.addEventListener('click', () => { AX.zTo = clamp(AX.zTo * (b.dataset.z === '1' ? 1.35 : 1 / 1.35), 0.7, 3.4); axKick(); })); return el;
   }
-  function expCam(m) { const b = XD().bounds; m.fitBounds([[b[0], b[1]], [b[2], b[3]]], { bearing: B_FRONT - 28, pitch: 66, padding: { top: Math.round(EXP.clientHeight * 0.12), bottom: 10, left: 20, right: 20 }, duration: 0 }); EXZ = m.getZoom(); expSep(expV()); }
-  function expInit() {
-    if (EXM || !window.maplibregl) return;
-    const X = XD(), host = EXP.querySelector('.u4-exp-map');
-    const m = EXM = window.__EXM = new maplibregl.Map({ container: host, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#F7F5F0' } }] }, center: X.center, zoom: 15, pitch: 58, bearing: B_FRONT - 28, interactive: true, attributionControl: false, maxPitch: 80, fadeDuration: 0 });
-    ['dragPan', 'dragRotate', 'scrollZoom', 'boxZoom', 'doubleClickZoom', 'touchZoomRotate', 'touchPitch', 'keyboard'].forEach((h) => { try { m[h].disable(); } catch (e) { } });
-    try { m.getCanvas().style.touchAction = 'pan-y'; } catch (e) { }
-    m.on('load', () => {
-      try { m.setLight({ anchor: 'map', position: [1.3, 200, 35], intensity: 0.42, color: '#ffffff' }); } catch (e) { }
-      m.addSource('x', { type: 'geojson', data: X.fc }); expLayers(m);
-      expCam(m); expSep(expV()); setExpIso(expIso);
-    });
-    let drag = null;
-    host.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, b: m.getBearing(), p: m.getPitch() }; EXP.classList.add('drag'); try { host.setPointerCapture(e.pointerId); } catch (er) { } });
-    host.addEventListener('pointermove', (e) => { if (!drag) return; m.setBearing(drag.b - (e.clientX - drag.x) * 0.4); if (e.pointerType === 'mouse') m.setPitch(clamp(drag.p - (e.clientY - drag.y) * 0.3, 0, 80)); });
-    const up = () => { drag = null; EXP.classList.remove('drag'); }; host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
-    host.addEventListener('dblclick', () => expCam(m));
-    $$('.u4-exp-z button', EXP).forEach((b) => b.addEventListener('click', () => m.easeTo({ zoom: m.getZoom() + Number(b.dataset.z) * 0.5, duration: 300 })));
+  function explode(on) {
+    if (!on) { if (AX.on) { AX.on = false; if (AX.raf) cancelAnimationFrame(AX.raf); AX.raf = 0; AX.last = 0; EXP.classList.remove('on'); document.body.classList.remove('u4-expon'); } return; }
+    if (AX.on) return; const el = buildExp(); if (!el) return; AX.on = true; AX.dirty = true; el.classList.add('on'); document.body.classList.add('u4-expon'); expPlace(); axKick();
   }
-  function expSep(v) {
-    if (!EXM || !EXM.getLayer('xl0')) return; const H_ = XK === 'hist', sep = clamp(v, 0, 1) * (H_ ? SEPH : SEPM); if (EXZ != null) EXM.setZoom(EXZ - clamp(v, 0, 1) * (H_ ? 0.95 : 0.5));
-    XD().planes.forEach((p, i) => { const o = i * sep;
-      EXM.setPaintProperty('xp' + i, 'fill-extrusion-base', o); EXM.setPaintProperty('xp' + i, 'fill-extrusion-height', o + 0.6);
-      EXM.setPaintProperty('xl' + i, 'fill-extrusion-base', ['+', ['get', 'b'], o + 1]); EXM.setPaintProperty('xl' + i, 'fill-extrusion-height', ['+', ['get', 'h'], o + 1]); });
+  function expPlace() {
+    if (!AX.on) return; EXP.style.top = Math.max(0, map.getContainer().getBoundingClientRect().top) + 'px'; const col = $('#u4-col');
+    if (col && !isPhone()) { const r = col.getBoundingClientRect(); if (r.left > innerWidth / 2) { EXP.style.right = (innerWidth - r.left) + 'px'; EXP.style.left = '0'; } else { EXP.style.left = r.right + 'px'; EXP.style.right = '0'; } } else { EXP.style.left = '0'; EXP.style.right = '0'; }
   }
-  let expX = 0;
-  function explode(v, kind) {
-    if (v >= 0) expKind(kind || 'net');
-    if (v < 0) { if (EXP) { EXP.classList.remove('on'); document.body.classList.remove('u4-expon'); } return; }
-    const el = buildExp(); if (!el) return;
-    el.classList.add('on'); document.body.classList.add('u4-expon');
-    try { el.style.top = Math.max(0, map.getContainer().getBoundingClientRect().top) + 'px'; } catch (e) { }
-    const col = $('#u4-col');
-    if (col && !isPhone()) { const r = col.getBoundingClientRect(); if (r.left > innerWidth / 2) { el.style.right = (innerWidth - r.left) + 'px'; el.style.left = '0'; } else { el.style.left = r.right + 'px'; el.style.right = '0'; } } else { el.style.left = '0'; el.style.right = '0'; }
-    expInit(); try { EXM && EXM.resize(); } catch (e) { }
-    expSep(v); setExpIso(expIso);
-  }
+  addEventListener('resize', () => requestAnimationFrame(expPlace));
   function setExpIso(k) {
-    expIso = k || null; if (!EXP) return;
-    if (EXM && EXM.getLayer('xl0')) XD().planes.forEach((p, i) => { const dim = !!expIso && p.k !== expIso && p.k !== 'base';
-      EXM.setPaintProperty('xl' + i, 'fill-extrusion-opacity', dim ? (XK === 'hist' ? 0.12 : 0.07) : 0.96); EXM.setPaintProperty('xp' + i, 'fill-extrusion-opacity', i === 0 ? (expIso ? 0.5 : 0.95) : (dim ? 0.03 : 0.16)); });
-    $$('.u4-exp-lg li', EXP).forEach((p) => p.classList.toggle('hi', p.dataset.k === expIso));
-    $$('[data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.exp === expIso)));
+    expIso = AX.iso = k || null; axKick(); if (EXP) $$('.u4-exp-lg li', EXP).forEach((p) => p.classList.toggle('hi', p.dataset.k === expIso)); $$('[data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.exp === expIso)));
   }
   function clearStory() { apply({}, false, 1); Object.keys(MK).forEach((k) => showMk(k, false)); document.body.classList.remove('u4-quiet'); }
 
@@ -474,7 +640,7 @@
   function camOf(b) { return typeof b.cam === 'string' ? camAt(b.cam) : Object.assign({}, b.cam); }
   function moveCam(b, animate, remain) {
     const c = camOf(b); if (!c) return;
-    if (isPhone()) c.zoom = (c.zoom || 15) - ((c.zoom || 15) < 15.7 && c.center[1] > 40.625 ? 1.25 : 0.7);
+    if (isPhone()) c.zoom = (c.zoom || 15) - (c.zoom === 13.5 ? 1.15 : (c.zoom || 15) < 15.7 && c.center[1] > 40.625 ? 1.25 : 0.7);
     try { map.stop(); } catch (e) { }
     const cw = ($('#u4-col') && !isPhone()) ? $('#u4-col').offsetWidth : 0;
     c.padding = isPhone() ? { top: 0, bottom: Math.round(innerHeight * 0.48), left: 0, right: 0 } : (document.documentElement.dir === 'ltr' ? { left: cw, right: 0, top: 0, bottom: 0 } : { right: cw, left: 0, top: 0, bottom: 0 });
@@ -513,10 +679,13 @@
     S.t = time;
     const loc = locate(time);
     const changed = loc.si !== S.si || loc.bi !== S.bi;
-    if (changed) enter('scroll');
-    else if (!S.over) apply(loc.b.st, true, reduced() ? 1 : S.fp);
+    if (S.camOver && !changed) { S.camOver = false; S.over = null; $$('[data-st5]').forEach((y) => y.setAttribute('aria-pressed', 'false')); const c = camFor(st.b); map.stop(); reduced() ? map.jumpTo(c) : map.easeTo(Object.assign(c, { duration: 500 })); S.fpL = -1; }
+    if (changed) { S.camOver = false; enter('scroll'); }
+    else if (!S.over && S.fp !== S.fpL) apply(loc.b.st, true, reduced() ? 1 : S.fp);
+    S.fpL = S.fp;
+    if (st.b.tall) { const q = tallQ(k, line - r.top); if (st.b.ui === 'grow') growTo(q * GRW.length); else if (st.b.ui === 'exp') axTo(exV(q)); else if (st.b.ui === 'six') { const box = $(`.u4-step[data-k="${k}"] .u5-six`); if (box) sixSet(box, Math.floor(clamp(q, 0, 0.999) * 6)); } }
     scrollCam(k, changed);
-    if (STEPS[k].b.ui === 'six') { const box = $(`.u4-step[data-k="${k}"] .u5-six`); if (box) sixSet(box, Math.floor(clamp((frac - 0.05) / 0.8, 0, 0.999) * 6)); }
+
     const bk = $('#u5-back'); if (bk && !bk.hidden && k !== PRINC_K) bk.hidden = true;
     syncProg(frac);
   }
@@ -585,8 +754,8 @@
   };
   const lg8Html = (k) => `<ul class="u4-lg u8-lg">${LG8[k].map(([ty, c, w, he, en]) => `<li><i class="${ty}" style="--c:${c};--w:${w}px"></i>${esc(t(he, en))}</li>`).join('')}</ul>`;
   const CONCL = [
-    ['רק 4 מ־13 הרחובות שיורדים אל החזית הישנה מגיעים לים ברצף', 'Only 4 of the 13 streets running down to the old front reach the sea continuously', 'לחבר את הצירים עד המים', 'Connect the axes to the water'],
-    ['הנתק הוא הכביש בניקיס, לא המרחק', 'The break is the road on Nikis, not the distance', 'להחזיר את החזית להולכים', 'Give the front back to people on foot'],
+    ['רק ב־4 מ־13 הרחובות שיורדים אל החזית הישנה גם רואים את הים וגם יש מעבר חצייה בהמשך הישר', 'On only 4 of the 13 streets running down to the old front can you both see the sea and cross straight ahead', 'לחבר את הצירים עד המים', 'Connect the axes to the water'],
+    ['המרחק קצר: ברוב הרחובות המים נמצאים כמה מטרים אחרי ניקיס. מה שמפריד הוא הכביש', 'The distance is short: on most streets the water is a few metres past Nikis. What separates is the road', 'להחזיר את החזית להולכים', 'Give the front back to people on foot'],
     ['אין ירידה ממופה אל מפלס המים, והים לא נקי', 'No mapped way down to the water, and the sea is not clean', 'לשקם את הים ולפתוח את הקצה', 'Restore the sea and open the edge'],
     ['קו חומת הים והזיכרון של הכיכר לא נראים ברחוב', 'The sea-wall line and the memory of the square cannot be seen in the street', 'לסמן את המורשת במרחב', 'Mark the heritage in the space']
   ];
@@ -654,12 +823,12 @@
     const ref = b.st.ref ? `<p class="u4-refnote">${t('מצב קיים לצורכי הפרויקט - טרם תחילת העבודות בכיכר אלפתריאס', 'Existing state for the project - before works began in Eleftherias Square')}</p>` : '';
     const ver = (b.ver || b.st.plan || b.cmp) ? `<p class="u4-ver">${t('הצעת הסטודיו, לא מצב מאושר', 'Studio proposal, not an approved state')}</p>` : '';
     let ui = '';
-    if (s.years && (b.st.year || b.ui === 'hexp')) ui += `<div class="u4-chips yrs" role="group" aria-label="${t('שנים', 'Years')}">${s.beats.map((x, i) => (x.st.year || x.ui === 'hexp') ? `<button type="button" class="u4-chip" data-go="${stepIndex(st.si, i)}" aria-pressed="${i === bi}">${x.st.year || esc(t('כל התקופות', 'All periods'))}</button>` : '').join('')}</div>`;
-    if (b.ui === 'hexp' && D.hexp) ui += `<label class="u4-exp-sl"><span>${t('מאוחד', 'Merged')}</span><input type="range" data-kind="hist" min="0" max="100" value="${Math.round(hexX * 100)}" aria-label="${t('פירוק האקסונומטריה', 'Explode the axonometric')}"><span>${t('מפורק', 'Exploded')}</span></label><div class="u4-chips col" role="group" aria-label="${t('חמש התקופות', 'The five periods')}">${D.hexp.planes.slice().reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
-    if (b.ui === 'exp' && D.exp) ui += `<label class="u4-exp-sl"><span>${t('מאוחד', 'Merged')}</span><input type="range" min="0" max="100" value="${Math.round(expX * 100)}" aria-label="${t('פירוק האקסונומטריה', 'Explode the axonometric')}"><span>${t('מפורק', 'Exploded')}</span></label>`;
-    if (b.ui === 'exp' && D.exp) ui += `<div class="u4-chips col" role="group" aria-label="${t('ארבע הרשתות', 'The four networks')}">${D.exp.planes.slice(1).reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
+    if (s.years && (b.st.year )) ui += `<div class="u4-chips yrs" role="group" aria-label="${t('שנים', 'Years')}">${s.beats.map((x, i) => (x.st.year ) ? `<button type="button" class="u4-chip" data-go="${stepIndex(st.si, i)}" aria-pressed="${i === bi}">${x.st.year || esc(t('כל התקופות', 'All periods'))}</button>` : '').join('')}</div>`;
+    if (b.ui === 'exp' && U9) ui += `<label class="u4-exp-sl"><span>${t('מאוחד', 'Merged')}</span><input type="range" data-axs min="0" max="100" value="${Math.round(AX.to * 100)}" aria-label="${t('פירוק האקסונומטריה', 'Explode the axonometric')}"><span>${t('מפורק', 'Exploded')}</span></label>`;
+    if (b.ui === 'exp' && U9) ui += `<div class="u4-chips col" role="group" aria-label="${t('ארבע הרשתות', 'The four networks')}">${U9.axo.planes.slice(1).reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
     if (b.st.lg) { const LG = { wall: ['#A7452F', 'solid', 'חומת הים (משוחזרת, ±15–25 מ׳)', 'Sea wall (reconstructed, ±15–25 m)'], ghost: ['#A7452F', 'dash', 'קו החומה שנהרסה', 'Line of the demolished wall'], quay: ['#263F59', 'solid', 'הרציף של 1882 (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay (georeferenced map, ±30–55 m)'], quayM: ['#D8C8AD', 'solid', 'הרציף של 1882, מודל (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay, modelled (georeferenced map, ±30–55 m)'], fire: ['#C0582F', 'solid', 'אזור השריפה הגדולה, 18–19.8.1917 (ממפה מעוגנת)', 'Area of the Great Fire, 18–19.8.1917 (georeferenced map)'], quayOld: ['#34383C', 'dash', 'הרציף של 1882', 'The 1882 quay'], now: ['#263F59', 'solid', 'קו החוף היום (OSM)', 'Shoreline today (OSM)'] };
       ui += `<ul class="u4-lg">${b.st.lg.map((k) => { const [c, ty, he, en] = LG[k]; return `<li><i class="${ty}" style="--c:${c}"></i>${esc(t(he, en))}</li>`; }).join('')}</ul>`; }
+    ui += ui9(b);
     if (b.film) ui += `<button type="button" class="u8-film" data-film><img alt="" src="${D.film[t('he', 'en')]}"><i aria-hidden="true"></i><span><b>${t('צפייה בסרטון', 'Watch the film')}</b> · ${t('100 שניות, ללא קול', '100 seconds, no sound')}</span></button>`;
     if (b.lg8) ui += lg8Html(b.lg8);
     if (b.ui === 'concl') ui += conclHtml();
@@ -672,8 +841,7 @@
     if (b.princ || b.ui === 'princ') ui += `<div class="u4-chips col" role="group" aria-label="${t('חמשת העקרונות', 'The five principles')}">${PR.map(([n, key, he, en, c]) => `<button type="button" class="u4-chip pr" ${b.ui === 'princ' ? `data-p="${key}" aria-pressed="false"` : 'disabled'}><i style="background:${c}"></i><b>${n}</b> ${esc(t(he, en))}</button>`).join('')}</div>`;
     if (b.ui === 'ab') ui += `<div class="u4-ab" role="group" aria-label="${t('מעבר בין חלופות', 'Switch alternatives')}"><button type="button" data-abi="ALT-A" aria-pressed="true">${t('א׳ · הים כעמוד השדרה', 'A · the sea as the spine')}</button><button type="button" data-abi="ALT-B" aria-pressed="false">${t('ב׳ · העיר יורדת אל הים', 'B · the city descends to the sea')}</button></div>`;
     if (b.ui === 'anchors') ui += `<div class="u4-chips" role="group" aria-label="${t('חמשת העוגנים', 'The five anchors')}">${ANCH.map(([n, , he, en, doc]) => `<button type="button" class="u4-chip" data-doc="${doc}"><b>${n}</b> ${esc(t(he, en))}</button>`).join('')}</div>`;
-    if (b.lg5 === 'ax') ui += `<ul class="u4-lg"><li><i class="solid" style="--c:#263F59"></i>${t('מגיעים ברצף עד המים', 'Reach the water continuously')}</li><li><i class="dash" style="--c:#4D80B4"></i>${t('רואים את הים', 'The sea is visible')}</li><li><i class="dash" style="--c:#34383C"></i>${t('נקטעים לפני המים', 'Cut before the water')}</li></ul>`;
-    if (b.ui === 'arc') ui += `<div class="u5-arc" role="group" aria-label="${t('חמשת העוגנים', 'The five anchors')}"><div class="u5-arc-r">${ANCH.map(([n, , he, en, doc], i) => { const d = docById(doc); return `<button type="button" class="u5-arc-b" data-arc="${i}" style="--i:${i}" aria-pressed="${i === 2}" aria-label="${esc(n + ' · ' + t(he, en))}">${d ? `<img alt="" src="${d.thumb}" data-full="${doc}">` : ''}<b>${n}</b></button>`; }).join('')}</div><p class="u5-arc-c"><b></b><button type="button" class="u4-lnk" data-arcdoc>${t('פתיחת המסמך', 'Open the document')}</button></p></div>`;
+    if (b.ui === 'arc') ui += `<div class="u5-arc" role="group" aria-label="${t('חמשת העוגנים', 'The five anchors')}"><div class="u5-arc-r">${ANCH.map(([n, , he, en, doc], i) => { const d = docById(doc); return `<button type="button" class="u5-arc-b" data-arc="${i}" style="--i:${i}" aria-pressed="${i === 2}" aria-label="${esc(n + ' · ' + t(he, en))}">${d ? `<img alt="" src="${d.thumb}" data-full="${doc}">` : ''}<b>${n}</b></button>`; }).join('')}</div><p class="u5-arc-c"><b></b><button type="button" class="u4-lnk" data-arcdoc>${t('פתיחת המסמך', 'Open the document')}</button></p><div class="u9-arcx" aria-live="polite"></div></div>`;
     if (b.ui === 'six') { const SIX = ['L-02-DEN', 'L-02-BLT', 'L-02-BAR', 'L-02-PED', 'L-02-BUS', 'L-02-TMP'].map(docById).filter(Boolean);
       ui += `<div class="u5-six" role="group" aria-label="${t('שישה מיפויים', 'Six mappings')}"><button type="button" class="u5-six-l" data-sixdoc aria-label="${t('הגדלת המיפוי', 'Enlarge the mapping')}">${SIX.map((d, i) => `<img alt="" src="${d.thumb}" data-full="${d.id}" data-six="${i}"${i ? '' : ' class="on"'}>`).join('')}</button><div class="u5-six-r"><p class="u5-six-n"><b>1 / ${SIX.length}</b><span></span></p><div class="u5-six-d">${SIX.map((d, i) => `<button type="button" data-sixi="${i}" aria-pressed="${i === 0}" aria-label="${esc(t(d.he, d.en))}"></button>`).join('')}</div><p class="u5-six-h">${t('הגלילה מחליפה מיפוי', 'Scrolling changes the mapping')}</p></div></div>`; }
     if (b.ui === 'ax5' && D.u5 && D.u5.ax5) ui += `<ol class="u5-ax5l">${D.u5.ax5.features.map((f) => `<li><b>${f.properties.n}</b>${esc(t(f.properties.he, f.properties.en))}<span>${f.properties.len} ${t('מ׳', 'm')}</span></li>`).join('')}</ol>`;
@@ -684,7 +852,7 @@
     if (b.ui === 'end') ui += `<div class="u4-ab" role="group" aria-label="${t('היום מול ההצעה', 'Today vs proposal')}"><button type="button" data-cmp="ref" aria-pressed="false">${t('היום', 'Today')}</button><button type="button" data-cmp="prop" aria-pressed="true">${t('בהצעה', 'Proposal')}</button></div>
       <div class="u4-endacts"><button type="button" class="u4-btn pri" data-act="explore">${t('לשכבות המידע', 'To the data layers')}</button><button type="button" class="u4-btn" data-act="idx">${t('אינדקס הפרויקט', 'Project index')}</button><button type="button" class="u4-btn" data-act="top">${t('מההתחלה', 'From the start')}</button><button type="button" class="u4-btn" data-act="entry">${t('לדף הכניסה', 'To the entry page')}</button></div>`;
     const hint = b.hint ? `<p class="u4-hint" aria-hidden="true"><span>${t('גללו כדי להתקדם', 'Scroll to continue')}</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>` : '';
-    return `<section class="u4-step${bi === 0 ? ' first' : ''}${s.end ? ' last' : ''}" data-k="${k}" aria-label="${esc(s.n + ' · ' + t(s.he, s.en))}"><div class="u4-stepc">${head}${yr}<p class="u4-line${b.q ? ' u8-q' : ''}">${b.q ? `<small>${t('שאלת המחקר', 'The research question')}</small>` : ''}${esc(t(b.he, b.en))}</p>${ref}${ver}${ui}${figHtml(b.doc && docById(b.doc), k)}${moreHtml(b.more)}${hint}</div></section>`;
+    return `<section class="u4-step${bi === 0 ? ' first' : ''}${s.end ? ' last' : ''}${b.tall ? ' tall' : ''}"${b.tall ? ` style="--tall:${b.tall}"` : ''} data-k="${k}" aria-label="${esc(s.n + ' · ' + t(s.he, s.en))}"><div class="u4-stepc">${head}${kdHtml(b.kd)}${yr}<p class="u4-line${b.q ? ' u8-q' : ''}">${b.q ? `<small>${t('שאלת המחקר', 'The research question')}</small>` : ''}${esc(t(b.he, b.en)).split('|').join('</p><p class="u4-line">')}</p>${ref}${ver}${ui}${figHtml(b.doc && docById(b.doc), k)}${moreHtml(b.more)}${hint}</div></section>`;
   }
   function renderSteps() {
     const col = $('#u4-col'); const keep = col.scrollTop;
@@ -694,9 +862,8 @@
   }
   function wireSteps(col) {
     $$('[data-doc]', col).forEach((x) => x.addEventListener('click', () => openDoc(x.dataset.doc, x)));
-    $$('.u4-exp-sl input', col).forEach((x) => x.addEventListener('input', () => { const h = x.dataset.kind === 'hist'; if (h) hexX = x.value / 100; else expX = x.value / 100; explode(h ? hexX : expX, h ? 'hist' : 'net'); }));
     $$('[data-exp]', col).forEach((x) => x.addEventListener('click', () => setExpIso(expIso === x.dataset.exp ? null : x.dataset.exp)));
-    wire8(col);
+    wire8(col); wire9(col);
     $$('[data-go]', col).forEach((x) => x.addEventListener('click', () => goStep(+x.dataset.go, true)));
     $$('[data-p]', col).forEach((x) => x.addEventListener('click', () => {
       const on = x.getAttribute('aria-pressed') !== 'true';
@@ -712,13 +879,13 @@
     }));
     // UI5: גלריית הקשת של חמשת העוגנים. סיבוב של 20° לכל עוגן, 0.9 ש׳
     $$('.u5-arc', col).forEach((box) => {
-      const set = (i) => { box.style.setProperty('--sel', i); $$('[data-arc]', box).forEach((y) => y.setAttribute('aria-pressed', String(+y.dataset.arc === i))); const a = ANCH[i]; $('.u5-arc-c b', box).textContent = a[0] + ' · ' + t(a[2], a[3]); $('[data-arcdoc]', box).dataset.d = a[4]; ANCH.forEach(([n]) => { const m = MK['anc-' + n]; if (m) m.getElement().classList.toggle('hi', n === a[0]); }); };
+      const set = (i) => { box.style.setProperty('--sel', i); $$('[data-arc]', box).forEach((y) => y.setAttribute('aria-pressed', String(+y.dataset.arc === i))); const a = ANCH[i]; $('.u5-arc-c b', box).textContent = a[0] + ' · ' + (a[5] ? t(a[5][0], a[5][1]) : t(a[2], a[3])); $('.u9-arcx', box).innerHTML = a[5] ? `<p>${esc(t(a[5][2], a[5][3]))}</p><p class="u4-src">${esc(t(a[5][4], a[5][5]))}</p>` : ''; $('[data-arcdoc]', box).dataset.d = a[4]; ANCH.forEach(([n]) => { const m = MK['anc-' + n]; if (m) m.getElement().classList.toggle('hi', n === a[0]); }); };
       $$('[data-arc]', box).forEach((y) => y.addEventListener('click', () => { const i = +y.dataset.arc; if (y.getAttribute('aria-pressed') === 'true') openDoc(ANCH[i][4], y); else set(i); }));
       $('[data-arcdoc]', box).addEventListener('click', (e) => openDoc(e.currentTarget.dataset.d, e.currentTarget));
       box.addEventListener('keydown', (e) => { const cur = +(box.style.getPropertyValue('--sel') || 2); if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); const d = (e.key === 'ArrowLeft') === (document.documentElement.dir !== 'ltr') ? 1 : -1; const n = clamp(cur + d, 0, ANCH.length - 1); set(n); $(`[data-arc="${n}"]`, box).focus(); } });
       set(2);
     });
-    $$('.u5-six', col).forEach((box) => { $$('[data-sixi]', box).forEach((y) => y.addEventListener('click', () => sixSet(box, +y.dataset.sixi))); $('[data-sixdoc]', box).addEventListener('click', (e) => { const im = $('img.on', box); im && openDoc(im.dataset.full, e.currentTarget); }); box._i = -1; sixSet(box, 0); });
+    $$('.u5-six', col).forEach((box) => { $$('[data-sixi]', box).forEach((y) => y.addEventListener('click', () => goFrac(+box.closest('.u4-step').dataset.k, (+y.dataset.sixi + 0.5) / 6, true))); $('[data-sixdoc]', box).addEventListener('click', (e) => { const im = $('img.on', box); im && openDoc(im.dataset.full, e.currentTarget); }); box._i = -1; sixSet(box, 0); });
     $$('[data-where]', col).forEach((x) => x.addEventListener('click', () => whereGo(x.dataset.where, x)));
     $$('.u5-phc', col).forEach((g) => { const box = g.parentNode; $$('[data-ph]', g).forEach((y) => y.addEventListener('click', () => { const i = +y.dataset.ph; $$('[data-ph]', g).forEach((z) => z.setAttribute('aria-pressed', String(z === y))); const ph = $('.u5-ph', box); ph.style.setProperty('--x', i % 2 ? '0%' : '100%'); ph.style.setProperty('--y', i < 2 ? '17%' : '87%'); })); const ph = $('.u5-ph', box); const d = docById('N-PH'); if (d && ph) { ph.style.backgroundImage = `url("${d.thumb}")`; docURL(d).then((u) => { ph.style.backgroundImage = `url("${u}")`; }).catch(() => { }); } });
     $$('[data-cmp]', col).forEach((x) => x.addEventListener('click', () => {
@@ -813,7 +980,7 @@
   // מצלמה סופית של צעד בסיפור, כולל ריווח לעמודה (אותה פונקציה בשער ובסיפור, כדי שלא תהיה קפיצה)
   function camFor(b) {
     const c = camOf(b); if (!c || !c.center) return null;
-    if (isPhone()) c.zoom = (c.zoom || 15) - ((c.zoom || 15) < 15.7 && c.center[1] > 40.625 ? 1.25 : 0.7);
+    if (isPhone()) c.zoom = (c.zoom || 15) - (c.zoom === 13.5 ? 1.15 : (c.zoom || 15) < 15.7 && c.center[1] > 40.625 ? 1.25 : 0.7);
     const cw = ($('#u4-col') && !isPhone()) ? ($('#u4-col').offsetWidth || Math.min(440, innerWidth * 0.36)) : 0;
     c.padding = isPhone() ? { top: 0, bottom: Math.round(innerHeight * 0.48), left: 0, right: 0 } : (document.documentElement.dir === 'ltr' ? { left: cw, right: 0, top: 0, bottom: 0 } : { right: cw, left: 0, top: 0, bottom: 0 });
     c.pitch = c.pitch || 0; c.bearing = c.bearing || 0;
@@ -848,7 +1015,7 @@
     e.innerHTML = `<div class="g5-stage">
       <div class="g5-veil" aria-hidden="true"></div>
       <svg class="g5-svg" aria-hidden="true"><g class="g5-sts"></g><path class="g5-rt"></path><path class="g5-shore"></path><g class="g5-ring"><circle r="17"></circle><circle r="4.5" class="c"></circle></g><path class="g5-lead"></path></svg>
-      <div class="g5-lbl" aria-hidden="true"><b data-he="רחוב איונוס דרגומי" data-en="Ionos Dragoumi St."></b><span data-he="נקטע לפני המים · מיפוי הנגישות, פרק 2" data-en="Cut before the water · access mapping, chapter 2"></span></div>
+      <div class="g5-lbl" aria-hidden="true"><b data-he="רחוב איונוס דרגומי" data-en="Ionos Dragoumi St."></b><span data-he="הים בסוף הדרך, מעבר לשדרות ניקיס" data-en="The sea at the end of the way, across Nikis Avenue"></span></div>
       <div class="g5-pl" aria-hidden="true"><span class="g5-port" data-he="הנמל הישן" data-en="Old port"></span><span class="g5-tower" data-he="המגדל הלבן" data-en="White Tower"></span></div>
       <div class="g5-title"><h1 id="u4-e-t">${T5('סלוניקי · בין העיר לים', 'Thessaloniki · Between City and Sea')}</h1><p>${T5('שירה לוי ושקד ליאני', 'Shira Levy & Shaked Liani')}</p></div>
       <p class="g5-say" aria-hidden="true"><span class="a">${T5('רואים את הים.', 'You can see the sea.')}</span><span class="b">${T5('איך מגיעים אליו?', 'How do you get to it?')}</span></p>
@@ -956,7 +1123,7 @@
     const pl = $('.g5-pl', e), a = pr([22.9353, 40.6318]), b = pr([22.9486, 40.6266]);
     pl.children[0].style.transform = `translate(${a[0].toFixed(0)}px, ${a[1].toFixed(0)}px)`; pl.children[1].style.transform = `translate(${b[0].toFixed(0)}px, ${b[1].toFixed(0)}px)`; pl.style.opacity = po.toFixed(3);
     // קורא מסך: הודעה אחת לכל שלב, לא לכל פריים
-    const say = p < 0.3 ? '' : p < 0.65 ? t('רואים את הים. איך מגיעים אליו? רחוב איונוס דרגומי נקטע לפני המים.', 'You can see the sea. How do you get to it? Ionos Dragoumi Street is cut before the water.') : p < 0.85 ? '' : t('פרק 1: העיר שנולדה מהים.', 'Chapter 1: the city born of the sea.');
+    const say = p < 0.3 ? '' : p < 0.65 ? t('רואים את הים. איך מגיעים אליו? רחוב איונוס דרגומי מגיע עד שדרות ניקיס, והים נמצא מעבר להן.', 'You can see the sea. How do you get to it? Ionos Dragoumi Street reaches Nikis Avenue, and the sea lies beyond it.') : p < 0.85 ? '' : t('פרק 1: העיר שנולדה מהים.', 'Chapter 1: the city born of the sea.');
     if (say && say !== gLastSay) { $('.g5-sr', e).textContent = say; } gLastSay = say;
     // סוף השער: ממשיכים ישר אל הסיפור באותו מבט
     if (p >= 0.995 && !G5.done) { G5.done = true; gateLeave(); setMode('story'); goStep(0, false); G5.ret = true; setTimeout(() => { const c = $('#u4-col'); c && c.focus({ preventScroll: true }); }, 60); }
@@ -1369,7 +1536,7 @@
     if (mSc) { const i = SC.findIndex((s) => s.id === mSc[1]); S.mode = 'entry'; setMode('story'); goChapter(i >= 0 ? i : 0, false); return; }
     S.mode = 'none'; showEntry();
   }
-  window.U4 = { showEntry, story: () => setMode('story'), enterExplore: () => setMode('explore'), goStep, goChapter, next: () => goStep(curStep() + 1, true), previous: () => goStep(curStep() - 1, true), state: () => ({ mode: S.mode, step: curStep(), steps: STEPS.length, scene: SC[S.si] && SC[S.si].id, beat: S.bi, over: S.over }), SC, STEPS, openDoc, openIndex, destroy: () => { clearStory(); hideUI3Layers(false); ['u4-col', 'u4-xbar', 'u4-chap', 'u4-topbox', 'u4-entry'].forEach((id) => { const x = document.getElementById(id); if (x) x.remove(); }); document.body.classList.remove('u4-story', 'u4-explore', 'u4-entry'); } };
+  window.U4 = { goFrac, ax: AX, showEntry, story: () => setMode('story'), enterExplore: () => setMode('explore'), goStep, goChapter, next: () => goStep(curStep() + 1, true), previous: () => goStep(curStep() - 1, true), state: () => ({ mode: S.mode, step: curStep(), steps: STEPS.length, scene: SC[S.si] && SC[S.si].id, beat: S.bi, over: S.over }), SC, STEPS, openDoc, openIndex, destroy: () => { clearStory(); hideUI3Layers(false); ['u4-col', 'u4-xbar', 'u4-chap', 'u4-topbox', 'u4-entry'].forEach((id) => { const x = document.getElementById(id); if (x) x.remove(); }); document.body.classList.remove('u4-story', 'u4-explore', 'u4-entry'); } };
   const wait = setInterval(() => {
     if (window.U3 && window.thessalonikiMap && document.body.classList.contains('u3-ready')) { clearInterval(wait); try { init(); } catch (e) { console.error('U4 init', e); document.body.classList.remove('u4-story', 'u4-entry'); document.body.classList.add('u4-explore', 'u4-ready'); } }
   }, 120);
