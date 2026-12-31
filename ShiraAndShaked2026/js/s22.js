@@ -32,6 +32,11 @@
     hist1936: { center: [22.9395, 40.6350], zoom: 14.75, bearing: 0, pitch: 0 },
     water: { center: [22.9447, 40.6172], zoom: 13.5, bearing: B_FRONT, pitch: 0 },
     grow: { center: [22.9450, 40.6262], zoom: 12.2, bearing: B_FRONT, pitch: 0 },
+    wq: { center: [22.9422, 40.6305], zoom: 15.1, bearing: B_FRONT, pitch: 0 },
+    wq2: { center: [22.9432, 40.6302], zoom: 15.85, bearing: B_FRONT, pitch: 0 },
+    wq3: { center: [22.9421, 40.6317], zoom: 15.75, bearing: B_FRONT, pitch: 0 },
+    wqEnd: { center: [22.9408, 40.6313], zoom: 16.5, bearing: B_FRONT, pitch: 0 },
+    cutAll: { center: [22.9440, 40.6325], zoom: 15.1, bearing: B_FRONT, pitch: 0 },
     sqTop: { center: [22.9382, 40.6342], zoom: 16.6, bearing: B_FRONT, pitch: 0 },
     focus: { center: [22.9415, 40.6330], zoom: 14.95, bearing: B_FRONT, pitch: 0 },
     anchors: { center: [22.9413, 40.6312], zoom: 15.0, bearing: B_FRONT, pitch: 0 },
@@ -66,6 +71,62 @@
   const WP = [[0, 0.6], [0.6, 0.86], [0.86, 0.96], [0.96, 1]];
   const WST = (i, o) => Object.assign({ shore: 1, rt: 'venizelou', rtP: WP[i] }, o || {});
   const CUT8 = { ts: { ll: [22.94008, 40.634427], he: 'חתך צימיסקי', en: 'Tsimiski section' }, nk1: { ll: [22.943445, 40.630107], he: 'חתך ניקיס', en: 'Nikis section' }, nk4: { ll: [22.937699, 40.633569], he: 'חתך מול הכיכר', en: 'Section at the square' }, ari: { ll: [22.94059, 40.631765], he: 'חתך אריסטוטלוס', en: 'Aristotelous section' }, ags: { ll: [22.9438, 40.6313], he: 'חתך אגיה סופיה', en: 'Agia Sofia section' }, eye: { ll: [22.9411, 40.6327], he: 'נקודת המבט', en: 'Viewpoint' } };
+  // ================================================================ סבב 31.12 ב׳: ארבעת שלבי טיהור המים, ואיתור החתכים במפה
+  const X10 = D.x10, IT10 = {};
+  const WQ = [
+    { sea: '#BDBFA7' },
+    { sea: '#BFC7B2', doc: 'W-TL1', yr: '0–3', he: 'שלוש בריכות צפות', en: 'Three floating pools', use: 3,
+      r: [['שלוש דוברות רחצה בקצות הצירים, כל אחת עם מים מסוננים משלה. מתחילים לדגום את הים בשלוש הנקודות.', 'Three bathing barges at the ends of the axes, each with its own filtered water. Sampling of the sea starts at the three points.'],
+        ['לחזור אל קו המים מיד, בלי לחכות שהים יהיה נקי.', 'To return to the waterline right away, without waiting for a clean sea.'],
+        ['יושבים ליד המים ושוחים בבריכה. נאספים הנתונים שחסרים היום.', 'People sit by the water and swim in the pool. The data missing today is collected.']], nx: ['דיגום רציף בשלוש הנקודות', 'continuous sampling at the three points'],
+      lg: [['solid', '#E8D99A', 'בריכה צפה, 32×8 מ׳', 'Floating pool, 32×8 m'], ['ring', '#4D80B4', 'נקודת דיגום', 'Sampling point']] },
+    { sea: '#BECBC2', doc: 'W-TL2', yr: '2–8', he: 'הים מתחיל להתנקות', en: 'The sea starts to clear', use: 3,
+      r: [['שובר גלים עם פתחים, קווי מולים, סלי צדפות ושתילת ניסיון של עשב ים.', 'A breakwater with openings, mussel lines, oyster baskets and a trial planting of seagrass.'],
+        ['שהמים יזרמו. בלי פתחים הם נכלאים ליד הקיר.', 'To let the water move. Without openings it is trapped by the wall.'],
+        ['המים מתבהרים, ורק אז עשב הים נקלט.', 'The water clears, and only then does the seagrass take root.']], nx: ['שתי עונות בלי פריחת אצות ליד הבריכות', 'two seasons with no algal bloom near the pools'],
+      lg: [['solid', '#A79F90', 'שובר גלים עם פתחים', 'Breakwater with openings'], ['solid', '#D2A63C', 'קווי מולים וצדפות', 'Mussel and oyster lines'], ['dot', '#6F8B52', 'עשב ים', 'Seagrass']] },
+    { sea: '#C2D1D8', doc: 'W-TL3', yr: '0–20', he: 'העיר עוצרת את הגשם', en: 'The city holds the rain', use: 3,
+      r: [['ניקיס הופכת לגן גשם. ערוגות, ריצוף מחלחל ומאגרי השהיה בצירים, וסילוק זרחן במכון סינדוס.', 'Nikis becomes a rain garden. Planted beds, permeable paving and holding tanks on the axes, and phosphorus removal at the Sindos plant.'],
+        ['לעצור את הזיהום במקור, לפני שהוא מגיע לחוף.', 'To stop pollution at its source, before it reaches the shore.'],
+        ['פחות גלישות של ביוב וגשם אל הים.', 'Fewer overflows of sewage and rain into the sea.']], nx: ['פחות גלישות, נמדד בנקודות היציאה', 'fewer overflows, measured at the outlets'],
+      lg: [['solid', '#8FA869', 'גן גשם וערוגות', 'Rain garden and beds'], ['dash', '#263F59', 'מאגר השהיה תת־קרקעי', 'Underground holding tank']] },
+    { sea: '#C3D8E9', doc: 'W-TL4', yr: '2–6', he: 'בודקים ומטפלים', en: 'Test and treat', use: 3,
+      r: [['סורג, מסנן חול ו־UV בקצה צינורות הניקוז. חיישנים, ודגל אדום אחרי גשם.', 'A screen, sand filter and UV at the end of the drainage pipes. Sensors, and a red flag after rain.'],
+        ['לתפוס את הזרימה הראשונה אחרי גשם, שהיא המלוכלכת.', 'To catch the first flow after rain, which is the dirty one.'],
+        ['יודעים בכל רגע אם המים בטוחים לרחצה.', 'It is known at any moment whether the water is safe for bathing.']], nx: ['4 עונות דיגום ברמת "טוב" לפחות', '4 sampling seasons rated “good” or better'],
+      lg: [['solid', '#263F59', 'נקודת טיפול', 'Treatment point'], ['dash', '#4D80B4', 'צינור אל מוצא רחוק מהבריכה', 'Pipe to an outlet away from the pool'], ['box', '#263F59', 'טיפול ביציאת ביוב', 'Treatment at a sewer outlet']] },
+    { sea: '#BBDCF0', doc: 'W-TL5', yr: '10–20', he: 'התוצאה: נכנסים לים', en: 'The outcome: into the sea', use: 4, out: 1,
+      r: [['המפרצונים מחליפים את הדוברות, ומדרגות יורדות אל המים.', 'Coves replace the barges, and steps go down to the water.'],
+        ['מים פתוחים, אבל בשטח קטן שאפשר לנטר.', 'Open water, but in a small area that can be monitored.'],
+        ['הים הופך למרחב ציבורי: יושבים על המדרגות ושוחים במפרצון. סוגרים זמנית אחרי גשם חזק.', 'The sea becomes public space: people sit on the steps and swim in the cove. It closes temporarily after heavy rain.']],
+      lg: [['solid', '#F3E3A3', 'מפרצון תחום', 'Enclosed cove'], ['solid', '#B9A06A', 'מדרגות אל המים', 'Steps to the water']] }
+  ];
+  const CSOLG = ['dot', '#263F59', 'יציאת ביוב (לפי מודל, ±30 מ׳)', 'Sewer outlet (modelled, ±30 m)'];
+  const USE10 = [['רואים', 'See'], ['יושבים ליד', 'Sit by'], ['שוחים בבריכה', 'Swim in pool'], ['שוחים במפרצון', 'Swim in cove'], ['שוחים בים', 'Swim in sea']];
+  // תוויות החידוש של כל שלב, על המפה עצמה
+  const WLB = { 1: [['p0', 'בריכת אריסטוטלוס', 'Aristotelous pool', 0, 36], ['p1', 'בריכת מזח 1', 'Pier 1 pool', 66, 26], ['p2', 'בריכת גונארי', 'Gounari pool', 0, 38]], 2: [['brk', 'שובר גלים', 'Breakwater', 0, 26], ['mus', 'קווי מולים וצדפות', 'Mussel and oyster lines', 0, 26], ['grass', 'עשב ים', 'Seagrass', 0, -26]], 3: [['nik', 'ניקיס, גן גשם', 'Nikis, a rain garden', 0, -26], ['tank', 'מאגר השהיה', 'Holding tank', 0, -34]], 4: [['treat', 'נקודת טיפול', 'Treatment point', 0, -30], ['out', 'מוצא רחוק מהבריכה', 'Outlet away from the pool', 0, 26]], 5: [['cove', 'מפרצון', 'Cove', 0, 40], ['steps', 'מדרגות אל המים', 'Steps to the water', 0, -28]] };
+  const T10 = ['t1', 't2', 't3', 't4', 't5', 't6'], G10 = ['A', 'B', 'C'], ALL10 = [...T10, 'ts', ...G10];
+  const STN = { egnatia: ['אגנטיה', 'Egnatia'], dragoumi: ['איונוס דרגומי', 'Ionos Dragoumi'], venizelou: ['וניזלו', 'Venizelou'], tsimiski: ['צימיסקי', 'Tsimiski'], mitropoleos: ['מיטרופולאוס', 'Mitropoleos'], pavloumela: ['פבלו מלה', 'Pavlou Mela'], dil: ['קרולו דיל', 'Karolou Dil'], ethnikisamynis: ['אתניקיס אמיניס', 'Ethnikis Amynis'], agiassofias: ['אגיה סופיה', 'Agia Sofia'], nikis: ['שדרות ניקיס', 'Nikis Avenue'], koromila: ['קורומילה', 'Koromila'], aristotelous: ['אריסטוטלוס', 'Aristotelous'] };
+  // m = הסימן בקצות הקו · o = היסט הסימן בתצוגת כל הקווים, בפיקסלים · w/l/s/y = איפה, לאן מסתכלים, מה רואים, מה זה מוסיף
+  const CT = {
+    t1: { m: 'ט1', me: 'T1', n: 'egnatia', sc: '1:400', z: 17, w: ['אגנטיה, ליד איונוס דרגומי', 'Egnatia, near Ionos Dragoumi'], l: ['דרום־מזרח, לאורך הרחוב', 'South-east, along the street'], s: ['שדרה רחבה: 29.9 מ׳ בין החזיתות', 'A wide avenue: 29.9 m between façades'], y: ['כאן מתחילה הדרך: הגבול הצפוני של אזור המיקוד', 'The way starts here: the northern edge of the focus area'] },
+    t2: { m: 'ט2', me: 'T2', n: 'tsimiski', sc: '1:400', z: 17, w: ['צימיסקי, ליד פבלו מלה', 'Tsimiski, near Pavlou Mela'], l: ['דרום־מזרח, לאורך הרחוב. הים מימין', 'South-east, along the street. The sea is on the right'], s: ['רחוב מסחר: 23 מ׳ בין החזיתות', 'A shopping street: 23 m between façades'], y: ['רחוב שמקביל לחוף, וחוצים אותו בדרך לים', 'A street parallel to the coast, crossed on the way to the sea'] },
+    t3: { m: 'ט3', me: 'T3', n: 'dil', sc: '1:400', z: 17.2, w: ['קרולו דיל, ליד צימיסקי', 'Karolou Dil, near Tsimiski'], l: ['צפון־מזרח, אל תוך העיר. הים מאחור', 'North-east, into the city. The sea is behind'], s: ['רחוב צר: 13.8 מ׳ בין החזיתות', 'A narrow street: 13.8 m between façades'], y: ['כך נראית ירידה לים ברחוב צר', 'What a way down to the sea looks like in a narrow street'] },
+    t4: { m: 'ט4', me: 'T4', n: 'ethnikisamynis', sc: '1:400', z: 16.9, w: ['אתניקיס אמיניס, מעל המגדל הלבן', 'Ethnikis Amynis, above the White Tower'], l: ['דרום־מערב, לכיוון הים', 'South-west, towards the sea'], s: ['ציר תנועה: 21.3 מ׳ בין החזיתות', 'A traffic axis: 21.3 m between façades'], y: ['ירידה לים שרובה תנועת רכב', 'A way down to the sea that is mostly traffic'] },
+    t5: { m: 'ט5', me: 'T5', n: 'agiassofias', sc: '1:400', z: 17.1, w: ['אגיה סופיה, ליד קורומילה', 'Agia Sofia, near Koromila'], l: ['דרום־מערב, אל הים', 'South-west, to the sea'], s: ['ציר הולכי רגל: 27.9 מ׳ בין החזיתות', 'A walking axis: 27.9 m between façades'], y: ['רחוב רחב שיורד ישר אל המים', 'A wide street running straight down to the water'] },
+    t6: { m: 'ט6', me: 'T6', n: 'nikis', sc: '1:400', z: 17.1, w: ['שדרות ניקיס, ליד אגיה סופיה', 'Nikis Avenue, near Agia Sofia'], l: ['דרום־מזרח, לאורך החוף. הים מימין', 'South-east, along the coast. The sea is on the right'], s: ['מהבניין עד קיר הים: 23.4 מ׳', 'From the building to the sea wall: 23.4 m'], y: ['החצייה האחרונה לפני המים', 'The last crossing before the water'] },
+    ts: { m: '5', me: '5', n: 'tsimiski', sc: '1:200', z: 17, w: ['צימיסקי, בין וניזלו לקומנינון', 'Tsimiski, between Venizelou and Komninon'], l: ['צפון־מערב, עם כיוון הנסיעה. הים משמאל', 'North-west, with the traffic. The sea is on the left'], s: ['אותו רוחב, היום ובהצעה: כ־22.8 מ׳', 'The same width, today and proposed: about 22.8 m'], y: ['התחנה הראשונה בדרך: צל ומדרכה רחבה', 'The first stop on the way: shade and a wide pavement'] },
+    A: { m: 'א', me: 'A', n: 'agiassofias', sc: '1:500', z: 16.6, w: ['לאורך אגיה סופיה, ממיטרופולאוס ועד המים', 'Along Agia Sofia, from Mitropoleos to the water'], l: ['דרום־מזרח. הים מימין', 'South-east. The sea is on the right'], s: ['הרחוב כולו, מהבניינים ועד הבריכה', 'The whole street, from the buildings to the pool'], y: ['הדרך אל הים כרצף אחד', 'The way to the sea as one sequence'] },
+    B: { m: 'ב', me: 'B', n: 'agiassofias', sc: '1:200', z: 17.1, w: ['חוצה את אגיה סופיה, בקו חומת הים', 'Across Agia Sofia, on the sea-wall line'], l: ['דרום־מערב, אל הים', 'South-west, to the sea'], s: ['קומת קרקע פתוחה, עצים, והים בסוף הרחוב', 'Open ground floor, trees, and the sea at the end of the street'], y: ['המבט אל הים נשאר פתוח', 'The view to the sea stays open'] },
+    C: { m: 'ג', me: 'C', n: 'nikis', sc: '1:200', z: 17.1, w: ['חוצה את שדרות ניקיס, מהבניין אל המים', 'Across Nikis Avenue, from the building to the water'], l: ['צפון־מערב. הים משמאל', 'North-west. The sea is on the left'], s: ['גן גשם, טיילת ומדרגות אל המים', 'A rain garden, a promenade and steps to the water'], y: ['כך נגמרת הדרך: יורדים אל המים', 'How the way ends: going down to the water'] },
+    nk4: { m: '4', me: '4', n: 'nikis', sc: '1:200', z: 17.1, l: ['צפון־מערב. הים משמאל', 'North-west. The sea is on the left'] },
+    nk1: { m: '1', me: '1', n: 'nikis', sc: '1:200', z: 16.9, l: ['צפון־מערב. הים משמאל', 'North-west. The sea is on the left'] },
+    ari: { m: 'א', me: 'A', n: 'aristotelous', sc: '', z: 16.2, l: ['צפון־מערב. הים משמאל', 'North-west. The sea is on the left'] }
+  };
+  const OFF10 = { t5: ['b', -18, 6], t6: ['a', 18, -14], A: ['a', 0, -14], B: ['b', 0, 0], C: ['a', 8, 14], ts: ['b', 0, -14], t2: ['a', 0, -14], t1: ['a', 0, -14], t3: ['b', -14, 0], t4: ['b', 14, 0] };
+  OFF10.B = ['b', -18, -2];
+  const camC = (id) => ({ center: X10.cuts[id].m, zoom: CT[id].z, bearing: B_FRONT, pitch: 0 });
+
   const NKCAM = { center: [22.9437, 40.6298], zoom: 15.55, bearing: B_FRONT, pitch: 0 };
   const SC = [
     { id: 'c01', n: '1', he: 'העיר שנולדה מהים', en: 'The city born of the sea', years: true, beats: [
@@ -111,13 +172,15 @@
       BEAT('בחרנו לשלב. מא׳ נלקח הים כעמוד שדרה, מב׳ הצירים שיורדים אליו. ניקיס הופכת לפארק חוף.', 'We chose to combine. From A, the sea as a spine; from B, the axes running down to it. Nikis becomes a coastal park.', 'plan', { shore: 1, plan: ['walk', 'green', 'water'], base: true }, { kd: 'd', doc: 'N-NIK', ver: 1 }),
       BEAT('התוכנית המשולבת: "הים נכנס לעיר".', 'The combined plan: "The sea enters the city".', 'plan', { plan: ['full'] }, { doc: 'N-PLAN', ver: 1, planK: 1 }),
       BEAT('חמישה עקרונות, תוכנית אחת. לחצו על עיקרון כדי לבודד אותו במפה.', 'Five principles, one plan. Click a principle to isolate it on the map.', 'plan', { plan: ['walk', 'green', 'water', 'her', 'floor'], base: true }, { doc: 'N-5P', ui: 'princ' }),
-      BEAT('ארבעה שלבים: פותחים, נכנסים, מחברים, שוהים. לחצו על שלב.', 'Four stages: open, enter, connect, stay. Click a stage.', 'plan', { plan: ['full'] }, { ui: 'ph' }),
+      BEAT('מהים המזוהם אל המים כמרחב ציבורי|החיבור מחדש של העיר לים מחייב גם התמודדות עם איכות המים. באמצעות ארבעה שלבי התערבות הדרגתיים, אנחנו מציעות לשקם את המרחב הימי ולפתח אפשרויות חדשות למפגש, לתנועה ולשהייה במים ובסביבתם.', 'From a polluted sea to water as public space|Reconnecting the city to the sea also means dealing with the quality of the water. Through four gradual stages of intervention, we propose to restore the marine space and open new possibilities for meeting, moving and staying in the water and around it.', 'wq', { shore: 1, wq: 0 }, { doc: 'W-TL0', wq0: 1, note: ['היום: ביוב וגשם זורמים באותו צינור, וגולשים לים בגשם חזק. פריחות אצות פעמיים בשנה, ואין נקודת דיגום רשמית.', 'Today: sewage and rain run in the same pipe and overflow into the sea in heavy rain. Algal blooms twice a year, and no official sampling point.'] }),
+      BEAT('ארבעה שלבי טיהור, שלב אחרי שלב', 'Four purification stages, step by step', 'wq', { shore: 1, wq: 1 }, { ui: 'wq', tall: 5.4, ver: 1, cams: ['wq', 'wq2', 'wq3', 'wqEnd', 'wqEnd'], more: ['W-TL', 'W-S1', 'W-S5'], note: ['שלבי העבודה חופפים, והשנים הן הערכת הסטודיו. גוון הים מסמן שיפור, לא מדידה. מיקומי שובר הגלים, המולים, המאגרים ונקודות הטיפול מוצעים ומוערכים.', 'The stages overlap, and the years are the studio’s estimate. The sea colour marks improvement, not a measurement. The breakwater, mussel lines, tanks and treatment points are proposed, estimated positions.'] }),
       BEAT('הליבה: כיכר אלפתריאס והמפגש עם הים. מכאן נכנסים לפרטים.', 'The core: Eleftherias Square and the meeting with the sea. From here we go into detail.', 'sqMid', { plan: ['full'], ring: 'elef' })
     ] },
     { id: 'c05', n: '5', he: 'הדרך אל הים', en: 'The way to the sea', beats: [
-      BEAT('שישה טיפוסי רחוב מרכיבים את האזור. לחצו על טיפוס כדי לראות איפה הוא במפה.', 'Six street types make up the area. Click a type to see where it is on the map.', 'focus', { shore: 1, sk: 1, skTyp: 1 }, { gal: { typ: 1, items: [['B-TYP1', 'שדרה עירונית', 'Avenue'], ['B-TYP2', 'רחוב מסחרי', 'Shopping street'], ['B-TYP3', 'רחוב צר', 'Narrow street'], ['B-TYP4', 'ציר תנועה לים', 'Traffic axis to sea'], ['B-TYP5', 'ציר הולכי רגל', 'Pedestrian axis'], ['B-TYP6', 'חזית לים', 'Sea front']] }, more: ['B-TYP'] }),
-      BEAT('צימיסקי, אותו רוחב. הרחוב ממשיך לשאת תנועה, עם עצים ומדרכות של 5.3 מ׳ משני הצדדים.', 'Tsimiski, same width. The street keeps carrying traffic, with trees and 5.3 m pavements on both sides.', { center: [22.94008, 40.634427], zoom: 16.6, bearing: B_FRONT, pitch: 30 }, { shore: 1, cuts: ['ts'] }, { cmp: ['K-TS-EX', 'K-TS-PR'], ver: 1 }),
-      BEAT('אגיה סופיה: הרחוב הופך למקום. קומת קרקע פתוחה, צל, ותוואי חומת הים מסומן בריצוף.', 'Agia Sofia: the street becomes a place. Open ground floor, shade, and the sea-wall line marked in the paving.', 'agia3d', { plan: ['full'], cuts: ['ags'] }, { doc: 'N-AS-B', ui: 'agia', ver: 1 }),
+      BEAT('בדרך אל הים חתכנו את העיר בעשרה מקומות. לחצו על קו במפה כדי להגיע אל החתך שלו.', 'On the way to the sea we cut through the city in ten places. Click a line on the map to go to its section.', 'cutAll', { shore: 1, cutAll: 1 }, { ui: 'cuts' }),
+      BEAT('שישה טיפוסי רחוב מרכיבים את האזור. הקו הצהוב מראה איפה נחתך כל אחד מהם.', 'Six street types make up the area. The yellow line shows where each one is cut.', camC('t1'), { shore: 1, sk: 1, skTyp: 1, c10: 1 }, { tall: 5.6, c10: T10, cams: T10.map(camC), gal: { typ: 1, items: [['B-TYP1', 'שדרה עירונית', 'Avenue'], ['B-TYP2', 'רחוב מסחרי', 'Shopping street'], ['B-TYP3', 'רחוב צר', 'Narrow street'], ['B-TYP4', 'ציר תנועה לים', 'Traffic axis to sea'], ['B-TYP5', 'ציר הולכי רגל', 'Pedestrian axis'], ['B-TYP6', 'חזית לים', 'Sea front']] }, more: ['B-TYP'] }),
+      BEAT('צימיסקי, אותו רוחב. הרחוב ממשיך לשאת תנועה, עם עצים ומדרכות של 5.3 מ׳ משני הצדדים.', 'Tsimiski, same width. The street keeps carrying traffic, with trees and 5.3 m pavements on both sides.', camC('ts'), { shore: 1, c10: 1 }, { c10: ['ts'], cmp: ['K-TS-EX', 'K-TS-PR'], ver: 1 }),
+      BEAT('אגיה סופיה: הרחוב הופך למקום. קומת קרקע פתוחה, צל, ותוואי חומת הים מסומן בריצוף.', 'Agia Sofia: the street becomes a place. Open ground floor, shade, and the sea-wall line marked in the paving.', camC('A'), { plan: ['full'], c10: 1 }, { tall: 3.2, c10: G10, cams: G10.map(camC), gal: { items: [['N-AS-A', 'חתך א׳', 'Section A'], ['N-AS-B', 'חתך ב׳', 'Section B'], ['N-AS-C', 'חתך ג׳', 'Section C']] }, more: ['N-AS-PL', 'N-AS-AX'], ver: 1 }),
       BEAT('הצמתים לאורך אריסטוטלוס, מאגנטיה ועד הים. מה קורה בכל חצייה?', 'The junctions along Aristotelous, from Egnatia to the sea. What happens at each crossing?', { center: [22.9423, 40.6339], zoom: 15.95, bearing: B_FRONT, pitch: 0 }, { shore: 1, rt: 'aristotelous', plan: ['walk'], base: true }, { ui: 'jun', ver: 1, more: ['K-JUN'] }),
       BEAT('כך משתנה ההליכה: יותר צל ומקומות לעצור, והמבט אל הים נשאר פתוח.', 'This is how the walk changes: more shade and places to stop, while the view to the sea stays open.', { center: [22.9409, 40.6322], zoom: 16.9, bearing: B_DRAG, pitch: 55 }, { shore: 1, cuts: ['eye'] }, { cmp: ['A-EYE-EX', 'A-EYE-PR'], ver: 1 }),
       BEAT('ארבע הרשתות נפגשות באותו רחוב: צל, מסחר, הליכה ומורשת.', 'The four networks meet in the same street: shade, commerce, walking and heritage.', 'plan', { plan: ['walk', 'green', 'her', 'floor'], base: true }, { doc: 'K-NET', ver: 1 })
@@ -254,19 +317,19 @@
       const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 13, ['match', ['get', 'r'], 1, a, 2, a * 0.6, a * 0.35], 17, ['match', ['get', 'r'], 1, b, 2, b * 0.6, b * 0.35]];
       gj('u8-ax', D.u5.sk_ax);
       addLayer({ id: 'u8-ax', type: 'line', source: 'u8-ax', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'r'], 1, NAVY, 2, AEG, CON], 'line-width': W(5, 14), 'line-opacity': 0 } });
-      addLayer({ id: 'u8-axt', type: 'line', source: 'u8-ax', filter: ['==', ['get', 't'], -1], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': NAVY, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 4.5, 17, 13] } });
+      addLayer({ id: 'u8-axt', type: 'line', source: 'u8-ax', filter: ['==', ['get', 't'], -1], layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': AEG, 'line-opacity': 0.42, 'line-width': ['interpolate', ['linear'], ['zoom'], 13, 4.5, 17, 13] } });
       gj('u8-jn', D.u5.sk_jn);
       addLayer({ id: 'u8-jn', type: 'circle', source: 'u8-jn', layout: { visibility: 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, ['match', ['get', 't'], 1, 9, 2, 5.5, 3.5], 17, ['match', ['get', 't'], 1, 18, 2, 11, 7]], 'circle-color': ['match', ['get', 't'], 1, NAVY, 2, AEG, CON], 'circle-stroke-color': PAP, 'circle-stroke-width': 1.5, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } });
       gj('u8-pt', D.u5.sk_pt);
       addLayer({ id: 'u8-pt', type: 'circle', source: 'u8-pt', layout: { visibility: 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 5.5, 17, 11], 'circle-color': ['match', ['get', 's'], 'culture_heritage', '#A7452F', 'open_green', '#6F8450', 'economy_commerce', '#D2A63C', 'public_civic', CHA, 'transport', NAVY, AEG], 'circle-stroke-color': PAP, 'circle-stroke-width': 1.8, 'circle-opacity': 0, 'circle-stroke-opacity': 0 } });
     }
-    layers9();
+    layers9(); layers10();
     gj('u4-sec', G.sec);
     addLayer({ id: 'u4-sec', type: 'line', source: 'u4-sec', layout: { visibility: 'none', 'line-cap': 'butt' }, paint: { 'line-color': NAVY, 'line-width': 2.5, 'line-dasharray': [4, 1.5] } });
     keepTop();
   }
   const MYL = () => (map.getStyle().layers || []).map((l) => l.id).filter((id) => /^u4-/.test(id));
-  function keepTop() { try { [...ORD9, 'u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u9-meet', 'u9-wfc-port', 'u9-wfc-old', 'u9-wfc-new', 'u9-wf-port', 'u9-wf-old', 'u9-wf-new', 'u9-nk', 'u9-sight', 'u8-ax', 'u8-axt', 'u5-ax5', 'u9-goc', 'u9-go', 'u9-det', 'u5-ax5-cont', 'u5-ax5-vis', 'u5-ax5-cut', 'u5-rt-case', 'u5-rt', 'u8-jn', 'u8-pt', 'u4-sec', 'u4-cross', 'u5-gap'].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
+  function keepTop() { try { [...ORD9, 'u4-veil', 'u4-p-full', 'u4-p-car', 'u4-p-green', 'u4-p-floor', 'u4-p-her', 'u4-p-walk', 'u4-p-water', 'u4-focus', 'u4-ax-all', 'u4-ax-city', 'u4-ax-cut', 'u4-ax-vis', 'u4-ax-cont', 'u4-shy-old', 'u4-shore', 'u4-shy', 'u4-fire', 'u4-fire-l', 'u4-quay', 'u4-wall-ghost', 'u4-wall', 'u4-drag-case', 'u4-drag', 'u5-rt-case', 'u5-rt', 'u9-meet', 'u9-wfc-port', 'u9-wfc-old', 'u9-wfc-new', 'u9-wf-port', 'u9-wf-old', 'u9-wf-new', 'u9-nk', 'u9-sight', 'u8-ax', 'u8-axt', 'u5-ax5', 'u9-goc', 'u9-go', 'u9-det', 'u5-ax5-cont', 'u5-ax5-vis', 'u5-ax5-cut', 'u5-rt-case', 'u5-rt', 'u8-jn', 'u8-pt', 'u4-sec', 'u4-cross', 'u5-gap', ...ORD10].forEach((id) => { if (map.getLayer(id)) map.moveLayer(id); }); } catch (e) { } }
 
   // סמנים: עיגול חמאה, עוגנים, שמות, מוקדי בדיקה, תוויות חתך
   const MK = {};
@@ -358,7 +421,7 @@
     op8('u8-pt', ['circle-opacity', 'circle-stroke-opacity'], st.pts == null ? 0 : (reduced() && st.pts ? 1 : p(st.pts)));
     op8('u8-jn', ['circle-opacity', 'circle-stroke-opacity'], st.jn == null ? 0 : (reduced() && st.jn ? 1 : p(st.jn)));
     ((D.u5 && D.u5.pools) || []).forEach((o, i) => { const nm = [['אריסטוטלוס', 'Aristotelous'], ['מזח 1', 'Pier 1'], ['גונארי', 'Gounari']][i]; const m = marker('pool-' + o.k, o.ll, `<span class="u8-pool"><i></i><span data-he="${nm[0]}" data-en="${nm[1]}"></span></span>`, 'u8-poolmk'); m.getElement().classList.toggle('hi', st.pools === i + 1); showMk('pool-' + o.k, !!st.pools); });
-    Object.keys(CUT8).forEach((k) => { const c = CUT8[k], on = (st.cuts || []).includes(k); if (!on && !MK['cut-' + k]) return; marker('cut-' + k, c.ll, `<span class="u8-cut"><i></i><span data-he="${c.he}" data-en="${c.en}"></span></span>`, 'u8-cutmk'); showMk('cut-' + k, on); });
+    Object.keys(CUT8).forEach((k) => { const c = CUT8[k], on = k === 'eye' && (st.cuts || []).includes(k); if (!on && !MK['cut-' + k]) return; marker('cut-' + k, c.ll, `<span class="u8-cut"><i></i><span data-he="${c.he}" data-en="${c.en}"></span></span>`, 'u8-cutmk'); showMk('cut-' + k, on); });
     // מעברי חצייה
     const cr = st.cross == null ? 0 : p(st.cross); setVis('u4-cross', cr > 0);
     if (cr > 0) { const q = reduced() ? 1 : cr; try { map.setPaintProperty('u4-cross', 'circle-opacity', q); map.setPaintProperty('u4-cross', 'circle-stroke-opacity', q); } catch (e) { } }
@@ -405,7 +468,8 @@
     const nm = st.names || []; showMk('n-port', nm.includes('port')); showMk('n-tower', nm.includes('tower'));
     ['f1', 'f2', 'f3', 'f4'].forEach((k) => showMk('foc-' + k, !!st.foci));
     const an = st.anchors || []; ANCH.forEach(([n]) => { showMk('anc-' + n, an.includes(n)); const m = MK['anc-' + n]; if (m) m.getElement().classList.toggle('hi', !!(st.hi && st.hi.includes(n))); });
-    apply9(st, p);
+    if (st.wq == null) wqShow(false);
+    apply9(st, p); apply10(st);
     document.body.classList.toggle('u4-quiet', !!st.quiet);
     if (ordTok !== S.token) { ordTok = S.token; keepTop(); }
   }
@@ -634,6 +698,148 @@
   function setExpIso(k) {
     expIso = AX.iso = k || null; axKick(); if (EXP) $$('.u4-exp-lg li', EXP).forEach((p) => p.classList.toggle('hi', p.dataset.k === expIso)); $$('[data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.exp === expIso)));
   }
+  const ORD10 = ['w10-ringp', 'w10-set', 'w10-garden', 'w10-covef', 'w10-grass', 'w10-brkc', 'w10-brk', 'w10-musc', 'w10-mus', 'w10-steps', 'w10-cove', 'w10-gang', 'w10-barge', 'w10-pool', 'w10-tank', 'w10-pipe', 'w10-box', 'w10-treat', 'w10-out', 'w10-cso', 'w10-samp', 'c10-case', 'c10-line', 'c10-onc', 'c10-on', 'c10-hit'];
+  const W10 = ORD10.filter((x) => x[0] === 'w');
+  function layers10() {
+    if (!X10) return; const w = (a, b) => ['interpolate', ['exponential', 2], ['zoom'], 14, a, 18, b];
+    gj('w10', X10.water); const off = { visibility: 'none' }, rnd = { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' };
+    const L = (id, ks, type, paint, layout) => { const tr = type === 'circle' ? { 'circle-opacity-transition': { duration: 0 } } : type === 'fill' ? { 'fill-opacity-transition': { duration: 0 } } : { 'line-opacity-transition': { duration: 0 } }; addLayer({ id: 'w10-' + id, type, source: 'w10', filter: ['==', ['get', 'k'], ks], layout: layout || (type === 'line' ? rnd : off), paint: Object.assign(paint, tr) }); };
+    L('set', 'set', 'fill', { 'fill-color': ['get', 'c'] }); L('garden', 'garden', 'fill', { 'fill-color': '#8FA869' }); L('covef', 'covef', 'fill', { 'fill-color': AEG });
+    addLayer({ id: 'w10-ringp', type: 'circle', source: 'w10', filter: ['==', ['get', 'k'], 'samp'], layout: off, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 16, 17, 60], 'circle-color': BUT, 'circle-stroke-color': NAVY, 'circle-stroke-width': 2, 'circle-opacity-transition': { duration: 0 } } });
+    L('grass', 'grass', 'circle', { 'circle-color': '#6F8B52', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 1.4, 18, 5] });
+    L('brkc', 'brk', 'line', { 'line-color': '#6B655A', 'line-width': w(3.6, 26) }); L('brk', 'brk', 'line', { 'line-color': '#C9C4B8', 'line-width': w(1.8, 19) });
+    L('musc', 'mus', 'line', { 'line-color': '#6E5A22', 'line-width': w(1.8, 9) }); L('mus', 'mus', 'line', { 'line-color': '#E3BE5A', 'line-width': w(1, 6) });
+    L('steps', 'steps', 'line', { 'line-color': '#B9A06A', 'line-width': w(3.4, 18) }); L('cove', 'cove', 'line', { 'line-color': '#F3E3A3', 'line-width': w(2.6, 17) });
+    L('gang', 'gang', 'fill', { 'fill-color': '#FFFFFF', 'fill-outline-color': CHA }); L('barge', 'barge', 'fill', { 'fill-color': BUT, 'fill-outline-color': CHA }); L('pool', 'pool', 'fill', { 'fill-color': AEG });
+    L('tank', 'tank', 'line', { 'line-color': NAVY, 'line-width': 2.2, 'line-dasharray': [2, 1.2] }, { visibility: 'none' }); L('pipe', 'pipe', 'line', { 'line-color': '#2F6296', 'line-width': 2.6, 'line-dasharray': [1.6, 1] }, { visibility: 'none' });
+    L('box', 'box', 'line', { 'line-color': NAVY, 'line-width': 2.4 }); L('treat', 'treat', 'fill', { 'fill-color': NAVY });
+    L('out', 'out', 'circle', { 'circle-color': '#2F6296', 'circle-radius': 5 }); L('cso', 'cso', 'circle', { 'circle-color': NAVY, 'circle-radius': 5.5, 'circle-stroke-color': PAP, 'circle-stroke-width': 1.5 }); L('samp', 'samp', 'circle', { 'circle-color': '#FFFFFF', 'circle-radius': 5, 'circle-stroke-color': AEG, 'circle-stroke-width': 3 });
+    gj('c10', { type: 'FeatureCollection', features: Object.entries(X10.cuts).map(([id, c]) => ({ type: 'Feature', properties: { id }, geometry: { type: 'LineString', coordinates: [c.a, c.b] } })) });
+    const lc = { visibility: 'none', 'line-cap': 'round' };
+    addLayer({ id: 'c10-case', type: 'line', source: 'c10', layout: lc, paint: { 'line-color': PAP, 'line-width': 8, 'line-opacity': 0 } });
+    addLayer({ id: 'c10-line', type: 'line', source: 'c10', layout: lc, paint: { 'line-color': NAVY, 'line-width': 4, 'line-opacity': 0 } });
+    addLayer({ id: 'c10-onc', type: 'line', source: 'c10', filter: ['==', ['get', 'id'], ''], layout: lc, paint: { 'line-color': NAVY, 'line-width': 13 } });
+    addLayer({ id: 'c10-on', type: 'line', source: 'c10', filter: ['==', ['get', 'id'], ''], layout: lc, paint: { 'line-color': BUT, 'line-width': 7.5 } });
+    if (!map.getLayer('c10-hit')) {
+      addLayer({ id: 'c10-hit', type: 'line', source: 'c10', layout: lc, paint: { 'line-color': '#000', 'line-width': 24, 'line-opacity': 0.001 } });
+      map.on('click', 'c10-hit', (e) => { const f = e.features && e.features[0]; if (f && S.mode === 'story') goCut(f.properties.id); });
+      map.on('mousemove', 'c10-hit', () => { map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', 'c10-hit', () => { map.getCanvas().style.cursor = ''; });
+    }
+  }
+  const nit = (b) => (b.ui === 'wq' ? 5 : b.c10 ? b.c10.length : 0);
+  const camB = (k, last) => { const b = STEPS[k].b; return b.cams ? Object.assign({}, b, { cam: b.cams[last ? b.cams.length - 1 : (IT10[k] || 0)] }) : b; };
+
+  // ---- מים
+  let wqOn = false, wqC = null, wqLast = '';
+  function wqShow(on) {
+    if (on === wqOn || !X10) return; wqOn = on; wqLast = ''; W10.forEach((id) => setVis(id, on));
+    if (map.getLayer('basemap-water')) { if (on) { wqC = wqC || map.getPaintProperty('basemap-water', 'fill-color'); sp('basemap-water', 'fill-color-transition', { duration: 0 }); } else if (wqC) sp('basemap-water', 'fill-color', wqC); }
+    if (!on) wqLab(0);
+  }
+  function wqLab(i) {
+    Object.entries(WLB).forEach(([s, a]) => a.forEach(([k, he, en, dx, dy]) => { const id = 'w10-' + k, on = +s === i; if (!on && !MK[id]) return; const m = marker(id, X10.lb[k], `<span class="u4-name w10" style="transform:translate(${dx}px,${dy}px)" data-he="${he}" data-en="${en}"></span>`, 'u4-namemk w10mk'); showMk(id, on); }));
+  }
+  // pos: 0 = היום · 1–4 השלבים · 5 = התוצאה. השלב החדש מודגש, הקודמים ברקע
+  function wqTo(i, q) {
+    if (!wqOn) return; q = reduced() ? 1 : q; const key = i + '|' + q.toFixed(2); if (key === wqLast) return; wqLast = key;
+    const dim = 0.42, op = ['case', ['>', ['get', 's'], i], 0, ['==', ['get', 's'], i], +q.toFixed(2), i === 1 ? 1 : +(1 - (1 - dim) * q).toFixed(2)];
+    W10.forEach((id) => {
+      const k = id.slice(4); let v = op;
+      if (/^(barge|pool|gang)$/.test(k)) v = i < 1 ? 0 : i === 1 ? +q.toFixed(2) : i < 5 ? 0.7 : +(0.7 * (1 - q)).toFixed(2);
+      if (k === 'ringp') { v = i === 1 ? +(0.75 * q).toFixed(2) : 0; }
+      if (k === 'cso') v = i === 4 ? 1 : 0.8;
+      if (k === 'covef') v = i === 5 ? +(0.35 * q).toFixed(2) : 0;
+      const ty = map.getLayer(id) && map.getLayer(id).type; sp(id, ty + '-opacity', v); if (ty === 'circle' && k !== 'grass') sp(id, 'circle-stroke-opacity', v);
+    });
+    const a = WQ[Math.max(0, i - 1)].sea; sp('basemap-water', 'fill-color', i ? mix9(a, WQ[i].sea, q) : WQ[0].sea);
+    wqLab(q > 0.45 ? i : 0);
+  }
+  const lg10 = (a, cl) => a.map(([ty, c, he, en]) => `<li${cl ? ` class="${cl}"` : ''}><i class="${ty}" style="--c:${c}"></i>${esc(t(he, en))}</li>`).join('');
+  const wqHtml = () => `<div class="w10-c"><div class="w10-tl" role="group" aria-label="${t('בחירת שלב', 'Choose a stage')}">${WQ.slice(1).map((s, i) => `<button type="button" data-wq="${i + 1}" aria-pressed="false" aria-label="${esc((s.out ? '' : t('שלב ', 'Stage ') + (i + 1) + ' · ') + t(s.he, s.en))}">${s.out ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q2.5-3 5 0t5 0 5 0 5 0M2 16q2.5-3 5 0t5 0 5 0 5 0"/></svg>' : i + 1}</button>`).join('')}</div><h3 aria-live="polite"></h3><button type="button" class="w10-im" aria-label="${t('הגדלה', 'Enlarge')}">${WQ.slice(1).map((s) => { const d = docById(s.doc); return d ? `<img alt="${esc(t(d.he, d.en))}" src="${d.thumb}" data-full="${d.id}">` : ''; }).join('')}</button><ol class="w10-u" aria-label="${t('מה אפשר לעשות במים', 'What the water allows')}">${USE10.map((u) => `<li>${esc(t(u[0], u[1]))}</li>`).join('')}</ol><dl></dl><p class="w10-nx"></p><ul class="u4-lg"></ul></div>`;
+  function wqCard(k, i) {
+    const box = $(`.u4-step[data-k="${k}"] .w10-c`); if (!box) return; const s = WQ[i];
+    $$('[data-wq]', box).forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.wq === i)); b.classList.toggle('dn', +b.dataset.wq < i); });
+    $('h3', box).innerHTML = `${s.out ? '' : `<b>${i}</b>`}${esc(t(s.he, s.en))}<small>${t('שנים', 'Years')} <bdi dir="ltr">${s.yr}</bdi>, ${t('הערכה', 'estimate')}</small>`;
+    $$('.w10-im img', box).forEach((im, j) => { im.classList.toggle('on', j === i - 1); if (Math.abs(j - i + 1) < 2) loadFull(im); });
+    $$('.w10-u li', box).forEach((l, j) => l.classList.toggle('on', j < s.use));
+    $('dl', box).innerHTML = [['מה עושים', 'Action'], ['למה', 'Purpose'], ['מה צפוי', 'Expected']].map((h, j) => `<div><dt>${esc(t(h[0], h[1]))}</dt><dd>${esc(t(s.r[j][0], s.r[j][1]))}</dd></div>`).join('');
+    const nx = $('.w10-nx', box); nx.hidden = !s.nx; nx.innerHTML = s.nx ? `<b>${t('ממשיכים הלאה כש:', 'Moving on when:')}</b> ${esc(t(s.nx[0], s.nx[1]))}` : '';
+    let old = [CSOLG]; for (let j = 1; j < i; j++) old = old.concat(i === 5 && j === 1 ? WQ[1].lg.slice(1) : WQ[j].lg);
+    $('.u4-lg', box).innerHTML = lg10(s.lg, 'new') + lg10(old, 'old');
+  }
+
+  // ---- חתכים
+  const AR10 = (id) => `<svg viewBox="0 0 24 60" aria-hidden="true"><path d="M12 48V20" stroke="${NAVY}" stroke-width="5"/><path d="M12 2l10 20H2z" fill="${NAVY}"/></svg>`;
+  let ctAct = null; const CMK = {};
+  function cutShow(set, act) {
+    if (!X10) return; const on = !!(set && set.length);
+    ['c10-case', 'c10-line', 'c10-hit'].forEach((x) => setVis(x, on)); ['c10-onc', 'c10-on'].forEach((x) => setVis(x, !!act));
+    if (on) { const f = ['in', ['get', 'id'], ['literal', set]]; ['c10-case', 'c10-line', 'c10-hit'].forEach((x) => { try { map.setFilter(x, f); } catch (e) { } }); sp('c10-line', 'line-opacity', act ? 0.35 : 1); sp('c10-case', 'line-opacity', act ? 0.3 : 1); }
+    if (act) ['c10-onc', 'c10-on'].forEach((x) => { try { map.setFilter(x, ['==', ['get', 'id'], act]); } catch (e) { } });
+    ALL10.forEach((id) => {
+      const vis = on && set.includes(id) && id !== act; if (!vis && !MK['c10-' + id]) return;
+      const c = X10.cuts[id], o = OFF10[id], T0 = CT[id];
+      const fresh = !MK['c10-' + id], m = marker('c10-' + id, c[o[0]], `<button type="button" class="c10-n" style="transform:translate(${o[1]}px,${o[2]}px)" data-cut="${id}"><span data-he="${T0.m}" data-en="${T0.me}"></span></button>`, 'c10-nmk');
+      const b = m.getElement().querySelector('button'); if (fresh) b.addEventListener('click', (e) => { e.stopPropagation(); goCut(id); });
+      b.setAttribute('aria-label', t('חתך ', 'Section ') + t(T0.m, T0.me) + ', ' + t(...STN[T0.n])); m.getElement().classList.toggle('dim', !!act); showMk('c10-' + id, vis);
+    });
+    if (act !== ctAct) {
+      Object.keys(CMK).forEach((k) => { CMK[k].remove(); delete CMK[k]; }); ctAct = act || null;
+      if (act) {
+        const c = X10.cuts[act], T0 = CT[act];
+        ['a', 'b'].forEach((e) => {
+          const r = document.createElement('div'); r.className = 'c10-ar'; r.innerHTML = AR10(act); CMK['r' + e] = new maplibregl.Marker({ element: r, anchor: 'bottom', rotationAlignment: 'map', pitchAlignment: 'map', rotation: 0 }).setLngLat(c[e]).addTo(map);
+          r.firstChild.style.transform = `rotate(${c.dir}deg)`;
+          const l = document.createElement('div'); l.className = 'c10-e'; l.innerHTML = `<span data-he="${T0.m}" data-en="${T0.me}"></span>`; mkText(l); CMK['l' + e] = new maplibregl.Marker({ element: l, anchor: 'center' }).setLngLat(c[e]).addTo(map);
+        });
+        c.st.forEach(([k, x, y], i) => { const l = document.createElement('div'); l.className = 'c10-s'; l.innerHTML = `<span data-he="${STN[k][0]}" data-en="${STN[k][1]}"></span>`; mkText(l); CMK['s' + i] = new maplibregl.Marker({ element: l, anchor: 'center' }).setLngLat([x, y]).addTo(map); });
+        if (c.wl) { const l = document.createElement('div'); l.className = 'c10-s w'; l.innerHTML = `<span data-he="קו המים" data-en="Waterline"></span>`; mkText(l); CMK.w = new maplibregl.Marker({ element: l, anchor: 'top', offset: [0, 8] }).setLngLat(c.wl).addTo(map); }
+      }
+    }
+    cutHud(act);
+  }
+  function cutHud(act) {
+    let h = $('#c10-hud'); if (!act) { if (h) h.hidden = true; return; }
+    if (!h) { h = document.createElement('div'); h.id = 'c10-hud'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); map.on('rotate', () => { const s = $('#c10-hud svg'); if (s && ctAct) s.style.transform = `rotate(${X10.cuts[ctAct].dir - map.getBearing()}deg)`; }); }
+    const T0 = CT[act], m = t(T0.m, T0.me); h.hidden = false;
+    h.innerHTML = `<i><svg viewBox="0 0 24 24"><path d="M12 2l7 17-7-4-7 4z" fill="${NAVY}"/></svg></i><p><b>${t('חתך', 'Section')} <bdi>${esc(m)}–${esc(m)}</bdi> · ${esc(t(...STN[T0.n]))}</b><span>${t('מבט: ', 'Looking ')}${esc(t(...T0.l))}</span></p>`;
+    $('svg', h).style.transform = `rotate(${X10.cuts[act].dir - map.getBearing()}deg)`;
+  }
+  const cutKey = (id) => { for (let k = 0; k < STEPS.length; k++) { const a = STEPS[k].b.c10; if (a && a.includes(id)) return [k, a.indexOf(id), a.length]; } return null; };
+  function goCut(id) { const r = cutKey(id); if (!r) return; if (r[2] > 1) goFrac(r[0], (r[1] + 0.5) / r[2], true); else goStep(r[0], true); }
+  const cutInfo = (id) => { const c = CT[id]; return `<dl class="c10-i" data-ci="${id}">${[['איפה', 'Where', c.w], ['מבט', 'Looking', c.l], ['רואים', 'You see', c.s], ['בדרך לים', 'On the way', c.y]].map((x) => `<div><dt>${esc(t(x[0], x[1]))}</dt><dd>${esc(t(...x[2]))}</dd></div>`).join('')}</dl><p class="u4-src">${t('סימון במפה: חתך ', 'Mark on the map: section ')}<bdi>${esc(t(c.m, c.me))}–${esc(t(c.m, c.me))}</bdi>. ${t('קנה מידה במקור: ', 'Scale of the original: ')}<bdi dir="ltr">${c.sc}</bdi></p>`; };
+  const cutsHtml = () => `<div class="c10-ls">${[['שישה טיפוסי רחוב, קיים', 'Six street types, existing', T10], ['צימיסקי, היום ובהצעה', 'Tsimiski, today and proposed', ['ts']], ['אגיה סופיה, מוצע', 'Agia Sofia, proposed', G10]].map((g) => `<p>${esc(t(g[0], g[1]))}</p><div>${g[2].map((id) => `<button type="button" data-cut="${id}"><b>${esc(t(CT[id].m, CT[id].me))}</b><span>${esc(t(...STN[CT[id].n]))}</span></button>`).join('')}</div>`).join('')}</div><ul class="u4-lg"><li><i class="solid" style="--c:${NAVY}"></i>${t('קו חתך', 'Section line')}</li><li><i class="solid" style="--c:${BUT}"></i>${t('החתך שמוצג עכשיו', 'The section now shown')}</li><li><i class="arr"></i>${t('לאן מסתכלים', 'Direction of view')}</li></ul>`;
+
+  // הגלילה בתוך הצעד בוחרת פריט, המפה מתקרבת אליו, והחתך נחשף יחד איתה
+  function item10(k, q, changed) {
+    const b = STEPS[k].b, n = nit(b), p = clamp(q, 0, 0.9999) * n, i = Math.floor(p), nw = IT10[k] !== i || changed; IT10[k] = i;
+    if (b.ui === 'wq') { wqTo(i + 1, EASE(clamp((p - i) / 0.4, 0, 1))); if (nw) wqCard(k, i + 1); }
+    else if (nw) {
+      cutShow(ALL10, b.c10[i]); const box = $(`.u4-step[data-k="${k}"] .u8-gal`);
+      if (box) { galSet(box, i); const d = docById($$('img', box)[i].dataset.full); $('.u8-gal-b', box).style.aspectRatio = b.gal.typ ? '' + $('.u8-gal-b', box).dataset.ar : Math.max(1, d.w / d.h).toFixed(3); $('.c10-w', box.parentNode).innerHTML = cutInfo(b.c10[i]); const h = $(`[data-gali="${i}"]`, box), pr = h && h.parentNode; if (pr && pr.scrollWidth > pr.clientWidth) { const x = h.getBoundingClientRect(), y = pr.getBoundingClientRect(); pr.scrollLeft += (x.left + x.right - y.left - y.right) / 2; } }
+      if (b.st.skTyp) try { map.setFilter('u8-axt', ['==', ['get', 't'], i + 1]); } catch (e) { }
+    }
+    if (nw && !changed && b.cams && (S.fp == null || S.fp >= 1 || reduced())) { const c = camFor(camB(k)); map.stop(); reduced() ? map.jumpTo(c) : map.easeTo(Object.assign(c, { duration: 900, essential: true })); }
+  }
+  function apply10(st) {
+    if (!X10) return; const wq = st.wq != null; wqShow(wq); if (st.wq === 0) wqTo(0, 1);
+    const k = curStep(), b = STEPS[k] && STEPS[k].b;
+    const cs = (st.cuts || []).filter((x) => x !== 'eye');
+    if (st.cutAll) cutShow(ALL10, null); else if (b && b.c10 && b.st.c10) cutShow(ALL10, b.c10[IT10[k] || 0]); else cutShow(cs.length ? [cs[0]] : null, cs[0] || null);
+  }
+  function ui10(b, k) {
+    let h = ''; if (b.ui === 'wq') h += wqHtml(); if (b.ui === 'cuts') h += cutsHtml();
+    if (b.wq0) h += `<ul class="u4-lg">${lg10([CSOLG])}</ul>`; return h;
+  }
+  function wire10(col) {
+    $$('[data-cut]', col).forEach((x) => x.addEventListener('click', () => goCut(x.dataset.cut)));
+    $$('[data-wq]', col).forEach((x) => x.addEventListener('click', () => goFrac(+x.closest('.u4-step').dataset.k, (+x.dataset.wq - 0.4) / 5, true)));
+    $$('.w10-im', col).forEach((x) => x.addEventListener('click', () => { const im = $('img.on', x); im && openDoc(im.dataset.full, x); }));
+    STEPS.forEach((s, k) => { if (s.b.ui === 'wq') wqCard(k, (IT10[k] || 0) + 1); });
+    // בשינוי שפה: הסימנים נבנים מחדש
+    const a = ctAct; if (a) { ctAct = '-'; cutShow(ALL10.includes(a) ? ALL10 : [a], a); }
+  }
+
   function clearStory() { apply({}, false, 1); Object.keys(MK).forEach((k) => showMk(k, false)); document.body.classList.remove('u4-quiet'); }
 
   // ---------------------------------------------------------------- מצלמה
@@ -683,7 +889,7 @@
     if (changed) { S.camOver = false; enter('scroll'); }
     else if (!S.over && S.fp !== S.fpL) apply(loc.b.st, true, reduced() ? 1 : S.fp);
     S.fpL = S.fp;
-    if (st.b.tall) { const q = tallQ(k, line - r.top); if (st.b.ui === 'grow') growTo(q * GRW.length); else if (st.b.ui === 'exp') axTo(exV(q)); else if (st.b.ui === 'six') { const box = $(`.u4-step[data-k="${k}"] .u5-six`); if (box) sixSet(box, Math.floor(clamp(q, 0, 0.999) * 6)); } }
+    if (st.b.tall) { const q = tallQ(k, line - r.top); if (st.b.ui === 'grow') growTo(q * GRW.length); else if (st.b.ui === 'exp') axTo(exV(q)); else if (st.b.ui === 'six') { const box = $(`.u4-step[data-k="${k}"] .u5-six`); if (box) sixSet(box, Math.floor(clamp(q, 0, 0.999) * 6)); } else if (nit(st.b)) item10(k, q, changed); }
     scrollCam(k, changed);
 
     const bk = $('#u5-back'); if (bk && !bk.hidden && k !== PRINC_K) bk.hidden = true;
@@ -716,8 +922,8 @@
     const fp = reduced() ? 1 : clamp(S.fp == null ? 1 : S.fp, 0, 1);
     if (!changed && fp >= 1 && camLast >= 1) return;   // הצעד במקומו: לא מפריעים לגרירה של המשתמש
     camLast = fp;
-    const cur = camFor(STEPS[k].b); if (!cur) return;
-    const prev = k > 0 ? camFor(STEPS[k - 1].b) : null;
+    const cur = camFor(camB(k)); if (!cur) return;
+    const prev = k > 0 ? camFor(camB(k - 1, true)) : null;
     try { map.stop(); map.jumpTo(prev && fp < 1 ? lerpCam(prev, cur, EIO(fp)) : cur); } catch (e) { }
   }
   function goStep(k, smooth) {
@@ -772,7 +978,7 @@
   function galHtml(g, k) {
     const it = g.items.filter((x) => docById(x[0])); if (!it.length) return ''; const d0 = docById(it[0][0]);
     const pick = g.range ? `<div class="u8-yrs"><input type="range" min="0" max="${it.length - 1}" step="1" value="0" data-galr aria-label="${t('שנים', 'Years')}"><p class="u8-yr">${esc(t(it[0][1], it[0][2]))}</p></div>` : `<div class="u4-chips" role="group" aria-label="${t('בחירת מסמך', 'Choose a document')}">${it.map((x, i) => `<button type="button" class="u4-chip" data-gali="${i}" aria-pressed="${i === 0}">${esc(t(x[1], x[2]))}</button>`).join('')}</div>`;
-    return `<div class="u8-gal" data-typ="${g.typ ? 1 : ''}" data-pool="${g.pool ? 1 : ''}">${pick}<button type="button" class="u8-gal-b" style="aspect-ratio:${Math.max(1, d0.w / d0.h).toFixed(3)}" aria-label="${t('הגדלה', 'Enlarge')}">${it.map((x, i) => { const d = docById(x[0]); return `<img alt="${esc(t(d.he, d.en))}" src="${d.thumb}" data-full="${d.id}" data-lab="${esc(t(x[1], x[2]))}"${i ? '' : ' class="on"'}>`; }).join('')}</button><p class="u8-gal-c">${g.range ? '' : esc(t(d0.he, d0.en))}</p></div>`;
+    return `<div class="u8-gal" data-typ="${g.typ ? 1 : ''}" data-pool="${g.pool ? 1 : ''}">${pick}<button type="button" class="u8-gal-b" data-ar="${Math.max(1, d0.w / d0.h).toFixed(3)}" style="aspect-ratio:${Math.max(1, d0.w / d0.h).toFixed(3)}" aria-label="${t('הגדלה', 'Enlarge')}">${it.map((x, i) => { const d = docById(x[0]); return `<img alt="${esc(t(d.he, d.en))}" src="${d.thumb}" data-full="${d.id}" data-lab="${esc(t(x[1], x[2]))}"${i ? '' : ' class="on"'}>`; }).join('')}</button><p class="u8-gal-c">${g.range ? '' : esc(t(d0.he, d0.en))}</p></div>`;
   }
   function walkHtml(w, s, k) {
     const after = !!s.end; const tw = STEPS.findIndex((x) => x.b.walk === w && x.s !== s);
@@ -784,7 +990,7 @@
     $$('[data-gali]', box).forEach((y) => y.setAttribute('aria-pressed', String(+y.dataset.gali === i)));
     const d = docById(ims[i].dataset.full); $('.u8-gal-c', box).textContent = d ? t(d.he, d.en) : ''; const y = $('.u8-yr', box); if (y) { y.textContent = ims[i].dataset.lab; $('.u8-gal-c', box).textContent = ''; }
     const st = STEPS[+box.closest('.u4-step').dataset.k].b.st, live = +box.closest('.u4-step').dataset.k === curStep();
-    if (live && box.dataset.typ) { S.over = 'gal'; apply(Object.assign({}, st, { skTyp: i + 1 }), true, 1); }
+    if (live && box.dataset.typ && !STEPS[+box.closest('.u4-step').dataset.k].b.c10) { S.over = 'gal'; apply(Object.assign({}, st, { skTyp: i + 1 }), true, 1); }
     if (live && box.dataset.pool) { S.over = 'gal'; apply(Object.assign({}, st, { pools: i + 1 }), true, 1); }
   }
   // הסרטון "סלוניקי מן הים": נטען רק בלחיצה, מהכתובת הקיימת של דף הסרטון
@@ -807,7 +1013,7 @@
     $$('[data-film]', col).forEach((x) => x.addEventListener('click', () => openFilm(x)));
     $$('.u8-cmp', col).forEach((f) => { const r = $('input', f); const set = () => f.style.setProperty('--v', r.value + '%'); r.addEventListener('input', set); set(); });
     $$('.u8-gal', col).forEach((g) => {
-      $$('[data-gali]', g).forEach((y) => y.addEventListener('click', () => galSet(g, +y.dataset.gali)));
+      $$('[data-gali]', g).forEach((y) => y.addEventListener('click', () => { const k = +g.closest('.u4-step').dataset.k, b = STEPS[k].b; if (b.tall && b.c10) goFrac(k, (+y.dataset.gali + 0.5) / b.c10.length, true); else galSet(g, +y.dataset.gali); }));
       const r = $('[data-galr]', g); if (r) r.addEventListener('input', () => galSet(g, +r.value));
       $('.u8-gal-b', g).addEventListener('click', (e) => { const im = $('img.on', g); im && openDoc(im.dataset.full, e.currentTarget); });
     });
@@ -828,7 +1034,7 @@
     if (b.ui === 'exp' && U9) ui += `<div class="u4-chips col" role="group" aria-label="${t('ארבע הרשתות', 'The four networks')}">${U9.axo.planes.slice(1).reverse().map((p) => `<button type="button" class="u4-chip pr" data-exp="${p.k}" aria-pressed="false"><i style="background:${p.c}"></i>${esc(t(p.he, p.en))}</button>`).join('')}</div>`;
     if (b.st.lg) { const LG = { wall: ['#A7452F', 'solid', 'חומת הים (משוחזרת, ±15–25 מ׳)', 'Sea wall (reconstructed, ±15–25 m)'], ghost: ['#A7452F', 'dash', 'קו החומה שנהרסה', 'Line of the demolished wall'], quay: ['#263F59', 'solid', 'הרציף של 1882 (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay (georeferenced map, ±30–55 m)'], quayM: ['#D8C8AD', 'solid', 'הרציף של 1882, מודל (ממפה מעוגנת, ±30–55 מ׳)', 'The 1882 quay, modelled (georeferenced map, ±30–55 m)'], fire: ['#C0582F', 'solid', 'אזור השריפה הגדולה, 18–19.8.1917 (ממפה מעוגנת)', 'Area of the Great Fire, 18–19.8.1917 (georeferenced map)'], quayOld: ['#34383C', 'dash', 'הרציף של 1882', 'The 1882 quay'], now: ['#263F59', 'solid', 'קו החוף היום (OSM)', 'Shoreline today (OSM)'] };
       ui += `<ul class="u4-lg">${b.st.lg.map((k) => { const [c, ty, he, en] = LG[k]; return `<li><i class="${ty}" style="--c:${c}"></i>${esc(t(he, en))}</li>`; }).join('')}</ul>`; }
-    ui += ui9(b);
+    ui += ui9(b); ui += ui10(b, k);
     if (b.film) ui += `<button type="button" class="u8-film" data-film><img alt="" src="${D.film[t('he', 'en')]}"><i aria-hidden="true"></i><span><b>${t('צפייה בסרטון', 'Watch the film')}</b> · ${t('100 שניות, ללא קול', '100 seconds, no sound')}</span></button>`;
     if (b.lg8) ui += lg8Html(b.lg8);
     if (b.ui === 'concl') ui += conclHtml();
@@ -836,6 +1042,7 @@
     if (b.ui === 'mcmp') ui += mcmpHtml();
     if (b.cmp) ui += cmpHtml(b.cmp, k);
     if (b.gal) ui += galHtml(b.gal, k);
+    if (b.c10) ui += `<div class="c10-w">${cutInfo(b.c10[IT10[k] || 0])}</div>`;
     if (b.walk != null) ui = walkHtml(b.walk, s, k) + ui;
     if (b.note) ui += `<p class="u4-src">${esc(t(b.note[0], b.note[1]))}</p>`;
     if (b.princ || b.ui === 'princ') ui += `<div class="u4-chips col" role="group" aria-label="${t('חמשת העקרונות', 'The five principles')}">${PR.map(([n, key, he, en, c]) => `<button type="button" class="u4-chip pr" ${b.ui === 'princ' ? `data-p="${key}" aria-pressed="false"` : 'disabled'}><i style="background:${c}"></i><b>${n}</b> ${esc(t(he, en))}</button>`).join('')}</div>`;
@@ -846,13 +1053,10 @@
       ui += `<div class="u5-six" role="group" aria-label="${t('שישה מיפויים', 'Six mappings')}"><button type="button" class="u5-six-l" data-sixdoc aria-label="${t('הגדלת המיפוי', 'Enlarge the mapping')}">${SIX.map((d, i) => `<img alt="" src="${d.thumb}" data-full="${d.id}" data-six="${i}"${i ? '' : ' class="on"'}>`).join('')}</button><div class="u5-six-r"><p class="u5-six-n"><b>1 / ${SIX.length}</b><span></span></p><div class="u5-six-d">${SIX.map((d, i) => `<button type="button" data-sixi="${i}" aria-pressed="${i === 0}" aria-label="${esc(t(d.he, d.en))}"></button>`).join('')}</div><p class="u5-six-h">${t('הגלילה מחליפה מיפוי', 'Scrolling changes the mapping')}</p></div></div>`; }
     if (b.ui === 'ax5' && D.u5 && D.u5.ax5) ui += `<ol class="u5-ax5l">${D.u5.ax5.features.map((f) => `<li><b>${f.properties.n}</b>${esc(t(f.properties.he, f.properties.en))}<span>${f.properties.len} ${t('מ׳', 'm')}</span></li>`).join('')}</ol>`;
     if (b.ui === 'where') ui += `<p class="u5-where-q">${t('איפה זה בתכנית? בחרו עיקרון', 'Where is it in the plan? Choose a principle')}</p><div class="u4-chips col" role="group" aria-label="${t('איפה זה בתכנית?', 'Where is it in the plan?')}">${PR.map(([n, key, he, en, c]) => `<button type="button" class="u4-chip pr" data-where="${key}"><i style="background:${c}"></i><b>${n}</b> ${esc(t(he, en))}<span class="u5-go" aria-hidden="true">${t('בתוכנית', 'In the plan')} ‹</span></button>`).join('')}</div>`;
-    if (b.ui === 'ph') { const PH = [['1', 'פותחים', 'Open', '2027–2030'], ['2', 'נכנסים', 'Enter', '2030–2035'], ['3', 'מחברים', 'Connect', '2035–2042'], ['4', 'שוהים', 'Stay', '2042–2050']];
-      ui += `<div class="u4-chips u5-phc" role="group" aria-label="${t('ארבעה שלבים', 'Four stages')}">${PH.map(([n, he, en, y], i) => `<button type="button" class="u4-chip" data-ph="${i}" aria-pressed="${i === 0}"><b>${n}</b> ${esc(t(he, en))} <small>${y}</small></button>`).join('')}</div><button type="button" class="u5-ph" data-doc="N-PH" aria-label="${t('פתיחת ציר הזמן המלא', 'Open the full timeline')}" style="--x:100%;--y:17%"></button><p class="u4-src">${t('חיתוך מתוך הלוח "ציר זמן · ארבעה שלבים". הצעת הסטודיו, לא מצב מאושר.', 'Crop from the sheet "Timeline · four stages". Studio proposal, not an approved state.')}</p>`; }
-    if (b.ui === 'agia') ui += `<div class="u4-chips" role="group">${['N-AS-PL', 'N-AS-AX', 'N-AS-A', 'N-AS-B', 'N-AS-C'].map((id) => { const d = docById(id); return d ? `<button type="button" class="u4-chip" data-doc="${id}">${esc((id === 'N-AS-PL' ? t('תוכנית', 'Plan') : id === 'N-AS-AX' ? t('אקסונומטריה', 'Axonometric') : t(d.he, d.en).split('·')[0].trim()))}</button>` : ''; }).join('')}</div>`;
     if (b.ui === 'end') ui += `<div class="u4-ab" role="group" aria-label="${t('היום מול ההצעה', 'Today vs proposal')}"><button type="button" data-cmp="ref" aria-pressed="false">${t('היום', 'Today')}</button><button type="button" data-cmp="prop" aria-pressed="true">${t('בהצעה', 'Proposal')}</button></div>
       <div class="u4-endacts"><button type="button" class="u4-btn pri" data-act="explore">${t('לשכבות המידע', 'To the data layers')}</button><button type="button" class="u4-btn" data-act="idx">${t('אינדקס הפרויקט', 'Project index')}</button><button type="button" class="u4-btn" data-act="top">${t('מההתחלה', 'From the start')}</button><button type="button" class="u4-btn" data-act="entry">${t('לדף הכניסה', 'To the entry page')}</button></div>`;
     const hint = b.hint ? `<p class="u4-hint" aria-hidden="true"><span>${t('גללו כדי להתקדם', 'Scroll to continue')}</span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>` : '';
-    return `<section class="u4-step${bi === 0 ? ' first' : ''}${s.end ? ' last' : ''}${b.tall ? ' tall' : ''}"${b.tall ? ` style="--tall:${b.tall}"` : ''} data-k="${k}" aria-label="${esc(s.n + ' · ' + t(s.he, s.en))}"><div class="u4-stepc">${head}${kdHtml(b.kd)}${yr}<p class="u4-line${b.q ? ' u8-q' : ''}">${b.q ? `<small>${t('שאלת המחקר', 'The research question')}</small>` : ''}${esc(t(b.he, b.en)).split('|').join('</p><p class="u4-line">')}</p>${ref}${ver}${ui}${figHtml(b.doc && docById(b.doc), k)}${moreHtml(b.more)}${hint}</div></section>`;
+    return `<section class="u4-step${bi === 0 ? ' first' : ''}${s.end ? ' last' : ''}${b.tall ? ' tall' : ''}${b.wq0 ? ' wq0' : ''}"${b.tall ? ` style="--tall:${b.tall}"` : ''} data-k="${k}" aria-label="${esc(s.n + ' · ' + t(s.he, s.en))}"><div class="u4-stepc">${head}${kdHtml(b.kd)}${yr}<p class="u4-line${b.q ? ' u8-q' : ''}">${b.q ? `<small>${t('שאלת המחקר', 'The research question')}</small>` : ''}${esc(t(b.he, b.en)).split('|').join('</p><p class="u4-line">')}</p>${ref}${ver}${ui}${figHtml(b.doc && docById(b.doc), k)}${moreHtml(b.more)}${hint}</div></section>`;
   }
   function renderSteps() {
     const col = $('#u4-col'); const keep = col.scrollTop;
@@ -863,7 +1067,7 @@
   function wireSteps(col) {
     $$('[data-doc]', col).forEach((x) => x.addEventListener('click', () => openDoc(x.dataset.doc, x)));
     $$('[data-exp]', col).forEach((x) => x.addEventListener('click', () => setExpIso(expIso === x.dataset.exp ? null : x.dataset.exp)));
-    wire8(col); wire9(col);
+    wire8(col); wire9(col); wire10(col);
     $$('[data-go]', col).forEach((x) => x.addEventListener('click', () => goStep(+x.dataset.go, true)));
     $$('[data-p]', col).forEach((x) => x.addEventListener('click', () => {
       const on = x.getAttribute('aria-pressed') !== 'true';
@@ -887,7 +1091,6 @@
     });
     $$('.u5-six', col).forEach((box) => { $$('[data-sixi]', box).forEach((y) => y.addEventListener('click', () => goFrac(+box.closest('.u4-step').dataset.k, (+y.dataset.sixi + 0.5) / 6, true))); $('[data-sixdoc]', box).addEventListener('click', (e) => { const im = $('img.on', box); im && openDoc(im.dataset.full, e.currentTarget); }); box._i = -1; sixSet(box, 0); });
     $$('[data-where]', col).forEach((x) => x.addEventListener('click', () => whereGo(x.dataset.where, x)));
-    $$('.u5-phc', col).forEach((g) => { const box = g.parentNode; $$('[data-ph]', g).forEach((y) => y.addEventListener('click', () => { const i = +y.dataset.ph; $$('[data-ph]', g).forEach((z) => z.setAttribute('aria-pressed', String(z === y))); const ph = $('.u5-ph', box); ph.style.setProperty('--x', i % 2 ? '0%' : '100%'); ph.style.setProperty('--y', i < 2 ? '17%' : '87%'); })); const ph = $('.u5-ph', box); const d = docById('N-PH'); if (d && ph) { ph.style.backgroundImage = `url("${d.thumb}")`; docURL(d).then((u) => { ph.style.backgroundImage = `url("${u}")`; }).catch(() => { }); } });
     $$('[data-cmp]', col).forEach((x) => x.addEventListener('click', () => {
       const box = x.closest('.u4-stepc'); $$('[data-cmp]', box).forEach((y) => y.setAttribute('aria-pressed', String(y === x)));
       S.over = x.dataset.cmp; apply(x.dataset.cmp === 'ref' ? { shore: 1, rt: 'venizelou', rtEnd: 'vis' } : { shore: 1, rt: 'venizelou', rtEnd: 'cont', plan: ['full'] }, true, 1);
@@ -1536,7 +1739,7 @@
     if (mSc) { const i = SC.findIndex((s) => s.id === mSc[1]); S.mode = 'entry'; setMode('story'); goChapter(i >= 0 ? i : 0, false); return; }
     S.mode = 'none'; showEntry();
   }
-  window.U4 = { goFrac, ax: AX, showEntry, story: () => setMode('story'), enterExplore: () => setMode('explore'), goStep, goChapter, next: () => goStep(curStep() + 1, true), previous: () => goStep(curStep() - 1, true), state: () => ({ mode: S.mode, step: curStep(), steps: STEPS.length, scene: SC[S.si] && SC[S.si].id, beat: S.bi, over: S.over }), SC, STEPS, openDoc, openIndex, destroy: () => { clearStory(); hideUI3Layers(false); ['u4-col', 'u4-xbar', 'u4-chap', 'u4-topbox', 'u4-entry'].forEach((id) => { const x = document.getElementById(id); if (x) x.remove(); }); document.body.classList.remove('u4-story', 'u4-explore', 'u4-entry'); } };
+  window.U4 = { goFrac, goCut, ax: AX, showEntry, story: () => setMode('story'), enterExplore: () => setMode('explore'), goStep, goChapter, next: () => goStep(curStep() + 1, true), previous: () => goStep(curStep() - 1, true), state: () => ({ mode: S.mode, step: curStep(), steps: STEPS.length, scene: SC[S.si] && SC[S.si].id, beat: S.bi, over: S.over }), SC, STEPS, openDoc, openIndex, destroy: () => { clearStory(); hideUI3Layers(false); ['u4-col', 'u4-xbar', 'u4-chap', 'u4-topbox', 'u4-entry'].forEach((id) => { const x = document.getElementById(id); if (x) x.remove(); }); document.body.classList.remove('u4-story', 'u4-explore', 'u4-entry'); } };
   const wait = setInterval(() => {
     if (window.U3 && window.thessalonikiMap && document.body.classList.contains('u3-ready')) { clearInterval(wait); try { init(); } catch (e) { console.error('U4 init', e); document.body.classList.remove('u4-story', 'u4-entry'); document.body.classList.add('u4-explore', 'u4-ready'); } }
   }, 120);

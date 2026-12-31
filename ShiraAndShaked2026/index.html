@@ -10889,6 +10889,61 @@ i.d2{background:#263F59}i.d1{background:linear-gradient(90deg,#263F59 50%,#F7F5F
 body.u9-grow #u9-hud{background:rgba(247,245,240,.9);padding:8px 14px 10px;border-radius:6px}
 html[dir=ltr] .u9-mt .h small{white-space:normal;line-height:1.1;font-size:11px}
 @media (max-width:760px){.u9-brkmk .u9-brk span{display:none}body.u9-grow #u9-hud{inset-inline-end:auto;inset-inline-start:10px;padding:5px 9px 6px;text-align:start}#u4-exp .u4-exp-hint{white-space:nowrap;font-size:11.5px;bottom:6px}}
+/* ---- סבב 31.12 ב׳: שלבי המים ואיתור החתכים ---- */
+.w10-tl{display:flex;position:relative;margin:2px 0 6px}
+.w10-tl::before{content:"";position:absolute;inset-inline:10%;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(270deg,#BFC7B2,#BECBC2,#C2D1D8,#C3D8E9,#4D80B4)}
+html[dir=ltr] .w10-tl::before{background:linear-gradient(90deg,#BFC7B2,#BECBC2,#C2D1D8,#C3D8E9,#4D80B4)}
+.w10-tl button{all:unset;flex:1;height:48px;cursor:pointer;display:grid;place-items:center;position:relative;font:700 16px/34px Heebo,sans-serif;color:#263F59;isolation:isolate}
+.w10-tl button::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:34px;height:34px;margin:-17px;box-sizing:border-box;border-radius:50%;border:2px solid #263F59;background:#F7F5F0}
+.w10-tl button.dn::before{background:#D5E0EA}.w10-tl button[aria-pressed=true]{color:#F7F5F0}.w10-tl button[aria-pressed=true]::before{background:#263F59;box-shadow:0 0 0 4px #E8D99A}
+.w10-tl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.w10-tl button:focus-visible{outline:2px solid #4D80B4}
+.w10-c h3{margin:0 0 6px;font-size:20px;line-height:1.25;color:#263F59;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w10-c h3>b{color:#4D80B4}.w10-c h3 small{font-size:13px;font-weight:400;color:#55595C;margin-inline-start:auto}
+.w10-im{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;position:relative;width:100%;aspect-ratio:2.857;border:1px solid var(--line);overflow:hidden;background:#fff}
+.w10-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.w10-im img.on{opacity:1}.w10-im:focus-visible{outline:2px solid #263F59}
+.w10-u{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:7px 0 8px;padding:0}
+.w10-u li{border-top:5px solid #DAD9D4;padding-top:3px;font-size:12px;line-height:1.2;color:#6E7174;transition:border-color .4s}.w10-u li.on{border-color:#4D80B4;color:#263F59;font-weight:700}
+.w10-c dl,.c10-i{margin:0;display:grid;gap:5px}
+.w10-c dl div,.c10-i div{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:14.5px;line-height:1.38}
+.w10-c dt,.c10-i dt{font-weight:700;color:#4D80B4;filter:brightness(.8)}.w10-c dd,.c10-i dd{margin:0;color:#34383C}
+.w10-nx{margin:7px 0 0;background:#F1E9CB;padding:4px 9px;font-size:13.5px;line-height:1.35;color:#263F59}
+.w10-c .u4-lg{grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px}.w10-c .u4-lg .new{font-weight:700;color:#263F59}.w10-c .u4-lg .old{opacity:.62}
+.u4-lg i.box{border:2.5px solid var(--c);width:14px;height:14px;box-sizing:border-box;margin-inline:6px}
+.u4-lg i.arr{border:0;height:18px;background:#263F59;width:14px;margin-inline:6px;clip-path:polygon(50% 0,100% 45%,64% 45%,64% 100%,36% 100%,36% 45%,0 45%)}
+.w10mk{pointer-events:none}.u4-name.w10{display:block;font-size:14px;background:rgba(247,245,240,.92);padding:2px 8px;text-shadow:none;border-inline-start:4px solid #E8D99A}
+.c10-n{all:unset;cursor:pointer;display:grid;place-items:center;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#263F59;color:#F7F5F0;font:700 13.5px/1 Heebo,sans-serif;border:2px solid #F7F5F0;box-shadow:0 1px 5px rgba(38,63,89,.35)}
+.c10-n:hover,.c10-n:focus-visible{background:#E8D99A;color:#263F59;border-color:#263F59}.c10-nmk{z-index:3}.u4-mk.c10-nmk.dim.on{opacity:.45!important}.u4-mk.c10-nmk.dim.on:hover{opacity:1!important}
+.c10-e{width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#E8D99A;border:3px solid #263F59;color:#263F59;font:700 15px/24px Heebo,sans-serif;text-align:center;pointer-events:none;z-index:6}
+.c10-ar{width:24px;height:0;pointer-events:none;z-index:5}.c10-ar svg{position:absolute;left:0;top:-60px;width:24px;height:60px;transform-origin:50% 100%}
+.c10-s{pointer-events:none;z-index:4;white-space:nowrap;font:700 14px/1.3 Heebo,sans-serif;color:#34383C;background:rgba(247,245,240,.9);padding:1px 7px;border-radius:3px}.c10-s.w{color:#2F6296;font-size:13px}
+#c10-hud{position:fixed;z-index:6;top:calc(var(--top) + 18px);inset-inline-end:22px;display:flex;align-items:center;gap:11px;background:rgba(247,245,240,.95);padding:8px 14px;border-radius:6px;pointer-events:none;font-family:Heebo,sans-serif;color:#263F59}
+#c10-hud[hidden]{display:none}body:not(.u4-story) #c10-hud{display:none}
+#c10-hud i{width:38px;height:38px;border-radius:50%;background:#E8D99A;display:grid;place-items:center;flex:none}#c10-hud svg{width:24px;height:24px}
+#c10-hud p{margin:0;display:grid}#c10-hud b{font-size:17px;line-height:1.3}#c10-hud span{font-size:14px;line-height:1.35;color:#34383C}
+.c10-ls p{margin:8px 0 5px;font-weight:700;font-size:14px;color:#263F59}.c10-ls div{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.c10-ls button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px;color:#34383C;border-top:1px solid #D8C8AD}.c10-ls button:hover{background:#F1E9CB}.c10-ls button:focus-visible{outline:2px solid #263F59}
+.c10-ls b{flex:none;width:28px;height:28px;border-radius:50%;background:#263F59;color:#F7F5F0;font-size:12.5px;display:grid;place-items:center}
+.c10-w{margin-top:8px}.c10-i{border-top:3px solid #E8D99A;padding-top:7px}.c10-w .u4-src{margin:6px 0 0}
+@keyframes c10in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.u4-step.tall .u8-gal-b{transition:aspect-ratio .4s}.u4-step.tall .u8-gal-b img.on{animation:c10in .8s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:760px){
+  .w10-tl button{height:44px}.w10-c h3{font-size:16.5px;margin-bottom:3px}.w10-c h3 small{font-size:12px}.w10-im{aspect-ratio:auto;height:84px}.w10-u{margin:5px 0}.w10-u li{font-size:10.5px;border-top-width:4px}
+  .w10-c dl div,.c10-i div{font-size:13.5px;grid-template-columns:52px 1fr;line-height:1.32}.w10-c dl,.c10-i{gap:3px}.w10-nx{font-size:12.5px}.w10-c .u4-lg{font-size:11.5px;margin-top:6px}
+  #c10-hud{top:calc(var(--top) + 8px);inset-inline:10px auto;padding:5px 10px;gap:8px}#c10-hud i{width:28px;height:28px}#c10-hud svg{width:18px;height:18px}#c10-hud b{font-size:14px}#c10-hud span{font-size:12.5px}
+  .u4-name.w10{font-size:12px;padding:1px 6px}.c10-s{font-size:12px;padding:0 5px}.c10-e,.c10-n{width:26px;height:26px}.c10-e{line-height:20px;font-size:13px}.c10-n{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.u4-step.tall .u8-gal-b img.on{animation:none}.w10-im img,.w10-u li{transition:none}}
+.u4-step.wq0 .u4-line{font-size:24px;line-height:1.25;font-weight:700;color:#263F59}.u4-step.wq0 .u4-line+.u4-line{font-size:16.5px;line-height:1.5;font-weight:400;color:#34383C;margin-top:6px}
+.w10-im{aspect-ratio:3.3}.w10-c{margin-top:-2px}
+@media (max-width:760px){.u4-step.wq0 .u4-line{font-size:19px}.u4-step.wq0 .u4-line+.u4-line{font-size:15px}}
+.w10-c dl div,.c10-i div{grid-template-columns:70px 1fr}
+.u4-step.tall .u4-ver{padding:4px 10px;margin-block:4px 6px}
+@media (min-width:761px) and (max-height:840px){.u4-step.tall[data-g] .u4-stepc,.u4-step.tall .u4-stepc:has(.w10-c){top:9%}.w10-im{aspect-ratio:4.6}.w10-tl button{height:42px}.w10-c h3{font-size:18px}.w10-c dl div{font-size:13.5px;line-height:1.3}.w10-nx{font-size:12.5px;margin-top:5px}.w10-c .u4-lg{font-size:11.5px;gap:2px 8px;margin-top:6px}.u4-step.tall .u8-gal-b{max-height:210px}}
+@media (max-width:760px){
+  .u4-step.tall .u8-gal .u4-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:5px}.u4-step.tall .u8-gal .u4-chip{flex:none;min-height:40px;font-size:13px;padding:3px 11px}
+  .u4-step.tall .u8-gal-b{max-height:138px}.u4-step.tall .u8-gal-c{display:none}.w10-im{height:68px}.w10-c dl div,.c10-i div{grid-template-columns:62px 1fr}
+  .c10-w .c10-i div:nth-child(2){display:none}.u4-step.tall .u4-line{font-size:16px;line-height:1.35}
+}
 </style>
 <script src="js/s21.js"></script>
 
